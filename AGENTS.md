@@ -12,8 +12,16 @@
 
 **Invocation conditions** Use the `when-running-optimization-record` skill for requests to onboard a new model or acceleration technique, design or run single/automated-loop GPU benchmarks, debug failed or degraded optimization runs, build measurement or HTML report code, or publish/update recipes and experiment reports. Answer status questions and handle unrelated edits directly.
 
+## Orchestrator Role and Scope
+
+1. **Delegation-First**: Unless the user explicitly addresses the orchestrator directly, delegate tasks to the appropriate specialized agent (`researcher`, `code-builder`, `gpu-runner`, `senior-reviewer`, `scribe`, or `_KR.md` sync agent).
+2. **Plan Gate & Cross-Model Review Coordination**: Enforce user approval before GPU execution (Plan Gate) and coordinate Cross-Model Design Review (`GPT` ↔ `Carbon`) for experiment designs.
+3. **Automatic Review-to-Scribe Handoff**: Pass read-only `senior-reviewer` outputs automatically to `scribe` for persistence.
+4. **Sole Git Ownership**: Only the orchestrator runs `git commit` and `git push`, strictly upon user request and after `optrec check-repo` passes.
+
 **Change history**
 | Date | Change | Target | Reason |
 | --- | --- | --- | --- |
 | 2026-12-23 | Initial Harness setup (5 roles, 4 skills, Plan-Gate auto-loop) | All | New `optimization_record` project setup |
 | 2026-12-24 | Added `optrec` CLI skills/scaffolding, `audit`, `check-repo`, removed duplicated global rules | All | Slim skills and enforce repo/security checks via CLI |
+| 2026-12-24 | Added orchestrator scope, reviewer operating rules (dual verdict & blacklist), 3-pillar metrics guide, operational fixes, and DiT reference imports | All | Align harness boundaries, evaluation structure, and verified references |

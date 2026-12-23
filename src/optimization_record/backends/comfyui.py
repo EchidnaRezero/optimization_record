@@ -16,6 +16,23 @@ def workflow_sha256(workflow: dict[str, Any]) -> str:
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
+def _validate_api_workflow(wf_data: dict[str, Any]) -> None:
+    if isinstance(wf_data.get("nodes"), list):
+        raise ValueError(
+            "ComfyUI UI editor/subgraph workflow JSON ('nodes' list) cannot be submitted to /prompt; "
+            "export the workflow in ComfyUI API format ({node_id: {'class_type': ..., 'inputs': ...}})."
+        )
+    has_api_node = any(
+        isinstance(node, dict) and isinstance(node.get("class_type"), str) and node["class_type"].strip()
+        for node in wf_data.values()
+    )
+    if not has_api_node:
+        raise ValueError(
+            "ComfyUI workflow must use API format ({node_id: {'class_type': ..., 'inputs': ...}}) "
+            "required by /prompt."
+        )
+
+
 def build_comfyui_plan(
     workflow: dict[str, Any] | str | Path,
     gpu: str,
@@ -31,6 +48,7 @@ def build_comfyui_plan(
         wf_data = dict(workflow)
     if not isinstance(wf_data, dict) or not wf_data:
         raise ValueError("ComfyUI workflow must be a non-empty JSON object")
+    _validate_api_workflow(wf_data)
 
     return ExecutionPlan(
         backend_type="comfyui",

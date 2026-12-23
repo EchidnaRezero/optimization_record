@@ -1,12 +1,12 @@
 # 워크플로 웨이트 다운로드 목록
 
-**웨이트 자체는 ZIP에 없습니다.** 같은 모델 파일명이라면 보통 한 번만 받으세요. 아래 위치는 **Colab ComfyUI 루트** 기준. 파일별로 정확한 전체 경로가 필요한 경우 [WEIGHTS.tsv](WEIGHTS.tsv)에서 JSON 이름을 검색하면 됩니다. 이 목록은 **동봉한 JSON 범위**입니다. 워크플로가 필요로 하는 샘플 이미지·커스텀 노드는 [NODES.md](NODES.md)에 별도.
+**웨이트 자체는 ZIP에 없습니다.** 같은 모델 파일명이라면 보통 한 번만 받으세요. 아래 위치는 **Colab ComfyUI 루트** 기준. 파일별로 정확한 전체 경로가 필요한 경우 [comfyui_weights.tsv](comfyui_weights.tsv)에서 JSON 이름을 검색하면 됩니다. 워크플로별 원본 URL 및 SHA-256 목록은 [comfyui_workflows.tsv](comfyui_workflows.tsv), 샘플 입력 프롬프트는 [comfyui_prompts_ref.md](comfyui_prompts_ref.md), 샘플 이미지·커스텀 노드는 [comfyui_nodes_ref.md](comfyui_nodes_ref.md)에 별도 수록되어 있습니다.
 
 - **2D/실사에 중복된 MOSS·LTX 그래프는 웨이트를 공유**합니다. Basic LTX INT8와 고급 BF16는 **동일 파일이 아닙니다**. 공식 고급 JSON에 나오는 `ltx-2.3-22b-ic-lora-*` 파일은 Lightricks가 2.5 템플릿에 지정한 어댑터입니다.
 - Krea 02는 원본 로더에 `Krea2/` 하위 경로가 저장되어 있고 03은 root 파일명을 선택합니다. 디스크에 한 벌만 두고 **다른 그래프의 드롭다운을 재선택**하면 됩니다.
 - Krea Regional 작성자 예제의 `character_A/B.safetensors`는 자리표시자입니다. 모델 카드가 있는 대체 후보 두 개를 넣었으며 본인 Krea 2 호환 LoRA로 교체해도 됩니다.
 - LTX Motion Track 내부에 보이는 `ltx-2.3-22b-dev.safetensors`는 선택형 원격 Gemma API의 콤보 값이고 로컬 UNET 로더가 읽지 않습니다. API 옵션을 끄고 로컬 Gemma 경로를 사용하세요.
-- MiniMax H3 실사 트랙은 `02-Photo/MiniMax-H3-Native`의 JSON 이름으로 [WEIGHTS.tsv](WEIGHTS.tsv)를 검색하세요. 03 첫·끝 프레임은 02 I2V와 같은 웨이트를 사용합니다.
+- MiniMax H3 실사 트랙은 `02-Photo/MiniMax-H3-Native`의 JSON 이름으로 [comfyui_weights.tsv](comfyui_weights.tsv)를 검색하세요. 03 첫·끝 프레임은 02 I2V와 같은 웨이트를 사용합니다.
 
 ## Anima
 

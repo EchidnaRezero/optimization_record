@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import datetime as dt
+import html
 import json
+import re
 import subprocess
 from pathlib import Path
 from typing import Any
@@ -29,15 +31,43 @@ def load_experiment_runs(exp_dir: str | Path) -> list[tuple[str, Path, RunRecord
     return loaded
 
 
+_CONC_TOK_RE = re.compile(r"^conc(\d+)_tok_per_s$")
+
+
 def _format_throughput(run: RunRecord) -> str:
     if run.status != "ok":
         return "—"
-    if "tok_per_s" in run.metrics:
-        return f"{run.metrics['tok_per_s']} tok/s"
+    conc_matches: list[tuple[int, Any]] = []
+    for key, val in run.metrics.items():
+        match = _CONC_TOK_RE.match(key)
+        if match and val is not None:
+            conc_matches.append((int(match.group(1)), val))
+    conc_matches.sort(key=lambda item: item[0])
+
+    selected_conc: tuple[int, Any] | None = None
+    if conc_matches:
+        if run.batch_size > 1:
+            selected_conc = next((item for item in conc_matches if item[0] == run.batch_size), conc_matches[-1])
+        else:
+            selected_conc = conc_matches[-1]
+
+    base_tok = run.metrics.get("tok_per_s") if "tok_per_s" in run.metrics else run.metrics.get("tokens_per_sec")
+    if base_tok is not None and selected_conc is not None:
+        conc_n, conc_val = selected_conc
+        return f"{base_tok} / {conc_val} tok/s (c{conc_n})"
+    if selected_conc is not None:
+        conc_n, conc_val = selected_conc
+        return f"{conc_val} tok/s (c{conc_n})"
+    if base_tok is not None:
+        return f"{base_tok} tok/s"
     if "steps_per_s" in run.metrics:
         return f"{run.metrics['steps_per_s']} step/s"
     if "seconds_per_image" in run.metrics:
         return f"{run.metrics['seconds_per_image']} s/img"
+    if "s_per_step" in run.metrics:
+        return f"{run.metrics['s_per_step']} s/step"
+    if "s_per_fwd" in run.metrics:
+        return f"{run.metrics['s_per_fwd']} s/fwd"
     if "hz" in run.metrics:
         return f"{run.metrics['hz']} Hz"
     if "samples_per_sec" in run.metrics:
@@ -49,6 +79,16 @@ def _format_throughput(run: RunRecord) -> str:
     if run.output_tokens > 0 and run.active_ms > 0:
         return f"{1000.0 * run.output_tokens / run.active_ms:.1f} tok/s"
     return "—"
+
+
+def _is_quality_degraded(run: RunRecord, label: str = "") -> bool:
+    if run.metrics.get("quality_degraded") or run.quality.get("quality_degraded"):
+        return True
+    if str(run.metrics.get("visual_check", "")).strip().lower() == "fail":
+        return True
+    if str(run.quality.get("visual_check", "")).strip().lower() == "fail":
+        return True
+    return "degraded" in (run.run_id or label or "").lower()
 
 
 def _status_tone(status: str) -> str:
@@ -100,7 +140,17 @@ def build_unit_a_config(
     repro_links = []
     limits_items: list[str] = []
     if is_single:
-        limits_items.append("단발 실측(verified_run) 기록으로, Baseline 대비 상대 비교는 포함되지 않음.")
+        single_level = entries[0][2].record_level
+        if single_level == "verified_run":
+            limits_items.append("단발 실측(verified_run) 기록으로, Baseline 대비 상대 비교는 포함되지 않음.")
+        elif single_level == "analyzed":
+            limits_items.append("단일 분석(analyzed) 기록으로, Baseline 대비 상대 비교는 포함되지 않음.")
+        else:
+            limits_items.append(
+                f"미검증 참조({single_level}) 단일 기록으로, 실제 GPU 재현 검증 및 Baseline 상대 비교가 포함되지 않음."
+            )
+    elif any(r.record_level == "unverified_ref" for _, _, r in entries):
+        limits_items.append("일부 항목은 미검증 참조(unverified_ref) 기록으로, 직접 실측 검증이 필요함.")
 
     for label, path, run in zip(labels, [p for _, p, _ in entries], [r for _, _, r in entries]):
         rel_path = path.relative_to(exp_path).as_posix()
@@ -110,7 +160,12 @@ def build_unit_a_config(
             repro_links.append({"label": f"{label} · {art.label} ({art.kind})", "href": art_rel})
 
         vram_str = f"{run.peak_gpu_memory_mib:.0f}" if run.peak_gpu_memory_mib is not None else "미측정"
-        status_str = f"{run.status} ({run.record_level})"
+        if _is_quality_degraded(run, label):
+            status_str = f"{run.status} ({run.record_level} · quality degraded)"
+            status_tone = "warn" if run.status == "ok" else _status_tone(run.status)
+        else:
+            status_str = f"{run.status} ({run.record_level})"
+            status_tone = _status_tone(run.status)
         rows.append({
             "label": label,
             "targetRef": label,
@@ -118,7 +173,7 @@ def build_unit_a_config(
                 {"value": f"{run.active_ms:.1f}", "align": "right"},
                 {"value": vram_str, "align": "right"},
                 {"value": _format_throughput(run), "align": "right"},
-                {"value": status_str, "tone": _status_tone(run.status)},
+                {"value": status_str, "tone": status_tone},
             ],
         })
 
@@ -185,6 +240,22 @@ def build_unit_a_config(
     }
 
 
+def _set_html_title(html_text: str, title: str) -> str:
+    escaped = html.escape(title, quote=False)
+    updated, count = re.subn(
+        r"<title>.*?</title>",
+        lambda _: f"<title>{escaped}</title>",
+        html_text,
+        count=1,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+    if count:
+        return updated
+    if "</head>" in html_text:
+        return html_text.replace("</head>", f"  <title>{escaped}</title>\n  </head>", 1)
+    return html_text
+
+
 def render_report_html(
     exp_dir: str | Path,
     *,
@@ -221,4 +292,9 @@ def render_report_html(
         cwd=str(tpl_dir),
         check=True,
     )
+    if html_out.is_file():
+        original = html_out.read_text(encoding="utf-8")
+        patched = _set_html_title(original, config["title"])
+        if patched != original:
+            html_out.write_text(patched, encoding="utf-8")
     return config_path, html_out

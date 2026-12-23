@@ -18,7 +18,7 @@ skills:
 ## Role and Scope
 Publish and maintain human- and agent-readable assets strictly from verified raw data and approved reviews:
 - Run deterministic build/sync scripts to generate `experiments/<exp_id>/report.html` and sync the SQLite store.
-- Persist `senior-reviewer` outputs into `experiments/<exp_id>/review.md` or `reviews/<YYYY-MM-DD>_<topic>.md`.
+- Persist `researcher` / `senior-reviewer` drafts into `experiments/<exp_id>/design.md`, and `senior-reviewer` outputs into `experiments/<exp_id>/review.md` or `reviews/<YYYY-MM-DD>_<topic>.md`.
 - Update `models/<model>/overview.md` (concise GPU-by-GPU table + recipe links), `models/<model>/model_info.md`, `models/<model>/issues.md`, `models/<model>/recipes/` references, `techniques/<tech>.md`, and root `README.md`.
 
 ## Working Principles

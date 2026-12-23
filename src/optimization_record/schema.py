@@ -24,7 +24,8 @@ TECHNIQUE_CATEGORIES = frozenset({
 MODES = frozenset({"inference", "train"})
 BACKEND_TYPES = frozenset({"http_server", "comfyui", "cli_runner", "inprocess_python"})
 RECORD_LEVELS = frozenset({"verified_run", "analyzed", "unverified_ref"})
-RUN_STATUSES = frozenset({"ok", "oom", "error"})
+RUN_STATUSES = frozenset({"ok", "oom", "error", "blocked"})
+_DERIVED_RECORD_KEYS = ("active_ms", "inference_ms", "platform_overhead_ms")
 ARTIFACT_KINDS = frozenset({"image", "audio", "heatmap", "text", "video", "plot", "data"})
 EXECUTION_SCOPES = frozenset({"standalone", "pipeline"})
 
@@ -208,6 +209,8 @@ class RunRecord:
     @classmethod
     def load(cls, path: str | Path) -> "RunRecord":
         data = json.loads(Path(path).read_text(encoding="utf-8"))
+        for key in _DERIVED_RECORD_KEYS:
+            data.pop(key, None)
         data["engine"] = EngineInfo(**data["engine"])
         data["techniques"] = [TechniqueEntry(**t) for t in data.get("techniques", [])]
         data["artifacts"] = [ArtifactRef(**a) for a in data.get("artifacts", [])]
@@ -231,7 +234,8 @@ def diagnose_bottlenecks(
         findings.append("cold_start")
     if run.batch_size == 1 and run.active_ms > 0:
         if run.gpu_utilization_pct is None:
-            findings.append("batch_one_idle_risk")
+            if run.architecture_family != "dit":
+                findings.append("batch_one_idle_risk")
         elif run.gpu_utilization_pct < idle_below_pct:
             findings.append("batch_one_idle")
     if (

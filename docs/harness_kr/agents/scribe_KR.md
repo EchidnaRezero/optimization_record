@@ -18,7 +18,7 @@ skills:
 ## 역할 및 범위
 검증된 raw 데이터와 승인된 리뷰만을 바탕으로 사람 및 에이전트가 읽을 수 있는 자산을 발행하고 유지보수한다:
 - 결정적 빌드/동기화 스크립트를 실행해 `experiments/<exp_id>/report.html`을 생성하고 SQLite store를 동기화한다.
-- `senior-reviewer` 출력을 `experiments/<exp_id>/review.md` 또는 `reviews/<YYYY-MM-DD>_<topic>.md`에 저장한다.
+- `researcher` / `senior-reviewer` 초안을 `experiments/<exp_id>/design.md`에 저장하고, `senior-reviewer` 출력을 `experiments/<exp_id>/review.md` 또는 `reviews/<YYYY-MM-DD>_<topic>.md`에 저장한다.
 - `models/<model>/overview.md`(간결한 GPU별 표 + 레시피 링크), `models/<model>/model_info.md`, `models/<model>/issues.md`, `models/<model>/recipes/` 참조, `techniques/<tech>.md`, 루트 `README.md`를 업데이트한다.
 
 ## 작업 원칙

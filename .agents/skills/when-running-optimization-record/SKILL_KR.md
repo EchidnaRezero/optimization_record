@@ -20,7 +20,7 @@ description: "When a user wants to onboard a new model or acceleration technique
 
 ## `senior-reviewer` 호출
 
-`.agents/agents/senior-reviewer.md`에 정의된 기본 읽기 전용 CLI 및 폴백/교차 검증 정책을 따른다. `senior-reviewer`가 저장소 파일을 직접 편집하지 않도록 하고, 반환된 리뷰는 `scribe`를 통해 `experiments/<exp_id>/review.md` 또는 `reviews/<YYYY-MM-DD>_<topic>.md`에 저장한다.
+`.agents/agents/senior-reviewer.md`에 정의된 기본 읽기 전용 CLI 및 폴백/교차 검증 정책을 따른다. `senior-reviewer`가 저장소 파일을 직접 편집하지 않도록 하고, 오케스트레이터는 반환된 출력을 `scribe`에게 자동으로 전달해 `experiments/<exp_id>/design.md`, `experiments/<exp_id>/review.md` 또는 `reviews/<YYYY-MM-DD>_<topic>.md`에 저장한다(수동 중간 단계 불필요). 일반 리뷰 요청의 경우 `docs/direction.md`를 기준으로 삼고 `senior-reviewer.md`의 리뷰 블랙리스트(실행/결정에 실질적 영향이 있는 항목만)를 적용한다.
 
 ## 트랙별 실행 흐름
 
@@ -37,11 +37,11 @@ description: "When a user wants to onboard a new model or acceleration technique
 5. `.agents/skills/when-publishing-recipes-and-reports/SKILL.md`와 함께 `scribe`에 위임해 `review.md` 저장, `report.html` 빌드, `optrec sync` 실행, `overview.md` 및 `recipes/` 업데이트를 수행한다.
 
 ### Track C — 자동화 최적화 루프 (Plan Gate -> Auto-Loop)
-1. **오프라인 설계**: `optrec init-exp`를 실행한 뒤 `researcher`(필요시)와 `senior-reviewer`가 `experiments/<exp_id>/design.md`(후보, 중단 규칙, 필수 `artifacts/`)를 채운다.
+1. **오프라인 설계 및 교차 모델 리뷰**: `optrec init-exp`를 실행하고, `researcher`(필요시)와 `senior-reviewer` 모델 하나(`GPT` 또는 `Carbon`, 읽기 전용)가 `design.md`(3축 계획: 정량적 지표, 정성적 아티팩트, 작업 레퍼런스 정상 범위, 그리고 후보 및 중단 규칙) 초안을 작성하도록 한 뒤, 반대 모델(`GPT` ↔ `Carbon`)로 **교차 모델 설계 리뷰**를 실행하고 Plan Gate 전에 `scribe`에 위임해 최종 `experiments/<exp_id>/design.md`를 저장한다.
 2. **Plan Gate**: `design.md`를 사용자에게 제시하고 `gpu-runner`를 호출하기 전에 **명시적 승인을 기다린다**.
-3. **자율 루프**: 중단 규칙(`stop_goal_met`, `stop_plateau`, `stop_budget_reached`, `stop_blocked`)이 트리거될 때까지 반복한다:
-   - `code-builder`(코드/레시피 준비가 필요한 경우에만) -> `gpu-runner`(라운드 실행, `raw/` 저장, `loop_state.json` 업데이트) -> `senior-reviewer`(`raw/` 및 아티팩트 평가, 판정 + 다음 후보 반환).
-4. **발행**: `scribe`에 위임해 `review.md` 작성, `report.html` 빌드, SQLite/`models/index.md` 동기화, `overview.md`, `recipes/`, `issues.md`(`optrec add-issue` 사용) 업데이트 및 최종 요약 보고를 수행한다.
+3. **자율 루프**: **자동 루프 제어 판정(Auto-Loop Control Verdict)**(`stop_goal_met`, `stop_plateau`, `stop_budget_reached`, `stop_blocked`)이 루프를 중단할 때까지 반복한다:
+   - `code-builder`(코드/레시피 준비가 필요한 경우에만) -> `gpu-runner`(라운드 실행, `raw/` 저장, `loop_state.json` 업데이트) -> `senior-reviewer`(`raw/` 및 아티팩트 평가; 자동 루프 제어 판정 + 다음 후보를 발행하며, `stop_*` 신호를 발행할 때는 최종 **근거 / 레시피 승격 판정(Evidence / Recipe Promotion Verdict)**: `confirmed` | `refuted` | `uncertain`도 **함께** 발행).
+4. **발행**: `scribe`에 위임해 `review.md` 작성, `report.html` 빌드, SQLite/`models/index.md` 동기화, `overview.md`, `recipes/`(승격 판정이 `confirmed`인 경우에만), `issues.md`(`optrec add-issue` 사용) 업데이트 및 최종 요약 보고를 수행한다.
 
 ### Track D — 코드 / 디버깅 / 문서-코드 정합성
 - **코드 변경**: `code-builder` -> `uv run pytest` -> `senior-reviewer`(중요 변경 또는 문서 ↔ 설계/코드 정합성 감사 시).

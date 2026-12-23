@@ -20,7 +20,7 @@ Coordinate the 5-role team (`researcher`, `code-builder`, `gpu-runner`, `senior-
 
 ## Invoking `senior-reviewer`
 
-Follow the primary read-only CLI and fallback/cross-check policy defined in `.agents/agents/senior-reviewer.md`. Never allow `senior-reviewer` to edit repository files directly; persist its returned review to `experiments/<exp_id>/review.md` or `reviews/<YYYY-MM-DD>_<topic>.md` via `scribe`.
+Follow the primary read-only CLI and fallback/cross-check policy defined in `.agents/agents/senior-reviewer.md`. Never allow `senior-reviewer` to edit repository files directly; the orchestrator automatically passes its returned output to `scribe` to persist into `experiments/<exp_id>/design.md`, `experiments/<exp_id>/review.md`, or `reviews/<YYYY-MM-DD>_<topic>.md` (no manual intermediate step needed). For general review requests, anchor on `docs/direction.md` and enforce the Review Blacklist in `senior-reviewer.md` (actionable execution/decision impact only).
 
 ## Execution Flows by Track
 
@@ -37,11 +37,11 @@ Follow the primary read-only CLI and fallback/cross-check policy defined in `.ag
 5. Delegate to `scribe` with `.agents/skills/when-publishing-recipes-and-reports/SKILL.md` to save `review.md`, build `report.html`, run `optrec sync`, and update `overview.md` and `recipes/`.
 
 ### Track C — Automated Optimization Loop (Plan Gate -> Auto-Loop)
-1. **Offline Design**: Run `optrec init-exp`, then have `researcher` (if needed) and `senior-reviewer` fill `experiments/<exp_id>/design.md` (candidates, stop rules, required `artifacts/`).
+1. **Offline Design & Cross-Model Review**: Run `optrec init-exp`, have `researcher` (if needed) and one `senior-reviewer` model (`GPT` or `Carbon`, read-only) draft `design.md` (3-pillar plan: quantitative metrics, qualitative artifacts, task reference sanity bands, plus candidates and stop rules), run **Cross-Model Design Review** using the opposite model (`GPT` ↔ `Carbon`), and delegate to `scribe` to persist the final `experiments/<exp_id>/design.md` before the Plan Gate.
 2. **Plan Gate**: Present `design.md` to the user and **wait for explicit approval** before invoking `gpu-runner`.
-3. **Autonomous Loop**: Repeat until a stop rule triggers (`stop_goal_met`, `stop_plateau`, `stop_budget_reached`, `stop_blocked`):
-   - `code-builder` (only if code/recipe prep is needed) -> `gpu-runner` (execute round, save `raw/`, update `loop_state.json`) -> `senior-reviewer` (evaluate `raw/` and artifacts, return verdict + next candidate).
-4. **Publish**: Delegate to `scribe` to write `review.md`, build `report.html`, sync SQLite/`models/index.md`, update `overview.md`, `recipes/`, `issues.md` (via `optrec add-issue`), and report the final summary.
+3. **Autonomous Loop**: Repeat until an **Auto-Loop Control Verdict** stops the loop (`stop_goal_met`, `stop_plateau`, `stop_budget_reached`, `stop_blocked`):
+   - `code-builder` (only if code/recipe prep is needed) -> `gpu-runner` (execute round, save `raw/`, update `loop_state.json`) -> `senior-reviewer` (evaluate `raw/` and artifacts; emit Auto-Loop Control Verdict + next candidate, and when emitting any `stop_*` signal **also** emit the final **Evidence / Recipe Promotion Verdict**: `confirmed` | `refuted` | `uncertain`).
+4. **Publish**: Delegate to `scribe` to write `review.md`, build `report.html`, sync SQLite/`models/index.md`, update `overview.md`, `recipes/` (only when the promotion verdict is `confirmed`), `issues.md` (via `optrec add-issue`), and report the final summary.
 
 ### Track D — Code / Debugging / Doc-Code Alignment
 - **Code changes**: `code-builder` -> `uv run pytest` -> `senior-reviewer` (for non-trivial changes or Doc ↔ Design/Code alignment audit).

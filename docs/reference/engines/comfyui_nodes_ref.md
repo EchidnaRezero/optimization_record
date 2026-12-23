@@ -9,6 +9,6 @@
 | Krea 2 02 | [lbouaraba Krea2Edit](https://github.com/lbouaraba/comfyui-krea2edit) | 본인 이미지 1장. 보조 사람 참조 그룹은 처음에 bypass. |
 | Krea 2 03 | [CliffNodes Regional MultiLoRA](https://github.com/CliffNodes/Krea2-Multi-Character-Lora-Node-with-bounding-box-Scene-and-Outfit-Edit) + [KJNodes](https://github.com/kijai/ComfyUI-KJNodes)(박스 작성 노드) | 본인 장면/의상으로 `LoadImage` 교체 또는 해당 참조를 끄고 연결 해제, 두 인물 LoRA의 자리표시자 선택 교체. |
 | LTX 2.5 | 01~03은 공식 Comfy 템플릿. 고급 템플릿은 [Lightricks ComfyUI-LTXVideo 2.5](https://github.com/Lightricks/ComfyUI-LTXVideo/blob/master/example_workflows/2.5/README.md)가 정한 버전과 노드 경로를 따름 | T2V는 프롬프트, I2V/FLF2V는 1/2장, Motion Track은 그린 제어 경로, Ingredients는 구성 시트. |
-| MiniMax H3 Native | ComfyUI 기본 H3 노드와 [모델별 웨이트](WEIGHTS.tsv) | 첫·끝 프레임은 두 LoadImage 입력에 각각 연결하고, 다중 참조는 템플릿의 영상·이미지·음향 슬롯을 사용합니다. |
+| MiniMax H3 Native | ComfyUI 기본 H3 노드와 [comfyui_weights_ref.md](comfyui_weights_ref.md) ([comfyui_weights.tsv](comfyui_weights.tsv)) | 첫·끝 프레임은 두 LoadImage 입력에 각각 연결하고, 다중 참조는 템플릿의 영상·이미지·음향 슬롯을 사용합니다. |
 
 **Civitai 출처가 필요한 경우:** [SnapRef v2a 카드](https://civitai.com/models/3028191/snapref?modelVersionId=3457619) · [Krea 2 Regional MultiLoRA](https://civarchive.com/models/2758211?modelVersionId=3183348). 실제로 동봉한 일부 그래프는 동일 제작자 GitHub/HF 또는 작성자 공개 JSON에서 받았습니다. 실제 각 파일의 URL은 목록 참조.

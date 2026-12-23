@@ -23,3 +23,13 @@
 | **T4 16GB** | Anima 기본 T2I (1장) | 포즈·참조는 단계별 분리 통과 후 조합 |
 | **L4 24GB** | MOSS-Image (INT8), Krea 2 Turbo (FP8), Qwen-Image-2.1 (INT8), MiniMax H3 (INT8, 960×544, 124f, Turbo 8-step) | 무거운 깊이/편집은 1MP 안팎·배치 1부터 |
 | **A100 40/80GB · G4 96GB** | LTX 2.5 영상(BF16 Motion Track / Ingredients), MiniMax H3 다중 참조·이미지 편집 | 40GB에서 BF16 부담 시 80GB/G4 또는 오프로드 |
+
+## 4. 모델 횡단 ComfyUI 엔진 함정 요약 (`ISSUE-004` / `006` / `007`)
+
+| 이슈 | 영향 범위 | 핵심 원인 (코드 위치) | 필수 우회 / 패치 |
+| --- | --- | --- | --- |
+| **ISSUE-004** | Anima BF16, Krea 2 FP8 (`--fast fp16_accumulation`) | `comfy/model_management.py:551-558`이 `PRIORITIZE_FP16=True`를 전역 설정해 BF16→FP16 전환(Anima 168회 `FP32↔FP16` 캐스트로 **37% 저하**, Krea 2 그레인·환각). `TorchCompileModel + EasyCache`는 `nodes_easycache.py:60, 85`로 Dynamo `recompile_limit(8)` 초과. | Anima `--fast` OFF / Krea 2 safe `--fast`만 사용(또는 `PRIORITIZE_FP16=False`). `TorchCompile + EasyCache`는 `@torch.compiler.disable` 필수. |
+| **ISSUE-006** | `EasyCache` + `split` CFG 병용 전 모델 | `split` CFG 래퍼가 `EasyCache`보다 바깥(먼저) 등록되면 `uncond` 호출에서 `skip_current_step=False`가 초기화되어 비대칭 반점 노이즈 붕괴 및 가속 배율 반감 발생. | `WrappersMP.CALC_COND_BATCH`에서 **`EasyCache`를 최외곽(먼저)** 등록. |
+| **ISSUE-007** | Krea 2 (`--use-sage-attention`) | `attention.py:740`에 `smooth_k=False` 하드코딩 + `krea2/model.py:99-100, 157-166` `TextFusionTransformer`(`seq_len=12`) 미우회 + 미정규화 `v` 노출 → NaN/검은 화면 붕괴. | 전역 `--use-sage-attention` 금지. 패치 시 `TextFusionTransformer` `low_precision_attention=False` + `smooth_k=True` (`+13.82 dB`). |
+
+- 상세 기법 카드: [easycache.md](../../../techniques/easycache.md), [spectrum.md](../../../techniques/spectrum.md), [scheduled_cfg.md](../../../techniques/scheduled_cfg.md), [sage_attention.md](../../../techniques/sage_attention.md), [fp16_accumulation.md](../../../techniques/fp16_accumulation.md)

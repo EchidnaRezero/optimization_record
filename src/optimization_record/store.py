@@ -32,17 +32,21 @@ CREATE TABLE IF NOT EXISTS runs (
     latency_ms REAL NOT NULL,
     cold_start_ms REAL NOT NULL,
     inference_ms REAL NOT NULL,
+    platform_overhead_ms REAL,
+    input_tokens INTEGER NOT NULL DEFAULT 0,
     output_tokens INTEGER NOT NULL,
     reasoning_tokens INTEGER,
     finish_reason TEXT,
     peak_gpu_memory_mib REAL,
     peak_cpu_memory_mib REAL,
     gpu_utilization_pct REAL,
+    error_message TEXT,
     bottlenecks_json TEXT NOT NULL,
     techniques_json TEXT NOT NULL,
     metrics_json TEXT NOT NULL,
     quality_json TEXT NOT NULL,
     artifacts_json TEXT NOT NULL,
+    stages_json TEXT NOT NULL DEFAULT '[]',
     options_json TEXT NOT NULL
 )
 """
@@ -51,6 +55,7 @@ _MODELS_SCHEMA = """
 CREATE TABLE IF NOT EXISTS models (
     model_key TEXT PRIMARY KEY,
     model_id TEXT NOT NULL,
+    model_id_aliases_json TEXT NOT NULL DEFAULT '[]',
     display_name TEXT NOT NULL,
     primary_family TEXT NOT NULL,
     tags_json TEXT NOT NULL,
@@ -61,6 +66,18 @@ CREATE TABLE IF NOT EXISTS models (
     meta_path TEXT NOT NULL
 )
 """
+
+_RUNS_MIGRATIONS: tuple[tuple[str, str], ...] = (
+    ("execution_scope", "TEXT NOT NULL DEFAULT 'standalone'"),
+    ("platform_overhead_ms", "REAL"),
+    ("input_tokens", "INTEGER NOT NULL DEFAULT 0"),
+    ("error_message", "TEXT"),
+    ("stages_json", "TEXT NOT NULL DEFAULT '[]'"),
+)
+
+_MODELS_MIGRATIONS: tuple[tuple[str, str], ...] = (
+    ("model_id_aliases_json", "TEXT NOT NULL DEFAULT '[]'"),
+)
 
 
 def _index_row(path: Path) -> dict:
@@ -85,25 +102,37 @@ def _index_row(path: Path) -> dict:
         "latency_ms": run.latency_ms,
         "cold_start_ms": run.cold_start_ms,
         "inference_ms": run.inference_ms,
+        "platform_overhead_ms": run.platform_overhead_ms,
+        "input_tokens": run.input_tokens,
         "output_tokens": run.output_tokens,
         "reasoning_tokens": run.reasoning_tokens,
         "finish_reason": run.finish_reason,
         "peak_gpu_memory_mib": run.peak_gpu_memory_mib,
         "peak_cpu_memory_mib": run.peak_cpu_memory_mib,
         "gpu_utilization_pct": run.gpu_utilization_pct,
+        "error_message": run.error_message,
         "bottlenecks_json": json.dumps(diagnose_bottlenecks(run), ensure_ascii=False),
         "techniques_json": json.dumps([asdict(t) for t in run.techniques], ensure_ascii=False, allow_nan=False),
         "metrics_json": json.dumps(run.metrics, ensure_ascii=False, allow_nan=False),
         "quality_json": json.dumps(run.quality, ensure_ascii=False, allow_nan=False),
         "artifacts_json": json.dumps([asdict(a) for a in run.artifacts], ensure_ascii=False, allow_nan=False),
+        "stages_json": json.dumps([asdict(s) for s in run.stages], ensure_ascii=False, allow_nan=False),
         "options_json": json.dumps(run.options, ensure_ascii=False, allow_nan=False),
     }
 
 
 def _ensure_runs_columns(db: sqlite3.Connection) -> None:
     cols = {row[1] for row in db.execute("PRAGMA table_info(runs)")}
-    if "execution_scope" not in cols:
-        db.execute("ALTER TABLE runs ADD COLUMN execution_scope TEXT NOT NULL DEFAULT 'standalone'")
+    for col_name, col_def in _RUNS_MIGRATIONS:
+        if col_name not in cols:
+            db.execute(f"ALTER TABLE runs ADD COLUMN {col_name} {col_def}")
+
+
+def _ensure_models_columns(db: sqlite3.Connection) -> None:
+    cols = {row[1] for row in db.execute("PRAGMA table_info(models)")}
+    for col_name, col_def in _MODELS_MIGRATIONS:
+        if col_name not in cols:
+            db.execute(f"ALTER TABLE models ADD COLUMN {col_name} {col_def}")
 
 
 def sync_runs(db_path: str | Path, runs_root: str | Path) -> int:
@@ -114,14 +143,17 @@ def sync_runs(db_path: str | Path, runs_root: str | Path) -> int:
     Path(db_path).parent.mkdir(parents=True, exist_ok=True)
     count = 0
     sql = ""
+    seen_paths: set[str] = set()
     with closing(sqlite3.connect(db_path)) as db, db:
         db.execute(_RUNS_SCHEMA)
         _ensure_runs_columns(db)
         db.execute(_MODELS_SCHEMA)
+        _ensure_models_columns(db)
         for path in sorted(root.rglob("run_record.json")):
             if not path.is_file():
                 continue
             row = _index_row(path)
+            seen_paths.add(row["source_path"])
             if count == 0:
                 columns = ", ".join(row)
                 values = ", ".join(f":{key}" for key in row)
@@ -134,6 +166,21 @@ def sync_runs(db_path: str | Path, runs_root: str | Path) -> int:
                 )
             db.execute(sql, row)
             count += 1
+
+        existing_paths = [r[0] for r in db.execute("SELECT source_path FROM runs")]
+        stale_paths: list[str] = []
+        for src in existing_paths:
+            if src in seen_paths:
+                continue
+            try:
+                src_resolved = Path(src).resolve()
+            except OSError:
+                stale_paths.append(src)
+                continue
+            if src_resolved.is_relative_to(root):
+                stale_paths.append(src)
+        if stale_paths:
+            db.executemany("DELETE FROM runs WHERE source_path = ?", [(p,) for p in stale_paths])
     return count
 
 
@@ -146,16 +193,20 @@ def sync_models(db_path: str | Path, models_root: str | Path) -> int:
     count = 0
     with closing(sqlite3.connect(db_path)) as db, db:
         db.execute(_RUNS_SCHEMA)
+        _ensure_runs_columns(db)
         db.execute(_MODELS_SCHEMA)
+        _ensure_models_columns(db)
         db.execute("DELETE FROM models")
         for meta_path in sorted(root.glob("*/meta.json")):
             if not meta_path.is_file():
                 continue
             data = json.loads(meta_path.read_text(encoding="utf-8"))
             model_key = meta_path.parent.name
+            aliases = data.get("model_id_aliases") or []
             row = {
                 "model_key": model_key,
                 "model_id": data["model_id"],
+                "model_id_aliases_json": json.dumps(list(aliases), ensure_ascii=False),
                 "display_name": data.get("display_name") or model_key,
                 "primary_family": data["primary_family"],
                 "tags_json": json.dumps(data.get("tags", []), ensure_ascii=False),
@@ -168,10 +219,10 @@ def sync_models(db_path: str | Path, models_root: str | Path) -> int:
             db.execute(
                 """
                 INSERT INTO models (
-                    model_key, model_id, display_name, primary_family,
+                    model_key, model_id, model_id_aliases_json, display_name, primary_family,
                     tags_json, modes_json, status, summary, overview_relpath, meta_path
                 ) VALUES (
-                    :model_key, :model_id, :display_name, :primary_family,
+                    :model_key, :model_id, :model_id_aliases_json, :display_name, :primary_family,
                     :tags_json, :modes_json, :status, :summary, :overview_relpath, :meta_path
                 )
                 """,
@@ -249,9 +300,32 @@ def query_models(
     for m in models:
         m["tags"] = json.loads(m.pop("tags_json"))
         m["modes"] = json.loads(m.pop("modes_json"))
-        matched = runs_by_model.get(m["model_id"], [])
-        m["run_count"] = len(matched)
-        m["gpus"] = sorted({r["gpu"] for r in matched if r["status"] == "ok"})
+        if "model_id_aliases_json" in m:
+            aliases = json.loads(m.pop("model_id_aliases_json") or "[]")
+        else:
+            aliases = []
+            meta_file = Path(m["meta_path"]) if m.get("meta_path") else None
+            if meta_file and meta_file.is_file():
+                try:
+                    aliases = list(json.loads(meta_file.read_text(encoding="utf-8")).get("model_id_aliases") or [])
+                except Exception:
+                    aliases = []
+        m["model_id_aliases"] = aliases
+        matched: list[dict] = []
+        seen_ids: set[str] = set()
+        for candidate_id in (m["model_id"], *aliases):
+            if candidate_id and candidate_id not in seen_ids:
+                seen_ids.add(candidate_id)
+                matched.extend(runs_by_model.get(candidate_id, []))
+        verified_runs = [
+            r
+            for r in matched
+            if r["status"] == "ok" and r["record_level"] in {"verified_run", "analyzed"}
+        ]
+        verified_gpus = sorted({r["gpu"] for r in verified_runs})
+        m["run_count"] = len(verified_runs)
+        m["gpus"] = verified_gpus
+        m["verified_gpus"] = verified_gpus
     return models
 
 
@@ -304,6 +378,7 @@ def export_catalog_json(db_path: str | Path, out_path: str | Path) -> Path:
         row["metrics"] = json.loads(row.pop("metrics_json"))
         row["quality"] = json.loads(row.pop("quality_json"))
         row["artifacts"] = json.loads(row.pop("artifacts_json"))
+        row["stages"] = json.loads(row.pop("stages_json", "[]") or "[]")
     payload = json.dumps({"runs": runs}, ensure_ascii=False, indent=2, allow_nan=False)
     path = Path(out_path)
     path.parent.mkdir(parents=True, exist_ok=True)

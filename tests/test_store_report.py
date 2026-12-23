@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import json
 import os
+import sqlite3
 import tempfile
+from contextlib import closing
 from dataclasses import replace
 from pathlib import Path
 
@@ -20,8 +22,9 @@ from optimization_record import (
     query_runs,
     sync_runs,
 )
-from optimization_record.cli import main as cli_main
-from optimization_record.report import _format_throughput, build_unit_a_config
+from optimization_record.cli import build_parser, main as cli_main
+from optimization_record.report import _format_throughput, build_unit_a_config, render_report_html
+from optimization_record.store import query_models, sync_models
 
 
 @pytest.fixture
@@ -260,4 +263,232 @@ def test_format_throughput_rtf_and_e2e_s():
     )
     assert _format_throughput(replace(base, metrics={"rtf": 0.18})) == "0.18 RTF"
     assert _format_throughput(replace(base, metrics={"e2e_s": 1.42})) == "1.42 s"
+    assert _format_throughput(replace(base, metrics={"s_per_step": 0.45})) == "0.45 s/step"
+    assert _format_throughput(replace(base, metrics={"s_per_fwd": 2.104})) == "2.104 s/fwd"
+    assert _format_throughput(replace(base, metrics={"tokens_per_sec": 128.5})) == "128.5 tok/s"
+    assert _format_throughput(replace(base, metrics={"conc8_tok_per_s": 559.2})) == "559.2 tok/s (c8)"
+    assert _format_throughput(replace(base, metrics={"conc16_tok_per_s": 820.0})) == "820.0 tok/s (c16)"
+    assert (
+        _format_throughput(replace(base, metrics={"tok_per_s": 155.9, "conc8_tok_per_s": 559.2}))
+        == "155.9 / 559.2 tok/s (c8)"
+    )
+    assert (
+        _format_throughput(
+            replace(
+                base,
+                batch_size=4,
+                metrics={"tok_per_s": 100.0, "conc4_tok_per_s": 320.0, "conc8_tok_per_s": 550.0},
+            )
+        )
+        == "100.0 / 320.0 tok/s (c4)"
+    )
     assert _format_throughput(replace(base, status="error", metrics={"rtf": 0.18})) == "—"
+
+
+def test_store_model_aliases_stale_pruning_and_column_migration(tmp_dir):
+    models_root = tmp_dir / "models"
+    (models_root / "qwen4_35b_a3b").mkdir(parents=True)
+    (models_root / "qwen4_35b_a3b" / "meta.json").write_text(
+        json.dumps(
+            {
+                "model_id": "Qwen/Qwen4-35B-A3B-FP8",
+                "model_id_aliases": ["Qwen/Qwen4-35B-A3B"],
+                "display_name": "Qwen4-35B-A3B",
+                "primary_family": "slm",
+                "tags": ["slm", "moe"],
+                "modes": ["inference"],
+                "status": "analyzed",
+                "summary": "FP8 + BF16",
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    runs_root = tmp_dir / "experiments"
+    fp8_path = RunRecord(
+        model_id="Qwen/Qwen4-35B-A3B-FP8",
+        engine=EngineInfo("vllm", "0.36.0"),
+        gpu="G4",
+        latency_ms=1000.0,
+        input_tokens=120,
+        output_tokens=240,
+        execution_scope="pipeline",
+        stages=[StageTiming("prefill", "vllm", 200.0), StageTiming("decode", "vllm", 700.0)],
+        run_id="r01_fp8",
+    ).save(runs_root / "exp1" / "raw" / "r01_fp8" / "run_record.json")
+    bf16_path = RunRecord(
+        model_id="Qwen/Qwen4-35B-A3B",
+        engine=EngineInfo("vllm", "0.36.0"),
+        gpu="H100",
+        latency_ms=1200.0,
+        record_level="analyzed",
+        status="ok",
+        run_id="r02_bf16",
+    ).save(runs_root / "exp1" / "raw" / "r02_bf16" / "run_record.json")
+    err_path = RunRecord(
+        model_id="Qwen/Qwen4-35B-A3B",
+        engine=EngineInfo("vllm", "0.36.0"),
+        gpu="A100",
+        latency_ms=500.0,
+        status="error",
+        error_message="boom",
+        run_id="r03_err",
+    ).save(runs_root / "exp1" / "raw" / "r03_err" / "run_record.json")
+    unref_path = RunRecord(
+        model_id="Qwen/Qwen4-35B-A3B-FP8",
+        engine=EngineInfo("vllm", "0.36.0"),
+        gpu="L4",
+        latency_ms=900.0,
+        record_level="unverified_ref",
+        status="ok",
+        run_id="r04_unref",
+    ).save(runs_root / "exp1" / "raw" / "r04_unref" / "run_record.json")
+
+    db = tmp_dir / "runs.sqlite"
+    # Pre-create legacy runs table missing new columns to verify ALTER TABLE migration
+    with closing(sqlite3.connect(db)) as conn, conn:
+        conn.execute(
+            """
+            CREATE TABLE runs (
+                source_path TEXT PRIMARY KEY,
+                source_mtime_ns INTEGER NOT NULL,
+                run_id TEXT,
+                baseline_run_id TEXT,
+                model_id TEXT NOT NULL,
+                architecture_family TEXT NOT NULL,
+                mode TEXT NOT NULL,
+                backend_type TEXT NOT NULL,
+                record_level TEXT NOT NULL,
+                status TEXT NOT NULL,
+                engine_name TEXT NOT NULL,
+                engine_version TEXT,
+                engine_commit TEXT,
+                gpu TEXT NOT NULL,
+                batch_size INTEGER NOT NULL,
+                latency_ms REAL NOT NULL,
+                cold_start_ms REAL NOT NULL,
+                inference_ms REAL NOT NULL,
+                output_tokens INTEGER NOT NULL,
+                reasoning_tokens INTEGER,
+                finish_reason TEXT,
+                peak_gpu_memory_mib REAL,
+                peak_cpu_memory_mib REAL,
+                gpu_utilization_pct REAL,
+                bottlenecks_json TEXT NOT NULL,
+                techniques_json TEXT NOT NULL,
+                metrics_json TEXT NOT NULL,
+                quality_json TEXT NOT NULL,
+                artifacts_json TEXT NOT NULL,
+                options_json TEXT NOT NULL
+            )
+            """
+        )
+
+    assert sync_runs(db, runs_root) == 4
+    assert sync_models(db, models_root) == 1
+
+    models = query_models(db)
+    assert len(models) == 1
+    assert models[0]["run_count"] == 2
+    assert models[0]["gpus"] == ["G4", "H100"]
+    assert models[0]["verified_gpus"] == ["G4", "H100"]
+
+    catalog_path = tmp_dir / "catalog.json"
+    export_catalog_json(db, catalog_path)
+    exported = json.loads(catalog_path.read_text(encoding="utf-8"))["runs"]
+    by_id = {r["run_id"]: r for r in exported}
+    assert by_id["r01_fp8"]["input_tokens"] == 120
+    assert by_id["r01_fp8"]["platform_overhead_ms"] == 100.0
+    assert len(by_id["r01_fp8"]["stages"]) == 2
+    assert by_id["r03_err"]["error_message"] == "boom"
+
+    # Delete runs and verify sync_runs prunes stale rows
+    bf16_path.unlink()
+    err_path.unlink()
+    unref_path.unlink()
+    assert fp8_path.is_file()
+    assert sync_runs(db, runs_root) == 1
+    remaining = query_runs(db)
+    assert [r["run_id"] for r in remaining] == ["r01_fp8"]
+
+
+def test_cli_runs_db_path_default(monkeypatch):
+    monkeypatch.setenv("RUNS_DB_PATH", "custom/runs.sqlite")
+    parser = build_parser()
+    assert parser.parse_args(["sync"]).db == "custom/runs.sqlite"
+    assert parser.parse_args(["query"]).db == "custom/runs.sqlite"
+
+    monkeypatch.setattr("optimization_record.cli.resolve_setting", lambda _name: None)
+    fallback_parser = build_parser()
+    assert fallback_parser.parse_args(["sync"]).db == "local/runs.sqlite"
+    assert fallback_parser.parse_args(["query"]).db == "local/runs.sqlite"
+
+
+def test_report_record_level_limits_and_html_title(tmp_dir, monkeypatch):
+    exp_dir = tmp_dir / "exp_unref"
+    RunRecord(
+        model_id="Qwen/Qwen3.5-9B",
+        engine=EngineInfo("vllm", "0.8.0"),
+        gpu="L4",
+        latency_ms=1000.0,
+        record_level="unverified_ref",
+        run_id="r01_ref",
+    ).save(exp_dir / "raw" / "r01_ref" / "run_record.json")
+
+    cfg = build_unit_a_config(exp_dir, title="Custom <Title> & Report", date_str="2026-12-24")
+    limits_text = " ".join(cfg["limits"][0]["items"])
+    assert "unverified_ref" in limits_text
+    assert "단발 실측(verified_run)" not in limits_text
+
+    tpl_dir = tmp_dir / "design_template"
+    (tpl_dir / "scripts").mkdir(parents=True)
+    (tpl_dir / "scripts" / "export-html.mjs").write_text("// stub\n", encoding="utf-8")
+
+    def fake_run(cmd, cwd=None, check=False):
+        out_html = Path(cmd[3])
+        out_html.write_text(
+            "<!doctype html><html><head><title>Showcase Design Template</title></head><body>ok</body></html>",
+            encoding="utf-8",
+        )
+
+    monkeypatch.setattr("optimization_record.report.subprocess.run", fake_run)
+    _, html_path = render_report_html(
+        exp_dir,
+        design_template_dir=tpl_dir,
+        title="Custom <Title> & Report",
+        date_str="2026-12-24",
+    )
+    assert html_path is not None
+    html_text = html_path.read_text(encoding="utf-8")
+    assert "<title>Custom &lt;Title&gt; &amp; Report</title>" in html_text
+    assert "Showcase Design Template" not in html_text
+
+
+def test_report_quality_degraded_status_tagging(tmp_dir):
+    exp_dir = tmp_dir / "exp_quality"
+    base = RunRecord(
+        model_id="Comfy-Org/Krea-2",
+        engine=EngineInfo("comfyui", "0.3.0"),
+        gpu="L4",
+        latency_ms=10000.0,
+        architecture_family="dit",
+        backend_type="comfyui",
+        record_level="analyzed",
+        run_id="r01_clean",
+    )
+    base.save(exp_dir / "raw" / "r01_clean" / "run_record.json")
+    replace(base, run_id="r02_combo_degraded").save(
+        exp_dir / "raw" / "r02_combo_degraded" / "run_record.json"
+    )
+    replace(base, run_id="r03_flag", metrics={"quality_degraded": True}).save(
+        exp_dir / "raw" / "r03_flag" / "run_record.json"
+    )
+    replace(base, run_id="r04_visual_fail", metrics={"visual_check": "fail"}).save(
+        exp_dir / "raw" / "r04_visual_fail" / "run_record.json"
+    )
+
+    cfg = build_unit_a_config(exp_dir, date_str="2026-12-24")
+    rows_by_label = {r["label"]: r["cells"][-1] for r in cfg["results"][0]["table"]["rows"]}
+    assert rows_by_label["r01_clean"] == {"value": "ok (analyzed)", "tone": "ok"}
+    for label in ("r02_combo_degraded", "r03_flag", "r04_visual_fail"):
+        assert rows_by_label[label] == {"value": "ok (analyzed · quality degraded)", "tone": "warn"}

@@ -94,7 +94,7 @@
                 "align": "right"
               },
               {
-                "value": "155.9 tok/s",
+                "value": "155.9 / 559.2 tok/s (c8)",
                 "align": "right"
               },
               {
@@ -116,7 +116,7 @@
                 "align": "right"
               },
               {
-                "value": "25.0 tok/s",
+                "value": "25.0 / 177.3 tok/s (c8)",
                 "align": "right"
               },
               {
@@ -153,5 +153,5 @@
       ]
     }
   ],
-  "date": "2026-12-21"
+  "date": "2026-12-24"
 }

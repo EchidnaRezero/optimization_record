@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import concurrent.futures
 import json
+import re
 import time
+import urllib.error
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
@@ -12,6 +14,27 @@ from typing import Any, Callable
 
 from ..probes import HardwareProbe
 from ..schema import EngineInfo, RunRecord, TechniqueEntry, engine_info
+
+_OOM_RE = re.compile(
+    r"(out[\s_-]*of[\s_-]*memory|outofmemoryerror|cuda[\s_-]*oom|cublas_status_alloc_failed|\boom\b)",
+    re.IGNORECASE,
+)
+
+
+def _classify_error_status(message: str) -> str:
+    return "oom" if _OOM_RE.search(message) else "error"
+
+
+def _format_exception(exc: Exception) -> str:
+    detail = ""
+    if isinstance(exc, urllib.error.HTTPError):
+        try:
+            body = exc.read().decode("utf-8", errors="replace").strip()
+            if body:
+                detail = f" — {body[:500]}"
+        except Exception:
+            pass
+    return f"{type(exc).__name__}: {exc}{detail}"
 
 
 @dataclass(frozen=True)
@@ -113,11 +136,16 @@ def run_http_benchmark(
         tmp.write_text(json.dumps(serial, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         tmp.replace(checkpoint_path)
 
+    errors: list[tuple[int, str]] = []
     with HardwareProbe() as probe:
         if concurrency == 1:
             for idx, messages in enumerate(requests_list):
-                results[idx] = complete_fn(base_url, model_id, messages, extra_body=extra_body)
-                _save_checkpoint()
+                try:
+                    results[idx] = complete_fn(base_url, model_id, messages, extra_body=extra_body)
+                    _save_checkpoint()
+                except Exception as exc:
+                    errors.append((idx, _format_exception(exc)))
+                    break
         else:
             with concurrent.futures.ThreadPoolExecutor(max_workers=concurrency) as pool:
                 future_map = {
@@ -126,18 +154,39 @@ def run_http_benchmark(
                 }
                 for fut in concurrent.futures.as_completed(future_map):
                     idx = future_map[fut]
-                    results[idx] = fut.result()
-                    _save_checkpoint()
+                    try:
+                        results[idx] = fut.result()
+                        _save_checkpoint()
+                    except Exception as exc:
+                        errors.append((idx, _format_exception(exc)))
+                        for pending in future_map:
+                            pending.cancel()
 
     done: list[ChatResult] = [r for r in results if r is not None]
     assert probe.summary is not None
     total_in = sum(r.prompt_tokens for r in done)
     total_out = sum(r.completion_tokens for r in done)
     reasoning_vals = [r.reasoning_tokens for r in done if r.reasoning_tokens is not None]
-    total_reasoning = sum(reasoning_vals) if len(reasoning_vals) == len(done) else None
+    total_reasoning = sum(reasoning_vals) if done and len(reasoning_vals) == len(done) else None
     wall_ms = max(probe.summary.wall_time_ms, sum(r.elapsed_ms for r in done) if concurrency == 1 else probe.summary.wall_time_ms)
     tok_per_s = round(1000.0 * total_out / wall_ms, 2) if wall_ms > 0 and total_out > 0 else 0.0
     finish_reason = "length" if any(r.finish_reason == "length" for r in done) else (done[-1].finish_reason if done else None)
+
+    metrics: dict[str, Any] = {
+        "sample_count": len(done),
+    }
+    if done:
+        metrics["tok_per_s"] = tok_per_s
+        metrics["mean_request_ms"] = round(sum(r.elapsed_ms for r in done) / len(done), 2)
+
+    if errors:
+        errors.sort(key=lambda item: item[0])
+        error_message: str | None = "; ".join(f"req[{idx}]: {msg}" for idx, msg in errors)
+        status = "oom" if any(_classify_error_status(msg) == "oom" for _, msg in errors) else "error"
+        metrics["failed_count"] = len(errors)
+    else:
+        error_message = None
+        status = "ok"
 
     record = RunRecord(
         model_id=model_id,
@@ -148,16 +197,12 @@ def run_http_benchmark(
         mode="inference",
         backend_type="http_server",
         record_level=record_level,
-        status="ok",
+        status=status,
         run_id=run_id,
         baseline_run_id=baseline_run_id,
         techniques=list(techniques or []),
         options={"base_url": base_url, "concurrency": concurrency, **(options or {})},
-        metrics={
-            "tok_per_s": tok_per_s,
-            "mean_request_ms": round(sum(r.elapsed_ms for r in done) / len(done), 2),
-            "sample_count": len(done),
-        },
+        metrics=metrics,
         batch_size=concurrency,
         input_tokens=total_in,
         output_tokens=total_out,
@@ -166,6 +211,7 @@ def run_http_benchmark(
         peak_gpu_memory_mib=probe.summary.peak_gpu_memory_mib,
         peak_cpu_memory_mib=probe.summary.peak_cpu_memory_mib,
         gpu_utilization_pct=probe.summary.gpu_utilization_pct,
+        error_message=error_message,
     )
     if out_dir:
         record.save(Path(out_dir) / "run_record.json")

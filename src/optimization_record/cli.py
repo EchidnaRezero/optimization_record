@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 from .audit import audit_hf_repo, audit_local_dir
+from .env import resolve_setting
 from .path_check import check_repository_paths
 from .report import render_report_html
 from .scaffold import ISSUE_CATEGORIES, add_issue, check_repo, init_experiment, init_model
@@ -161,6 +162,7 @@ def _cmd_check_repo(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="optrec", description="optimization_record CLI")
     sub = parser.add_subparsers(dest="command", required=True)
+    default_db = resolve_setting("RUNS_DB_PATH") or "local/runs.sqlite"
 
     p_val = sub.add_parser("validate", help="Validate run_record.json file(s)")
     p_val.add_argument("path", help="File or directory to validate")
@@ -169,14 +171,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_sync = sub.add_parser("sync", help="Sync raw runs and model meta.json into SQLite")
     p_sync.add_argument("--runs-root", default="experiments", help="Root directory containing raw runs")
     p_sync.add_argument("--models-root", default="models", help="Root directory containing models/*/meta.json")
-    p_sync.add_argument("--db", default="local/runs.sqlite", help="SQLite DB path")
+    p_sync.add_argument("--db", default=default_db, help="SQLite DB path")
     p_sync.add_argument("--index-out", default="models/index.md", help="Output path for generated models/index.md")
     p_sync.add_argument("--catalog-out", default=None, help="Optional catalog JSON output path")
     p_sync.set_defaults(func=_cmd_sync)
 
     p_q = sub.add_parser("query", help="Query indexed runs or models from SQLite")
     p_q.add_argument("--target", choices=["runs", "models"], default="runs")
-    p_q.add_argument("--db", default="local/runs.sqlite")
+    p_q.add_argument("--db", default=default_db)
     p_q.add_argument("--model", default=None)
     p_q.add_argument("--arch", default=None)
     p_q.add_argument("--mode", default=None)

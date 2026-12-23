@@ -1,0 +1,9 @@
+{
+  "model_id": "circlestone-labs/Anima",
+  "display_name": "Anima",
+  "primary_family": "dit",
+  "tags": ["dit", "anime", "t2i"],
+  "modes": ["inference"],
+  "status": "analyzed",
+  "summary": "Colab L4 24GB BF16 baseline 25.4s · EasyCache 14.0-15.3s (1.66-1.81x) · INT8 ConvRot 3.89GB · Turbo v1.1 5.99s (4.30x)"
+}

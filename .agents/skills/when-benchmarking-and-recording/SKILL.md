@@ -14,7 +14,7 @@ uv run optrec init-exp <exp_id> --model-id <model_id> --gpu <gpu> --mode <infere
 uv run optrec audit --hf <owner/repo> [--revision <sha>]
 ```
 
-- Obtain user approval on `experiments/<exp_id>/design.md` (stop rules, candidate order) before provisioning any GPU runtime.
+- Obtain user approval on `experiments/<exp_id>/design.md` (or explicit user approval for a single verified run) before provisioning any GPU runtime.
 - Run local CPU offline plan/unit tests (`uv run pytest`) before remote execution.
 
 ## 2. Execute & Capture `experiments/<exp_id>/raw/<run_id>/`
@@ -22,7 +22,10 @@ uv run optrec audit --hf <owner/repo> [--revision <sha>]
 1. Save config snapshot (`plan.json` or `workflow.json`) and pinned provenance (engine version, repo URL, commit SHA).
 2. Run under external `HardwareProbe` (`src/optimization_record/probes.py`) and collect backend-native metrics (`http_server`, `comfyui`, `cli_runner`, or `inprocess_python`).
 3. Save `run_record.json` (`status`: `ok`/`oom`/`error`, `record_level`: `verified_run`/`analyzed`) plus any requested `breakdown.json` and relative `artifacts/` matched by `label`. Never drop failed runs or fabricate metrics.
-   - Set `execution_scope` (`standalone` or `pipeline`) and record `stages` when decomposing pipelines or engine overhead (`platform_overhead_ms`). Follow `docs/metrics_guideline.md` for standard keys; document experiment-specific custom keys in `design.md` and record them directly in `run_record.json`. Save unquantifiable quality outputs as raw `artifacts/` samples (`image`, `audio`, `video`, `text`, `heatmap`) instead of forcing numeric grades.
+   - Follow the 3-pillar structure in `docs/metrics_guideline.md`:
+     1. **Quantitative Metrics**: set `execution_scope` (`standalone` or `pipeline`), record `stages` when decomposing pipelines or engine overhead (`platform_overhead_ms` derived), use standard keys, and document custom keys in `design.md`.
+     2. **Qualitative Artifacts**: save unquantifiable quality outputs as raw `artifacts/` samples (`image`, `audio`, `heatmap`, `text`, `video`, `plot`, `data`) matched by `label` instead of forcing numeric grades.
+     3. **Task Reference / Sanity Band**: record task name/outcome context in `metrics` when relevant so `senior-reviewer` can check outputs against `design.md` normal ranges (latency, output/token volume, quality floor).
 4. Update `experiments/<exp_id>/loop_state.json`. After 1 transient retry, escalate 2–3 repeated failures to `senior-reviewer`.
 
 ## 3. Validate Output

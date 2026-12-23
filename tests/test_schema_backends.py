@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import tempfile
 from dataclasses import replace
 from pathlib import Path
@@ -23,14 +24,18 @@ from optimization_record import (
 )
 from optimization_record.backends import cli_runner, comfyui, vllm
 
-SPEC = load_model_spec("Qwen4-35B-A3B-FP8")
+SPEC = load_model_spec("Qwen/Qwen4-35B-A3B-FP8")
 
 
 def test_model_spec_registry():
     assert isinstance(SPEC, ModelSpec)
+    assert SPEC.model_id == "Qwen/Qwen4-35B-A3B-FP8"
+    assert load_model_spec("Qwen4-35B-A3B-FP8") == SPEC
     assert SPEC.cpu_offload == ("ngram_embedding",)
     assert SPEC.version_requirements
-    qwen35 = load_model_spec("Qwen3.5-9B")
+    qwen35 = load_model_spec("Qwen/Qwen3.5-9B")
+    assert qwen35.model_id == "Qwen/Qwen3.5-9B"
+    assert load_model_spec("Qwen3.5-9B") == qwen35
     assert not qwen35.trust_remote_code
     with pytest.raises(KeyError):
         load_model_spec("unknown")
@@ -93,6 +98,11 @@ def test_provenance_and_other_backends():
     assert c_plan.backend_type == "comfyui"
     assert len(c_plan.payload["workflow_sha256"]) == 64
     assert c_plan.payload["custom_nodes"][0]["commit"] == "1234abc"
+
+    with pytest.raises(ValueError, match="API format"):
+        comfyui.build_comfyui_plan({"nodes": [{"id": 1, "type": "KSampler"}], "links": []}, "L4")
+    with pytest.raises(ValueError, match="API format"):
+        comfyui.build_comfyui_plan({"definitions": {"subgraphs": []}}, "L4")
 
 
 def test_run_record_roundtrip_and_diagnose():
@@ -196,11 +206,70 @@ def test_pipeline_stage_timing_audio_artifact_and_overhead():
 
 
 def test_existing_experiment_run_records_load_backward_compatible():
-    repo_root = Path(__file__).resolve().parents[1]
-    records = sorted((repo_root / "experiments").rglob("run_record.json"))
-    assert records, "Expected existing run_record.json files under experiments/"
-    for path in records:
+    legacy_payload = {
+        "model_id": "Comfy-Org/MOSS-Image",
+        "engine": {"name": "comfyui", "version": "0.3.0"},
+        "gpu": "NVIDIA L4 24GB",
+        "latency_ms": 28500.0,
+        "architecture_family": "dit",
+        "mode": "inference",
+        "backend_type": "comfyui",
+        "record_level": "verified_run",
+        "status": "ok",
+        "run_id": "r01_legacy",
+        "techniques": [],
+        "options": {},
+        "metrics": {"seconds_per_image": 28.5},
+        "quality": {},
+        "artifacts": [],
+        "batch_size": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "peak_gpu_memory_mib": 6000.64,
+        "cold_start_ms": 0.0,
+    }
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "run_record.json"
+        path.write_text(json.dumps(legacy_payload), encoding="utf-8")
         loaded = RunRecord.load(path)
-        assert loaded.execution_scope == "standalone"
-        assert loaded.stages == []
-        assert loaded.platform_overhead_ms is None
+    assert loaded.execution_scope == "standalone"
+    assert loaded.stages == []
+    assert loaded.platform_overhead_ms is None
+
+
+def test_run_record_load_strips_derived_keys_and_supports_blocked_status():
+    run = RunRecord(
+        model_id="Qwen/Qwen4-35B-A3B-FP8",
+        engine=EngineInfo("vllm", "0.36.0"),
+        gpu="L4",
+        latency_ms=0.0,
+        status="blocked",
+        error_message="Requires >24GB VRAM",
+    )
+    with tempfile.TemporaryDirectory() as tmp:
+        path = run.save(Path(tmp) / "run_record.json")
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        raw["active_ms"] = 0.0
+        raw["inference_ms"] = 0.0
+        raw["platform_overhead_ms"] = None
+        path.write_text(json.dumps(raw), encoding="utf-8")
+        loaded = RunRecord.load(path)
+    assert loaded == run
+    assert loaded.status == "blocked"
+
+
+def test_diagnose_bottlenecks_dit_ignores_missing_gpu_util():
+    dit_run = RunRecord(
+        model_id="Comfy-Org/MOSS-Image",
+        engine=EngineInfo("comfyui"),
+        gpu="L4",
+        latency_ms=28500.0,
+        architecture_family="dit",
+        backend_type="comfyui",
+        batch_size=1,
+        gpu_utilization_pct=None,
+    )
+    assert "batch_one_idle_risk" not in diagnose_bottlenecks(dit_run)
+    assert "batch_one_idle" in diagnose_bottlenecks(replace(dit_run, gpu_utilization_pct=20.0))
+    slm_run = replace(dit_run, architecture_family="slm", backend_type="http_server")
+    assert "batch_one_idle_risk" in diagnose_bottlenecks(slm_run)

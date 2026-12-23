@@ -179,10 +179,7 @@
     {
       "purposeId": "p1",
       "items": [
-        "r01_comfyui_int8_convrot: 자동 진단 플래그 — batch_one_idle_risk",
-        "r02_cu130_nodynamic_spectrum: 자동 진단 플래그 — batch_one_idle_risk",
-        "r03_cu126_eager: 자동 진단 플래그 — batch_one_idle_risk",
-        "r04_dynamic_vram_on: 자동 진단 플래그 — batch_one_idle_risk"
+        "자동 진단 기준 특이 병목 없음. 조건(배치·해상도·컨텍스트) 변화 시 재계측 필요."
       ]
     }
   ],
@@ -210,5 +207,5 @@
       ]
     }
   ],
-  "date": "2026-12-23"
+  "date": "2026-12-24"
 }
