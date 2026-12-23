@@ -39,7 +39,9 @@ description: "When verified raw experiment runs and senior-reviewer verdicts are
      - 1–3줄 주의사항(OOM 트리거, 필수 커밋/버전).
    - 산문을 중복하거나 무거운 이미지를 삽입하지 말고 `model_info.md`, `issues.md`, `experiments/<exp_id>/report.html`로 링크한다.
 3. **이슈 및 기법 카드 (해당 시)**:
-   - 확인된 실패 진단 및 우회 방법을 `models/<model_id>/issues.md`에 추가한다.
+   - 다음 범위 규칙에 따라 확인된 런타임/최적화 실패 진단 및 우회 방법을 `models/<model_id>/issues.md`에 추가한다:
+     - **포함(Include)**: OOM 및 메모리 한계(VRAM, Host RAM, KV cache, offload); GPU 아키텍처 / SM 연산 능력 / 실효 VRAM 한계; 커널, 엔진, 커스텀 노드 및 CUDA/라이브러리 버전 충돌; 클라우드/플랫폼 제약(Colab/RunPod cgroup RAM, FUSE 프리페치, 임시 캐시 경로); 양자화/가속 속도 저하 또는 품질 붕괴; 로딩, 파서 및 서빙 플래그 함정(`max_model_len`, `finish_reason=length` 잘림); **보안 및 공급망 차단 목록 사고**(침해/악성 HF 저장소, pickle `.pkl`/`.bin` 위험, 변조된 `.py` 또는 `chat_template`, 침해된 커스텀 노드/패키지 및 안전한 고정 대안).
+     - **제외(Exclude)**: 태스크별 벤치마크 문제 오답, 채점 감점 또는 모델 본연의 지능 한계(예: 특정 수학 경시 문제 오답), 일회성 네트워크 순단 및 오타.
    - `analyzed` 실험에서 새 메커니즘 통찰, 민감도 한계 또는 조합 충돌이 밝혀지면 `report.html`로 직접 링크하며 `techniques/<tech_id>.md`를 업데이트한다.
 4. **루트 인덱스 (`README.md`)**:
    - 업데이트된 `models/<model_id>/overview.md` 링크와 함께 최상위 Model × GPU 상태 인덱스 표를 업데이트한다.

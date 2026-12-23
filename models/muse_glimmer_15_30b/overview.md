@@ -11,4 +11,4 @@
 ## 주의사항
 
 - `reasoning_parser=muse`, `tool_call_parser=muse` 지정 (Q0 math 3/3, tool 5/5, mm_json 통과).
-- IMO 2026 P3·P6 최난도 문항에서는 길이 한계(`finish_reason=length`)에 도달해 최종 답안을 제출하지 못함.
+- `max_model_len=131072` 설정에서 초장문 추론 시 `finish_reason=length` 절단 주의 ([issues.md](issues.md)).

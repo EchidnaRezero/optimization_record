@@ -39,7 +39,9 @@ Transform verified `experiments/<exp_id>/raw/` measurements and `senior-reviewer
      - 1–3 line caveats (OOM triggers, required commit/version).
    - Link to `model_info.md`, `issues.md`, and `experiments/<exp_id>/report.html` rather than duplicating prose or embedding heavy images.
 3. **Issues & Technique Cards (when applicable)**:
-   - Append confirmed failure diagnoses and workarounds to `models/<model_id>/issues.md`.
+   - Append confirmed runtime/optimization failure diagnoses and workarounds to `models/<model_id>/issues.md` following these scope rules:
+     - **Include**: OOM and memory limits (VRAM, Host RAM, KV cache, offload); GPU architecture / SM capability / effective VRAM limits; kernel, engine, custom-node, and CUDA/library version conflicts; cloud/platform constraints (Colab/RunPod cgroup RAM, FUSE prefetch, ephemeral cache paths); quantization/acceleration speed regressions or quality collapses; loading, parser, and serving-flag pitfalls (`max_model_len`, `finish_reason=length` truncation); **security & supply-chain blocklist incidents** (compromised/malicious HF repos, pickle `.pkl`/`.bin` risks, tampered `.py` or `chat_template`, compromised custom nodes/packages, plus safe pinned alternatives).
+     - **Exclude**: task-specific benchmark problem failures, grading deductions, or intrinsic model intelligence limits (e.g., failing a specific math competition problem), as well as one-off network hiccups or typos.
    - Update `techniques/<tech_id>.md` when an `analyzed` experiment establishes new mechanism insights, sensitivity bounds, or combination conflicts, linking directly to `report.html`.
 4. **Root Index (`README.md`)**:
    - Update the top-level Model × GPU status index table with links to updated `models/<model_id>/overview.md`.

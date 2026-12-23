@@ -19,7 +19,8 @@ Gather and verify from primary sources (model card, `config.json`, modeling code
 1. **Identity & Architecture**: model ID, architecture family (`slm`, `vlm`, `vla`, `dit`, `custom`), total vs active parameters (Dense/MoE), context/resolution defaults.
 2. **Loading & Memory Constraints**: minimum library versions (`transformers`, `vllm`, `diffusers`, `torch`, etc.), `trust_remote_code` requirement, special modules needing CPU offload or special dtype (e.g., PLE/ngram embeddings, vision encoder, VAE, text encoder).
 3. **Engine & Parser Requirements**: required reasoning/tool parsers, special flags, known incompatible flags (e.g., prefix caching conflicts).
-4. **Candidate Community Combos**: list realistic GPU-sized combinations (e.g., L4 24GB, A100 40GB, H100 80GB) explicitly tagged as **`unverified_ref`** until measured.
+4. **Security & Supply-Chain Pre-Check**: Prefer `.safetensors` or `.gguf` weights over pickle formats (`.pkl`/`.bin`). Run `uv run optrec audit --hf <owner/repo>` (or `uv run optrec audit <local_dir>`) to check `.py` (`--trust-remote-code`) and `tokenizer_config.json` (`chat_template`), record the verified commit SHA (`revision`), and flag any reported supply-chain compromise for `models/<model_id>/issues.md`.
+5. **Candidate Community Combos**: list realistic GPU-sized combinations (e.g., L4 24GB, A100 40GB, H100 80GB) explicitly tagged as **`unverified_ref`** until measured.
 
 ## 3. Investigate Techniques (`techniques/<tech_id>.md`)
 

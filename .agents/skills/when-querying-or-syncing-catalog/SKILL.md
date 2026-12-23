@@ -46,3 +46,12 @@ uv run optrec report experiments/<exp_id>
 ```
 
 Generates `report_config.json` and invokes `design_template`'s `export-html.mjs` to produce standalone `experiments/<exp_id>/report.html`.
+
+## 5. Pre-Execution Static Security Audit (`src/optimization_record/audit.py`)
+
+```cmd
+uv run optrec audit --hf <owner/repo> [--revision <sha>]
+uv run optrec audit <local_dir>
+```
+
+Checks for risky weight formats (`.pkl`/`.bin`), suspicious `.py` calls (`subprocess`, `os.system`, network clients, `eval`/`exec`), and `chat_template` anomalies without downloading multi-GB weights. Exits `0` on pass and `2` if any `high` finding is detected.

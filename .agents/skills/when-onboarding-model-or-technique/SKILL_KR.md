@@ -19,7 +19,8 @@ description: "When a user or orchestrator needs to document a new model architec
 1. **식별 및 아키텍처**: 모델 ID, 아키텍처 계열(`slm`, `vlm`, `vla`, `dit`, `custom`), 전체 대 활성 파라미터(Dense/MoE), 컨텍스트/해상도 기본값.
 2. **로딩 및 메모리 제약**: 최소 라이브러리 버전(`transformers`, `vllm`, `diffusers`, `torch` 등), `trust_remote_code` 필요 여부, CPU 오프로드 또는 특수 dtype이 필요한 특수 모듈(예: PLE/ngram 임베딩, 비전 인코더, VAE, 텍스트 인코더).
 3. **엔진 및 파서 요구 사항**: 필수 reasoning/tool 파서, 특수 플래그, 알려진 비호환 플래그(예: prefix caching 충돌).
-4. **후보 커뮤니티 조합**: 현실적인 GPU 크기별 조합(예: L4 24GB, A100 40GB, H100 80GB)을 나열하고 측정 전까지 명시적으로 **`unverified_ref`**로 태그한다.
+4. **보안 및 공급망 사전 점검**: pickle 형식(`.pkl`/`.bin`)보다 `.safetensors` 또는 `.gguf` 가중치를 우선한다. `uv run optrec audit --hf <owner/repo>`(또는 `uv run optrec audit <local_dir>`)를 실행해 `.py`(`--trust-remote-code`) 및 `tokenizer_config.json`(`chat_template`)을 확인하고, 검증된 커밋 SHA(`revision`)를 기록하며, 보고된 공급망 침해 사례는 `models/<model_id>/issues.md`용으로 표시한다.
+5. **후보 커뮤니티 조합**: 현실적인 GPU 크기별 조합(예: L4 24GB, A100 40GB, H100 80GB)을 나열하고 측정 전까지 명시적으로 **`unverified_ref`**로 태그한다.
 
 ## 3. 기법 조사 (`techniques/<tech_id>.md`)
 

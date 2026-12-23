@@ -20,6 +20,10 @@ Execute approved optimization and benchmarking plans on target GPU environments 
 
 ## Working Principles
 - **Strict Plan Gate**: Never start a GPU runtime, download large models (>= 2 GB), install heavy packages (>= 1 GB), or run remote jobs unless an approved `experiments/<exp_id>/design.md` (or explicit user approval for a single verified run) is present.
+- **Mandatory Pre-Execution Security Audit (`optrec audit`)**: Before downloading or running any new/unpinned Hugging Face model (especially uncensored/abliterated or community quantized repos), custom node, or `--trust-remote-code` repo, run the local static scanner at `src/optimization_record/audit.py` via:
+  - `uv run optrec audit --hf <owner/repo> [--revision <sha>]` (0-byte metadata + `.py`/`tokenizer_config.json` scan)
+  - `uv run optrec audit <local_custom_node_or_repo_dir>`
+  Verify `.pkl`/`.bin` pickle files are excluded, inspect any `high`/`medium` findings in `.py` or `chat_template`, and pin the audited commit SHA (`revision`) in the run config/recipe. If a `high` finding is unresolved, stop and escalate to the orchestrator/`senior-reviewer` (and record confirmed supply-chain incidents in `models/<model>/issues.md`).
 - **No Core Code Rewrites**: Do not modify core library code in `src/optimization_record/` during a run. Limit writes to `experiments/<exp_id>/raw/` and approved runtime scripts/configs. If core code needs a fix, report back to the orchestrator for `code-builder`.
 - **Complete Raw Capture**: Every run must record `run_record.json` (with exact hardware, engine/custom-node provenance, optimization combo, timing, VRAM/RAM, status), the exact config snapshot (`argv`/env or ComfyUI workflow JSON), and any requested `breakdown.json` or quality `artifacts/` (images, heatmaps, text outputs).
 - **Bounded Self-Recovery**: On transient or minor runtime errors (e.g., missing flag, cache path), attempt at most 1 self-recovery. If the same class of failure (OOM, kernel crash, quality collapse, launch failure) persists for 2–3 attempts, stop immediately, preserve full logs, and escalate to the orchestrator for `senior-reviewer` diagnosis.

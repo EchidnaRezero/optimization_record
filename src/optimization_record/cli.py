@@ -6,6 +6,7 @@ import argparse
 import json
 from pathlib import Path
 
+from .audit import audit_hf_repo, audit_local_dir
 from .report import render_report_html
 from .schema import RunRecord
 from .store import (
@@ -84,6 +85,15 @@ def _cmd_report(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_audit(args: argparse.Namespace) -> int:
+    if args.hf:
+        report = audit_hf_repo(args.target, revision=args.revision)
+    else:
+        report = audit_local_dir(args.target)
+    print(json.dumps(report.to_dict(), ensure_ascii=False, indent=2))
+    return 0 if report.passed else 2
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="optrec", description="optimization_record CLI")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -121,6 +131,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_rep.add_argument("--purpose", default=None)
     p_rep.add_argument("--date", default=None)
     p_rep.set_defaults(func=_cmd_report)
+
+    p_aud = sub.add_parser("audit", help="Static security & supply-chain scan for local dirs or HF repos")
+    p_aud.add_argument("target", help="Local directory path or Hugging Face repo_id (with --hf)")
+    p_aud.add_argument("--hf", action="store_true", help="Treat target as a Hugging Face model repo_id")
+    p_aud.add_argument("--revision", default=None, help="Optional HF commit SHA or branch")
+    p_aud.set_defaults(func=_cmd_audit)
 
     return parser
 

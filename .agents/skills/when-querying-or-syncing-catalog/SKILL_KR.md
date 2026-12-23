@@ -46,3 +46,12 @@ uv run optrec report experiments/<exp_id>
 ```
 
 `report_config.json`을 생성하고 `design_template`의 `export-html.mjs`를 호출해 독립 실행형 `experiments/<exp_id>/report.html`을 생성한다.
+
+## 5. 실행 전 정적 보안 감사 (`src/optimization_record/audit.py`)
+
+```cmd
+uv run optrec audit --hf <owner/repo> [--revision <sha>]
+uv run optrec audit <local_dir>
+```
+
+수 GB급 가중치를 다운로드하지 않고 위험한 가중치 형식(`.pkl`/`.bin`), 의심스러운 `.py` 호출(`subprocess`, `os.system`, 네트워크 클라이언트, `eval`/`exec`), `chat_template` 이상 징후를 점검한다. 통과 시 종료 코드 `0`, `high` 발견 사항이 감지되면 `2`로 종료한다.
