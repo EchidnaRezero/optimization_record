@@ -5,38 +5,31 @@ description: "When a user or orchestrator needs to document a new model architec
 
 # When Onboarding Model or Technique
 
-Collect reliable, reusable technical facts about a new model or acceleration technique so downstream projects and future benchmark runs do not repeat web searches or stumble over hidden loading requirements.
+Collect verified loading constraints and technique mechanics before GPU execution, using `optrec` CLI scaffolding rather than hand-building boilerplate.
 
-## 1. Check Existing Records First
+## 1. Check Existing Catalog & Audit First
 
-- For models: inspect `models/<model_id>/model_info.md`, `overview.md`, and `issues.md` if they exist.
-- For techniques: inspect `techniques/<tech_id>.md` and `docs/reference/` if they exist.
-- Avoid duplicating verified facts; focus on missing constraints, version updates, or new forks.
+```cmd
+uv run optrec query --target models --db local/runs.sqlite
+uv run optrec audit --hf <owner/repo> [--revision <sha>]
+```
 
-## 2. Investigate Models (`model_info.md`)
+- Prefer `.safetensors` or `.gguf` over pickle formats (`.pkl`/`.bin`). Record the audited commit SHA (`revision`).
+- If a supply-chain or security risk is found, log it via `uv run optrec add-issue <key> --category security ...`.
 
-Gather and verify from primary sources (model card, `config.json`, modeling code, official engine release notes):
-1. **Identity & Architecture**: model ID, architecture family (`slm`, `vlm`, `vla`, `dit`, `custom`), total vs active parameters (Dense/MoE), context/resolution defaults.
-2. **Loading & Memory Constraints**: minimum library versions (`transformers`, `vllm`, `diffusers`, `torch`, etc.), `trust_remote_code` requirement, special modules needing CPU offload or special dtype (e.g., PLE/ngram embeddings, vision encoder, VAE, text encoder).
-3. **Engine & Parser Requirements**: required reasoning/tool parsers, special flags, known incompatible flags (e.g., prefix caching conflicts).
-4. **Security & Supply-Chain Pre-Check**: Prefer `.safetensors` or `.gguf` weights over pickle formats (`.pkl`/`.bin`). Run `uv run optrec audit --hf <owner/repo>` (or `uv run optrec audit <local_dir>`) to check `.py` (`--trust-remote-code`) and `tokenizer_config.json` (`chat_template`), record the verified commit SHA (`revision`), and flag any reported supply-chain compromise for `models/<model_id>/issues.md`.
-5. **Candidate Community Combos**: list realistic GPU-sized combinations (e.g., L4 24GB, A100 40GB, H100 80GB) explicitly tagged as **`unverified_ref`** until measured.
+## 2. Scaffold & Fill Model Info (`models/<key>/`)
 
-## 3. Investigate Techniques (`techniques/<tech_id>.md`)
+```cmd
+uv run optrec init-model <model_key> --model-id <canonical_id> --arch <slm|vlm|vla|dit|custom> --tags <t1,t2>
+```
 
-Look past wrapper names (such as a ComfyUI custom node name) to document the underlying mechanism:
-1. **Mechanism Category**: assign one of the stable axes (`quantization`, `attention_kernel`, `caching_or_skip`, `offload`, `compilation`, `parallelism`, `custom_kernel`, `other`).
-2. **Internal Behavior**: what computation or memory transfer it reduces, where in the forward/sampling/training pass it intervenes, and what approximations it makes.
-3. **Provenance**: exact repository URL, commit SHA or release tag, and key configurable parameters.
-4. **Expected Tradeoffs & Conflicts**: conditions where speedup grows vs degrades (batch size, resolution, step count, GPU architecture), quality failure modes, and known conflicts with other techniques.
+Fill `models/<model_key>/model_info.md` with primary-source facts only (architecture size, max context/resolution, required library versions, `trust_remote_code`, special offload modules, parsers, external weight URLs + commit SHAs). Mark untested combos as `unverified_ref`.
 
-## 4. Hand Off for Writing
+## 3. Document Techniques (`techniques/<tech_id>.md`)
 
-- `researcher` stays read-only and returns the structured findings to the orchestrator.
-- `scribe` writes `models/<model_id>/model_info.md` (strictly separated from `recipes/`) or `techniques/<tech_id>.md`, keeping every untested combination explicitly labeled `unverified_ref` with source links and check dates.
+Document mechanism category (`quantization`, `attention_kernel`, `caching_or_skip`, `offload`, `compilation`, `parallelism`, `custom_kernel`, `other`), internal algorithm/code path, repo + commit SHA, sensitivity conditions, and known conflicts.
 
-## Completion Criteria
+## 4. Hand Off
 
-- All claims include primary source URLs/commits and check dates.
-- Unverified community combinations are clearly separated from verified measurements.
-- Unknowns that require actual GPU execution are listed explicitly for `design.md`.
+- `researcher` stays read-only and returns structured findings; `scribe` runs `init-model` and writes the docs.
+- Run `uv run optrec sync` after onboarding so `models/index.md` updates automatically.

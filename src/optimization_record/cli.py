@@ -9,6 +9,7 @@ from pathlib import Path
 from .audit import audit_hf_repo, audit_local_dir
 from .path_check import check_repository_paths
 from .report import render_report_html
+from .scaffold import ISSUE_CATEGORIES, add_issue, check_repo, init_experiment, init_model
 from .schema import RunRecord
 from .store import (
     export_catalog_json,
@@ -101,6 +102,61 @@ def _cmd_check_paths(args: argparse.Namespace) -> int:
     return 0 if result["passed"] else 2
 
 
+def _cmd_init_model(args: argparse.Namespace) -> int:
+    tags = [t.strip() for t in args.tags.split(",") if t.strip()] if args.tags else None
+    modes = [m.strip() for m in args.modes.split(",") if m.strip()] if args.modes else None
+    path = init_model(
+        args.model_key,
+        model_id=args.model_id,
+        display_name=args.display_name,
+        primary_family=args.arch,
+        tags=tags,
+        modes=modes,
+        models_root=args.models_root,
+    )
+    print(f"Initialized model -> {path}")
+    return 0
+
+
+def _cmd_add_issue(args: argparse.Namespace) -> int:
+    path = add_issue(
+        args.model_key,
+        category=args.category,
+        title=args.title,
+        symptom=args.symptom,
+        cause=args.cause,
+        fix=args.fix,
+        environment=args.env or "",
+        evidence=args.evidence or "",
+        status=args.status,
+        models_root=args.models_root,
+        date_str=args.date,
+    )
+    print(f"Appended issue -> {path}")
+    return 0
+
+
+def _cmd_init_exp(args: argparse.Namespace) -> int:
+    path = init_experiment(
+        args.exp_id,
+        model_id=args.model_id,
+        gpu=args.gpu,
+        mode=args.mode,
+        max_rounds=args.max_rounds,
+        goal=args.goal,
+        experiments_root=args.experiments_root,
+        date_str=args.date,
+    )
+    print(f"Initialized experiment -> {path}")
+    return 0
+
+
+def _cmd_check_repo(args: argparse.Namespace) -> int:
+    result = check_repo(args.root, staged_only=args.staged)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0 if result["passed"] else 2
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="optrec", description="optimization_record CLI")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -149,6 +205,46 @@ def build_parser() -> argparse.ArgumentParser:
     p_chk.add_argument("--root", default=".", help="Repository root directory")
     p_chk.add_argument("--staged", action="store_true", help="Inspect only git-staged files (for pre-commit)")
     p_chk.set_defaults(func=_cmd_check_paths)
+
+    p_im = sub.add_parser("init-model", help="Scaffold a standardized models/<model_key>/ directory")
+    p_im.add_argument("model_key", help="Folder slug under models/ (e.g. flux_dev)")
+    p_im.add_argument("--model-id", required=True, help="Canonical model ID (e.g. black-forest-labs/FLUX.1-dev)")
+    p_im.add_argument("--display-name", default=None)
+    p_im.add_argument("--arch", default="slm", help="Primary architecture family (slm, vlm, vla, dit, custom)")
+    p_im.add_argument("--tags", default=None, help="Comma-separated tags")
+    p_im.add_argument("--modes", default="inference", help="Comma-separated modes (inference,train)")
+    p_im.add_argument("--models-root", default="models")
+    p_im.set_defaults(func=_cmd_init_model)
+
+    p_ai = sub.add_parser("add-issue", help="Append a standardized issue entry to models/<model_key>/issues.md")
+    p_ai.add_argument("model_key", help="Folder slug under models/")
+    p_ai.add_argument("--category", required=True, choices=ISSUE_CATEGORIES)
+    p_ai.add_argument("--title", required=True)
+    p_ai.add_argument("--symptom", required=True)
+    p_ai.add_argument("--cause", required=True)
+    p_ai.add_argument("--fix", required=True)
+    p_ai.add_argument("--env", default=None, help="GPU, CUDA, engine version, commit SHA")
+    p_ai.add_argument("--evidence", default=None, help="Log/experiment link or safe alternative repo")
+    p_ai.add_argument("--status", default="resolved")
+    p_ai.add_argument("--date", default=None)
+    p_ai.add_argument("--models-root", default="models")
+    p_ai.set_defaults(func=_cmd_add_issue)
+
+    p_ie = sub.add_parser("init-exp", help="Scaffold experiments/<exp_id>/ with design.md, loop_state.json, raw/")
+    p_ie.add_argument("exp_id", help="Experiment ID (e.g. flux-dev__l4__2026-12)")
+    p_ie.add_argument("--model-id", required=True)
+    p_ie.add_argument("--gpu", required=True)
+    p_ie.add_argument("--mode", default="inference", choices=["inference", "train"])
+    p_ie.add_argument("--max-rounds", type=int, default=3)
+    p_ie.add_argument("--goal", default="목표 VRAM·속도·품질 기준을 기입하세요.")
+    p_ie.add_argument("--date", default=None)
+    p_ie.add_argument("--experiments-root", default="experiments")
+    p_ie.set_defaults(func=_cmd_init_exp)
+
+    p_cr = sub.add_parser("check-repo", help="Run full repo integrity check (paths + runs + models)")
+    p_cr.add_argument("--root", default=".")
+    p_cr.add_argument("--staged", action="store_true")
+    p_cr.set_defaults(func=_cmd_check_repo)
 
     return parser
 
