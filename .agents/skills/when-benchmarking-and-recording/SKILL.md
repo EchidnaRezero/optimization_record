@@ -14,7 +14,7 @@ uv run optrec init-exp <exp_id> --model-id <model_id> --gpu <gpu> --mode <infere
 uv run optrec audit --hf <owner/repo> [--revision <sha>]
 ```
 
-- Obtain user approval on `experiments/<exp_id>/design.md` (stop rules, candidate order, expected download size) before provisioning any GPU or downloading large weights.
+- Obtain user approval on `experiments/<exp_id>/design.md` (stop rules, candidate order) before provisioning any GPU runtime.
 - Run local CPU offline plan/unit tests (`uv run pytest`) before remote execution.
 
 ## 2. Execute & Capture `experiments/<exp_id>/raw/<run_id>/`

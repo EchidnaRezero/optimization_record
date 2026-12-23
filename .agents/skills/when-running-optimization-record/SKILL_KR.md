@@ -80,7 +80,6 @@ description: "When a user wants to onboard a new model or acceleration technique
 ## 데이터 전달 규칙
 
 - 에이전트 인계는 `experiments/<exp_id>/`(`design.md`, `loop_state.json`, `raw/<run_id>/`, `review.md`, `notes.md`, `report.html`)와 `reviews/<YYYY-MM-DD>_<topic>.md` 아래의 파일 기반으로 유지한다.
-- `.agents/agents/` 및 `.agents/skills/`의 영어 원본을 한국어 동반 문서(`docs/harness_kr/`)와 깔끔하게 분리해 유지한다.
 
 ## 테스트 시나리오
 

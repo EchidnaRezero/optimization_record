@@ -14,7 +14,7 @@ uv run optrec init-exp <exp_id> --model-id <model_id> --gpu <gpu> --mode <infere
 uv run optrec audit --hf <owner/repo> [--revision <sha>]
 ```
 
-- GPU를 프로비저닝하거나 대용량 가중치를 다운로드하기 전에 `experiments/<exp_id>/design.md`(중단 규칙, 후보 순서, 예상 다운로드 크기)에 대한 사용자 승인을 받는다.
+- GPU 런타임을 프로비저닝하기 전에 `experiments/<exp_id>/design.md`(중단 규칙, 후보 순서)에 대한 사용자 승인을 받는다.
 - 원격 실행 전에 로컬 CPU 오프라인 plan/단위 테스트(`uv run pytest`)를 실행한다.
 
 ## 2. 실행 및 `experiments/<exp_id>/raw/<run_id>/` 캡처

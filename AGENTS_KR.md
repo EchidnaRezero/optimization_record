@@ -2,8 +2,8 @@
 
 ## 환경 (비서비스 Git 프로젝트)
 
-- **개발 및 오프라인 테스트**: 로컬 Windows PC (CPU), 프로젝트 로컬 환경에서 `uv`로 Python 관리. 로컬에서는 환경 독립적 검사(스키마, plan builder, store, report generator, 단위 테스트)만 실행한다.
-- **런타임 및 GPU 측정**: 원격 GPU 환경(Colab CLI를 통한 Google Colab, SSH를 통한 클라우드 GPU 서버) 또는 명시적 승인이 있을 때만 로컬 GPU를 사용한다. 승인 없이 로컬에서 GPU 의존 워크로드를 실행하거나 수 GB급 모델을 다운로드하지 않는다.
+- **개발 및 오프라인 테스트**: 로컬 Windows PC (CPU).
+- **런타임 및 GPU 측정**: 원격 GPU 환경(Colab CLI, 클라우드 SSH GPU 서버) 또는 명시적으로 요청된 로컬 GPU.
 - **프로바이더 바인딩**: 단일 프로바이더 Antigravity(`.harness/provider-lock.json`). `senior-reviewer`는 읽기 전용 Codex CLI(`gpt-6.3-astra`, high)를 primary로, `Gemini Carbon (High)`를 fallback/교차 검증으로 호출한다.
 
 ## Optimization Record 하네스
@@ -16,3 +16,4 @@
 | 날짜 | 변경 내용 | 대상 | 사유 |
 | --- | --- | --- | --- |
 | 2026-12-23 | 초기 하네스 구성 (5개 역할, 4개 스킬, Plan-Gate 자동 루프) | 전체 | 신규 `optimization_record` 프로젝트 설정 |
+| 2026-12-24 | `optrec` CLI 스킬/스캐폴딩, `audit`, `check-repo` 추가, 중복 전역 규칙 제거 | 전체 | 스킬 경량화 및 CLI 기반 저장소/보안 검사 강제 |

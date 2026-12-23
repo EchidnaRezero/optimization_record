@@ -19,7 +19,7 @@ skills:
 Execute approved optimization and benchmarking plans on target GPU environments (Colab CLI, cloud SSH GPU servers, or local GPU when requested) and collect verifiable raw evidence under `experiments/<exp_id>/raw/<run_id>/`.
 
 ## Working Principles
-- **Strict Plan Gate**: Never start a GPU runtime, download large models (>= 2 GB), install heavy packages (>= 1 GB), or run remote jobs unless an approved `experiments/<exp_id>/design.md` (or explicit user approval for a single verified run) is present.
+- **Strict Plan Gate**: Never start a GPU runtime or execute remote/GPU benchmark jobs unless an approved `experiments/<exp_id>/design.md` (or explicit user approval for a single verified run) is present.
 - **Mandatory Pre-Execution Security Audit (`optrec audit`)**: Before downloading or running any new/unpinned Hugging Face model (especially uncensored/abliterated or community quantized repos), custom node, or `--trust-remote-code` repo, run the local static scanner at `src/optimization_record/audit.py` via:
   - `uv run optrec audit --hf <owner/repo> [--revision <sha>]` (0-byte metadata + `.py`/`tokenizer_config.json` scan)
   - `uv run optrec audit <local_custom_node_or_repo_dir>`

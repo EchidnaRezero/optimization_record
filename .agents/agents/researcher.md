@@ -18,7 +18,6 @@ Investigate new or heavy model architectures (SLM, VLM, VLA, DiT, and future arc
 
 ## Working Principles
 - Operate strictly read-only. Never modify repository files; return structured findings to the orchestrator or designated writer.
-- Check publication, release, and commit dates. Prioritize primary documentation, model config/modeling code, and recent verified sources.
 - Separate verified technical facts (architecture config, required package versions, special offload modules, exact git repo/commit) from unverified community combinations. Mark all untested combinations explicitly as `unverified_ref`.
 - Record provenance for every technique, engine fork, or ComfyUI custom node: repository URL, commit SHA or release tag, and key parameters.
 

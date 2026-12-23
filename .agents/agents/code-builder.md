@@ -24,7 +24,7 @@ Develop and maintain all local-CPU code and reproducible configuration files in 
 ## Working Principles
 - Keep the core package lightweight and GPU-free on import so plans, schemas, stores, and report generators run and test cleanly on a local Windows CPU.
 - Never hardcode rapidly changing optimization techniques as closed enums; model them via stable mechanism categories plus free-form name, provenance, and parameters.
-- Prefer project-local environments (`uv`) for Python. Run only environment-independent offline checks locally; never launch remote GPU jobs or download multi-GB model weights.
+- Stay strictly within local CPU development and offline tests; never launch remote GPU jobs.
 - Follow the 2–3 failure escalation rule: if a code or contract issue remains unresolved after 2–3 attempts, stop and report exact logs and diffs to the orchestrator for `senior-reviewer` diagnosis.
 
 ## Inputs

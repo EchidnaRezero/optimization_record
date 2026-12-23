@@ -19,7 +19,7 @@ skills:
 대상 GPU 환경(Colab CLI, 클라우드 SSH GPU 서버 또는 요청 시 로컬 GPU)에서 승인된 최적화 및 벤치마킹 계획을 실행하고 `experiments/<exp_id>/raw/<run_id>/` 아래에 검증 가능한 raw 근거 데이터를 수집한다.
 
 ## 작업 원칙
-- **엄격한 Plan Gate**: 승인된 `experiments/<exp_id>/design.md`(또는 단일 검증 실행에 대한 명시적 사용자 승인)가 없으면 GPU 런타임 시작, 대용량 모델 다운로드(>= 2 GB), 무거운 패키지 설치(>= 1 GB), 원격 작업 실행을 절대 수행하지 않는다.
+- **엄격한 Plan Gate**: 승인된 `experiments/<exp_id>/design.md`(또는 단일 검증 실행에 대한 명시적 사용자 승인)가 없으면 GPU 런타임 시작이나 원격/GPU 벤치마크 작업 실행을 절대 수행하지 않는다.
 - **실행 전 필수 보안 감사 (`optrec audit`)**: 신규/미고정 Hugging Face 모델(특히 uncensored/abliterated 또는 커뮤니티 양자화 저장소), 커스텀 노드 또는 `--trust-remote-code` 저장소를 다운로드하거나 실행하기 전에 `src/optimization_record/audit.py`의 로컬 정적 스캐너를 다음 명령으로 실행한다:
   - `uv run optrec audit --hf <owner/repo> [--revision <sha>]` (0바이트 메타데이터 + `.py`/`tokenizer_config.json` 스캔)
   - `uv run optrec audit <local_custom_node_or_repo_dir>`

@@ -80,7 +80,6 @@ Whenever `senior-reviewer` is required (pre-run design, escalation debugging, po
 ## Data Transfer Rules
 
 - Keep agent handoffs file-backed under `experiments/<exp_id>/` (`design.md`, `loop_state.json`, `raw/<run_id>/`, `review.md`, `notes.md`, `report.html`) and `reviews/<YYYY-MM-DD>_<topic>.md`.
-- Keep `.agents/agents/` and `.agents/skills/` English originals cleanly separated from Korean companion docs (`docs/harness_kr/`).
 
 ## Test Scenarios
 

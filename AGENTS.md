@@ -2,8 +2,8 @@
 
 ## Environments (Non-Service Git Project)
 
-- **Development & Offline Testing**: Local Windows PC (CPU), Python managed with `uv` in a project-local environment. Run only environment-independent checks (schema, plan builder, store, report generator, unit tests) locally.
-- **Runtime & GPU Measurement**: Remote GPU environments (Google Colab via Colab CLI, cloud GPU servers via SSH) or local GPU only when explicitly approved. Do not run GPU-dependent workloads or download multi-GB models locally without approval.
+- **Development & Offline Testing**: Local Windows PC (CPU).
+- **Runtime & GPU Measurement**: Remote GPU environments (Colab CLI, cloud SSH GPU servers) or explicitly requested local GPU.
 - **Provider Binding**: Single-provider Antigravity (`.harness/provider-lock.json`), with `senior-reviewer` invoking read-only Codex CLI (`gpt-6.3-astra`, high) as primary and `Gemini Carbon (High)` as fallback/cross-check.
 
 ## Harness for Optimization Record
@@ -16,3 +16,4 @@
 | Date | Change | Target | Reason |
 | --- | --- | --- | --- |
 | 2026-12-23 | Initial Harness setup (5 roles, 4 skills, Plan-Gate auto-loop) | All | New `optimization_record` project setup |
+| 2026-12-24 | Added `optrec` CLI skills/scaffolding, `audit`, `check-repo`, removed duplicated global rules | All | Slim skills and enforce repo/security checks via CLI |
