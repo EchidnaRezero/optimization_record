@@ -55,3 +55,12 @@ uv run optrec audit <local_dir>
 ```
 
 Checks for risky weight formats (`.pkl`/`.bin`), suspicious `.py` calls (`subprocess`, `os.system`, network clients, `eval`/`exec`), and `chat_template` anomalies without downloading multi-GB weights. Exits `0` on pass and `2` if any `high` finding is detected.
+
+## 6. Pre-Commit Portable Path Check (`src/optimization_record/path_check.py`)
+
+```cmd
+uv run optrec check-paths --root .
+uv run optrec check-paths --staged --root .
+```
+
+Blocks commits containing hardcoded local/machine paths (Windows drive paths, Unix user-home paths, or local `file://` URIs). Enforced automatically via `.git/hooks/pre-commit`. Place machine-local paths in `local/.env` (`.gitignore`d) and use `{{PLACEHOLDER}}` in tracked docs.

@@ -22,7 +22,7 @@ Transform verified `experiments/<exp_id>/raw/` measurements and `senior-reviewer
    uv run optrec sync --runs-root experiments --db local/runs.sqlite
    uv run optrec report experiments/<exp_id>
    ```
-   - `optrec report` generates `experiments/<exp_id>/report_config.json` (following `design_template` `unit-a` or `ai-showcase-detail` schema) and invokes `C:\Projects\design_template\scripts\export-html.mjs` (or `DESIGN_TEMPLATE_DIR`) to validate and emit a standalone `experiments/<exp_id>/report.html`.
+   - `optrec report` generates `experiments/<exp_id>/report_config.json` (following `design_template` `unit-a` or `ai-showcase-detail` schema) and invokes `{{DESIGN_TEMPLATE_DIR}}/scripts/export-html.mjs` (resolved via `--design-template-dir`, `DESIGN_TEMPLATE_DIR` env var, or `local/.env`) to validate and emit a standalone `experiments/<exp_id>/report.html`.
    - Single run (`1` record): emits a single-run observation table (`관측 대상`) with metrics, raw links, and captured artifacts.
    - Multiple runs (`>= 2` records): emits a comparison table (`조작 대상`) with speedup/VRAM/status columns and `artifacts/` links matched by `label`.
    - When richer narrative context (`notes.md`, `review.md`) or visual artifact comparison blocks (`ai-showcase-detail`) are needed, enrich `report_config.json` and re-run `export-html.mjs`.

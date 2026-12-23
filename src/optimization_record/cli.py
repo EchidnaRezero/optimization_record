@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 from .audit import audit_hf_repo, audit_local_dir
+from .path_check import check_repository_paths
 from .report import render_report_html
 from .schema import RunRecord
 from .store import (
@@ -94,6 +95,12 @@ def _cmd_audit(args: argparse.Namespace) -> int:
     return 0 if report.passed else 2
 
 
+def _cmd_check_paths(args: argparse.Namespace) -> int:
+    result = check_repository_paths(args.root, staged_only=args.staged)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0 if result["passed"] else 2
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="optrec", description="optimization_record CLI")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -137,6 +144,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_aud.add_argument("--hf", action="store_true", help="Treat target as a Hugging Face model repo_id")
     p_aud.add_argument("--revision", default=None, help="Optional HF commit SHA or branch")
     p_aud.set_defaults(func=_cmd_audit)
+
+    p_chk = sub.add_parser("check-paths", help="Fail if tracked/staged files contain hardcoded local paths")
+    p_chk.add_argument("--root", default=".", help="Repository root directory")
+    p_chk.add_argument("--staged", action="store_true", help="Inspect only git-staged files (for pre-commit)")
+    p_chk.set_defaults(func=_cmd_check_paths)
 
     return parser
 

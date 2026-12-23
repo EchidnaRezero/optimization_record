@@ -4,14 +4,12 @@ from __future__ import annotations
 
 import datetime as dt
 import json
-import os
 import subprocess
 from pathlib import Path
 from typing import Any
 
+from .env import resolve_setting
 from .schema import RunRecord, diagnose_bottlenecks
-
-DEFAULT_DESIGN_TEMPLATE_DIR = Path(r"C:\Projects\design_template")
 
 
 def load_experiment_runs(exp_dir: str | Path) -> list[tuple[str, Path, RunRecord]]:
@@ -202,11 +200,13 @@ def render_report_html(
     if config_only:
         return config_path, None
 
-    tpl_dir = Path(
-        design_template_dir
-        or os.environ.get("DESIGN_TEMPLATE_DIR")
-        or DEFAULT_DESIGN_TEMPLATE_DIR
-    ).resolve()
+    raw_tpl_dir = resolve_setting("DESIGN_TEMPLATE_DIR", explicit=design_template_dir)
+    if not raw_tpl_dir:
+        raise ValueError(
+            "DESIGN_TEMPLATE_DIR is not configured. Pass --design-template-dir, "
+            "set DESIGN_TEMPLATE_DIR in environment, or define it in local/.env."
+        )
+    tpl_dir = Path(raw_tpl_dir).resolve()
     export_script = tpl_dir / "scripts" / "export-html.mjs"
     if not export_script.is_file():
         raise FileNotFoundError(f"design_template export script not found: {export_script}")

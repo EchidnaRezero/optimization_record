@@ -55,3 +55,12 @@ uv run optrec audit <local_dir>
 ```
 
 수 GB급 가중치를 다운로드하지 않고 위험한 가중치 형식(`.pkl`/`.bin`), 의심스러운 `.py` 호출(`subprocess`, `os.system`, 네트워크 클라이언트, `eval`/`exec`), `chat_template` 이상 징후를 점검한다. 통과 시 종료 코드 `0`, `high` 발견 사항이 감지되면 `2`로 종료한다.
+
+## 6. 커밋 전 이식 가능한 경로 검사 (`src/optimization_record/path_check.py`)
+
+```cmd
+uv run optrec check-paths --root .
+uv run optrec check-paths --staged --root .
+```
+
+하드코딩된 로컬/머신 경로(Windows 드라이브 경로, Unix 사용자 홈 경로 또는 로컬 `file://` URI)가 포함된 커밋을 차단한다. `.git/hooks/pre-commit`을 통해 자동으로 강제된다. 머신 로컬 경로는 `local/.env`(`.gitignore` 처리됨)에 두고 추적되는 문서에는 `{{PLACEHOLDER}}`를 사용한다.

@@ -22,7 +22,7 @@ description: "When verified raw experiment runs and senior-reviewer verdicts are
    uv run optrec sync --runs-root experiments --db local/runs.sqlite
    uv run optrec report experiments/<exp_id>
    ```
-   - `optrec report`는 `experiments/<exp_id>/report_config.json`(`design_template`의 `unit-a` 또는 `ai-showcase-detail` 스키마 준수)을 생성하고 `C:\Projects\design_template\scripts\export-html.mjs`(또는 `DESIGN_TEMPLATE_DIR`)를 호출해 검증 및 독립 실행형 `experiments/<exp_id>/report.html`을 출력한다.
+   - `optrec report`는 `experiments/<exp_id>/report_config.json`(`design_template`의 `unit-a` 또는 `ai-showcase-detail` 스키마 준수)을 생성하고 `{{DESIGN_TEMPLATE_DIR}}/scripts/export-html.mjs`(`--design-template-dir`, `DESIGN_TEMPLATE_DIR` 환경 변수 또는 `local/.env`로 해석)를 호출해 검증 및 독립 실행형 `experiments/<exp_id>/report.html`을 출력한다.
    - 단일 실행(레코드 `1`개): 지표, raw 링크, 캡처된 아티팩트가 포함된 단일 실행 관측 표(`관측 대상`)를 출력한다.
    - 다중 실행(레코드 `>= 2`개): 속도 향상/VRAM/상태 열과 `label`별로 매칭된 `artifacts/` 링크가 포함된 비교 표(`조작 대상`)를 출력한다.
    - 더 풍부한 서술적 맥락(`notes.md`, `review.md`)이나 시각적 아티팩트 비교 블록(`ai-showcase-detail`)이 필요하면 `report_config.json`을 보강하고 `export-html.mjs`를 다시 실행한다.

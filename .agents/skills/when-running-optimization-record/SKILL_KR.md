@@ -24,7 +24,7 @@ description: "When a user wants to onboard a new model or acceleration technique
 `senior-reviewer`가 필요한 모든 시점(실행 전 설계, 에스컬레이션 디버깅, 실행 후 판정, 피어 교차 검증)에 적용한다:
 1. **Primary (기본)**: 엄격한 읽기 전용 모드로 비대화형 Codex CLI를 실행한다:
    ```cmd
-   codex exec -m gpt-6.3-astra -c model_reasoning_effort="high" -s read-only -C "C:\Projects\optimization_record" "<정확한 파일 경로를 참조하는 프롬프트>"
+   codex exec -m gpt-6.3-astra -c model_reasoning_effort="high" -s read-only -C "{{PROJECT_ROOT}}" "<정확한 파일 경로를 참조하는 프롬프트>"
    ```
    필요시 실행 전후 `git status`를 확인한다. `senior-reviewer`는 절대 파일을 수정하면 안 된다.
 2. **Fallback**: 할당량, 인증 또는 사용 불가로 Codex CLI가 실패하면 Antigravity `senior-reviewer` 서브에이전트(`Model: "Gemini Carbon (High)"`)로 폴백하고 폴백 사유를 `review.md`에 기록한다. Codex 승인/샌드박스 플래그를 조용히 완화하지 않는다.

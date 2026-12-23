@@ -25,4 +25,4 @@ Backend Plan Builder                 + BackendAdapter (http/comfyui/       ├�
 
 - 기본 표 중심 비교·단발 실측: `unit-a` 스키마 생성 (`validateUnitACorrespondence` 규칙 준수)
 - 이미지(DiT)·히트맵(SLM)·텍스트 비교·구간 분해 포함 실험: `ai-showcase-detail` 스키마 생성 (`exp-setup`, `exp-metrics`, `exp-results` + `cards`/`diagram`)
-- `DESIGN_TEMPLATE_DIR` 환경변수(기본값 `C:\Projects\design_template`)의 `scripts/export-html.mjs`를 호출해 단일 파일 `report.html`을 출력한다.
+- `DESIGN_TEMPLATE_DIR`(`--design-template-dir` 인자, 환경변수, 또는 `local/.env`의 `{{DESIGN_TEMPLATE_DIR}}`) 아래 `scripts/export-html.mjs`를 호출해 단일 파일 `report.html`을 출력한다.

@@ -24,7 +24,7 @@ Coordinate the 5-role team (`researcher`, `code-builder`, `gpu-runner`, `senior-
 Whenever `senior-reviewer` is required (pre-run design, escalation debugging, post-run verdict, or peer cross-check):
 1. **Primary (default)**: Run non-interactive Codex CLI in strictly read-only mode:
    ```cmd
-   codex exec -m gpt-6.3-astra -c model_reasoning_effort="high" -s read-only -C "C:\Projects\optimization_record" "<prompt referencing exact file paths>"
+   codex exec -m gpt-6.3-astra -c model_reasoning_effort="high" -s read-only -C "{{PROJECT_ROOT}}" "<prompt referencing exact file paths>"
    ```
    Verify `git status` before and after if needed; `senior-reviewer` must never edit files.
 2. **Fallback**: If Codex CLI fails due to quota, auth, or unavailability, fall back to the Antigravity `senior-reviewer` subagent (`Model: "Gemini Carbon (High)"`) and note the fallback reason in `review.md`. Do not silently relax Codex approval/sandbox flags.
