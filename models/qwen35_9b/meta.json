@@ -1,0 +1,9 @@
+{
+  "model_id": "Qwen3.5-9B",
+  "display_name": "Qwen3.5-9B",
+  "primary_family": "slm",
+  "tags": ["slm", "hybrid-attention"],
+  "modes": ["inference"],
+  "status": "unverified_ref",
+  "summary": "스펙 및 로딩/하이브리드 어텐션 이슈 정리 완료 (단독 서빙 실측 대기)"
+}

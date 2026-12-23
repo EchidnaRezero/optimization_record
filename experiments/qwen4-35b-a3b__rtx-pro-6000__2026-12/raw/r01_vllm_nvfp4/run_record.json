@@ -1,0 +1,82 @@
+{
+  "model_id": "Qwen/Qwen4-35B-A3B-FP8",
+  "engine": {
+    "name": "vllm",
+    "version": "0.36.0rc1.dev154+gd85892a64",
+    "commit": "d85892a64",
+    "torch_version": "2.14.0",
+    "cuda_version": "13.2",
+    "triton_version": "3.8.0",
+    "transformers_version": "5.27.1",
+    "repo_url": null,
+    "dirty": null
+  },
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "latency_ms": 624810.0,
+  "architecture_family": "slm",
+  "mode": "inference",
+  "backend_type": "http_server",
+  "record_level": "verified_run",
+  "status": "ok",
+  "run_id": "r01_vllm_nvfp4",
+  "baseline_run_id": null,
+  "techniques": [
+    {
+      "category": "quantization",
+      "name": "fp8_weights_nvfp4_kv",
+      "implementation": {
+        "engine": "vllm",
+        "flashinfer_python": "0.7.7"
+      },
+      "params": {
+        "kv_cache_dtype": "nvfp4",
+        "indexer_kv_dtype": "fp8"
+      }
+    },
+    {
+      "category": "offload",
+      "name": "engram_ple_cpu_offload",
+      "implementation": {
+        "module": "ngram_embedding",
+        "dtype": "float8_e4m3fn",
+        "pinned": true
+      },
+      "params": {
+        "cpu_offload": true
+      }
+    }
+  ],
+  "options": {
+    "max_model_len": 65536,
+    "max_num_seqs": 1,
+    "gpu_memory_utilization": 0.9,
+    "disable_flashinfer_autotune": true,
+    "enable_prefix_caching": false,
+    "reasoning_parser": "qwen4",
+    "seed": 42
+  },
+  "metrics": {
+    "tok_per_s": 171.3,
+    "mean_request_s": 28.81,
+    "median_request_s": 26.13,
+    "sample_count": 11,
+    "model_weights_gib": 36.51,
+    "kv_cache_gib": 46.39
+  },
+  "quality": {
+    "caption_json_rate": 1.0,
+    "refusal_rate": 0.0,
+    "caption_mean_score": 92.0
+  },
+  "artifacts": [],
+  "batch_size": 1,
+  "input_tokens": 7766,
+  "output_tokens": 4745,
+  "reasoning_tokens": 4277,
+  "finish_reason": "stop",
+  "peak_gpu_memory_mib": 84890.0,
+  "peak_cpu_memory_mib": null,
+  "gpu_utilization_pct": null,
+  "cold_start_ms": 596000.0,
+  "error_message": null
+}

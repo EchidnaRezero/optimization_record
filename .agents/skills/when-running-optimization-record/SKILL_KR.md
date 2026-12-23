@@ -66,8 +66,8 @@ description: "When a user wants to onboard a new model or acceleration technique
    - `scribe`(`Gemini Helium (Medium)`)에 위임해 `experiments/<exp_id>/review.md` 작성, `report.html` 생성, SQLite 동기화, `models/<model>/overview.md`, `recipes/`, `issues.md`(실패/OOM 라운드용), `techniques/<tech>.md`(메커니즘 발견 시)를 업데이트한다.
    - 최종 요약, 중단 사유, 최고 레시피 경로, `report.html` 링크를 사용자에게 보고한다.
 
-### Track D — 트러블슈팅 / 코드 유지보수
-- **코드/store/리포트 변경**: `code-builder`(`Gemini Neon (High)` 또는 소규모 편집은 `Medium`)에 위임하고 오프라인 테스트를 실행하며, 중요 변경에는 `senior-reviewer`를 호출한다.
+### Track D — 트러블슈팅 / 코드 유지보수 / 문서-코드 정합성
+- **코드/store/리포트 변경**: `code-builder`(`Gemini Neon (High)` 또는 소규모 편집은 `Medium`)에 위임하고 오프라인 테스트를 실행하며, 중요 변경 또는 **문서 ↔ 설계/코드 정합성 리뷰**(`docs/`, `models/`, `README.md`, `src/` 일관성 검증)에는 `senior-reviewer`를 호출한다.
 - **실패한 실행 디버깅**: 기존 `raw/` 로그와 코드에 대해 `senior-reviewer` 호출 -> `code-builder` 또는 `gpu-runner`로 수정 적용 -> `scribe`를 통해 `models/<model>/issues.md`에 근본 원인 기록.
 
 ## 오류 처리 및 에스컬레이션 정책

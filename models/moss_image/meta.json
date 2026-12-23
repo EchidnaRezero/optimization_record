@@ -1,0 +1,9 @@
+{
+  "model_id": "Comfy-Org/MOSS-Image",
+  "display_name": "MOSS-Image",
+  "primary_family": "dit",
+  "tags": ["dit", "t2i", "comfyui"],
+  "modes": ["inference", "train"],
+  "status": "analyzed",
+  "summary": "L4 24GB ComfyUI INT8+cu130+no-dynamic-vram (~28.5–31s, 5.86 GiB, 6~7.5x 개선)"
+}

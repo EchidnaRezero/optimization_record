@@ -1,0 +1,157 @@
+{
+  "template": "unit-a",
+  "title": "Qwen/Qwen4-35B-A3B, Qwen/Qwen4-35B-A3B-FP8 — Colab G4 (NVIDIA RTX PRO 6000 Blackwell 96GB), NVIDIA RTX PRO 6000 Blackwell Server Edition 최적화 실측 리포트",
+  "purposes": [
+    {
+      "id": "p1",
+      "text": "최적화 조합별 VRAM·속도·안정성 차이를 동일 기준으로 비교한다."
+    }
+  ],
+  "setups": [
+    {
+      "purposeId": "p1",
+      "title": "실측 대상 및 통제 조건",
+      "action": "각 실행 조합을 외부 HardwareProbe로 감싸 측정하고 raw/run_record.json으로 수집한다.",
+      "verdict": "status=ok 및 목표 VRAM/속도 충족 여부로 채택 가능성을 판정한다.",
+      "variableRole": "조작 대상",
+      "variableLabel": "실행 조합",
+      "variableItems": [
+        "r01_vllm_nvfp4",
+        "r02_vllm_bf16_g4"
+      ],
+      "controlled": [
+        "모델: Qwen/Qwen4-35B-A3B, Qwen/Qwen4-35B-A3B-FP8",
+        "GPU: Colab G4 (NVIDIA RTX PRO 6000 Blackwell 96GB), NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "실행 모드: inference"
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "purposeId": "p1",
+      "name": "Active Time (ms)",
+      "reason": "Cold start를 제외한 실제 추론/학습 소요 시간",
+      "tone": "zone-a"
+    },
+    {
+      "purposeId": "p1",
+      "name": "Peak VRAM (MiB)",
+      "reason": "실행 중 관측된 최대 GPU 메모리 점유량",
+      "tone": "zone-b"
+    },
+    {
+      "purposeId": "p1",
+      "name": "Primary Throughput",
+      "reason": "모델·모드별 핵심 처리 속도 (tok/s, step/s, Hz 등)",
+      "tone": "zone-c"
+    },
+    {
+      "purposeId": "p1",
+      "name": "Status",
+      "reason": "실행 성공 여부 및 검증 상태",
+      "tone": "ok"
+    }
+  ],
+  "results": [
+    {
+      "purposeId": "p1",
+      "title": "실측 결과 요약",
+      "table": {
+        "firstColHeader": "실행 조합",
+        "columns": [
+          {
+            "label": "Active Time (ms)",
+            "metricRef": "Active Time (ms)",
+            "align": "right"
+          },
+          {
+            "label": "Peak VRAM (MiB)",
+            "metricRef": "Peak VRAM (MiB)",
+            "align": "right"
+          },
+          {
+            "label": "Primary Throughput",
+            "metricRef": "Primary Throughput",
+            "align": "right"
+          },
+          {
+            "label": "Status",
+            "metricRef": "Status",
+            "align": "left"
+          }
+        ],
+        "rows": [
+          {
+            "label": "r01_vllm_nvfp4",
+            "targetRef": "r01_vllm_nvfp4",
+            "cells": [
+              {
+                "value": "28810.0",
+                "align": "right"
+              },
+              {
+                "value": "84890",
+                "align": "right"
+              },
+              {
+                "value": "171.3 tok/s",
+                "align": "right"
+              },
+              {
+                "value": "ok (verified_run)",
+                "tone": "ok"
+              }
+            ]
+          },
+          {
+            "label": "r02_vllm_bf16_g4",
+            "targetRef": "r02_vllm_bf16_g4",
+            "cells": [
+              {
+                "value": "0.0",
+                "align": "right"
+              },
+              {
+                "value": "90317",
+                "align": "right"
+              },
+              {
+                "value": "—",
+                "align": "right"
+              },
+              {
+                "value": "ok (verified_run)",
+                "tone": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "limits": [
+    {
+      "purposeId": "p1",
+      "items": [
+        "r01_vllm_nvfp4: 자동 진단 플래그 — cold_start, batch_one_idle_risk, high_reasoning_ratio"
+      ]
+    }
+  ],
+  "repro": [
+    {
+      "label": "원본 RAW 데이터 및 산출물",
+      "text": "모든 수치는 아래 run_record.json에서 자동 집계되었습니다.",
+      "links": [
+        {
+          "label": "r01_vllm_nvfp4 (run_record.json)",
+          "href": "raw/r01_vllm_nvfp4/run_record.json"
+        },
+        {
+          "label": "r02_vllm_bf16_g4 (run_record.json)",
+          "href": "raw/r02_vllm_bf16_g4/run_record.json"
+        }
+      ]
+    }
+  ],
+  "date": "2026-12-21"
+}

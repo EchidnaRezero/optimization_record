@@ -1,0 +1,48 @@
+---
+name: when-querying-or-syncing-catalog
+description: "When any agent or user needs to validate raw run_record.json files, synchronize models/*/meta.json and experiments/**/run_record.json into the rebuildable SQLite catalog (local/runs.sqlite), regenerate models/index.md, or run read-only SQLite queries by model, architecture family, GPU, engine, mode, or verification status via the optrec CLI, use this skill. Do not use for running GPU benchmarks (use when-benchmarking-and-recording) or authoring overview/recipe/issue prose (use when-publishing-recipes-and-reports)."
+---
+
+# 카탈로그 조회 및 동기화 시 (When Querying or Syncing Catalog)
+
+raw 레코드 검증, SQLite 모델+실행 카탈로그 재구축, `models/index.md` 재생성, 읽기 전용 조회의 단일 진실 공급원으로 로컬 `optrec` CLI(`src/optimization_record/cli.py`)를 사용한다.
+
+## 1. Raw 레코드 검증
+
+```cmd
+uv run optrec validate experiments
+```
+
+동기화나 발행 전에 실행하여 모든 `run_record.json`이 스키마 불변 조건을 만족하는지 보장한다.
+
+## 2. SQLite 카탈로그 동기화 및 `models/index.md` 재생성
+
+```cmd
+uv run optrec sync --runs-root experiments --models-root models --db local/runs.sqlite --index-out models/index.md
+```
+
+- `local/runs.sqlite`(`.gitignore` 처리됨, 항상 재구축 가능)의 `runs` 및 `models` 테이블을 모두 재구축한다.
+- `primary_family`별로 그룹화되고 조인된 GPU 및 실행 횟수가 포함된 `models/index.md`를 자동으로 재생성한다.
+- 선택 사항: `--catalog-out <path>`를 추가하면 정제된 카탈로그 JSON(로컬 경로 및 raw 옵션 제거됨)을 내보낸다.
+
+## 3. 읽기 전용 조회 (`researcher`, `senior-reviewer`, `orchestrator`)
+
+인덱싱된 모델 조회:
+```cmd
+uv run optrec query --target models --db local/runs.sqlite
+uv run optrec query --target models --arch dit --status analyzed --db local/runs.sqlite
+```
+
+인덱싱된 실행 조회:
+```cmd
+uv run optrec query --target runs --gpu "NVIDIA L4 24GB" --db local/runs.sqlite
+uv run optrec query --target runs --arch slm --mode inference --record-level analyzed --db local/runs.sqlite
+```
+
+## 4. 실험 HTML 리포트 빌드
+
+```cmd
+uv run optrec report experiments/<exp_id>
+```
+
+`report_config.json`을 생성하고 `design_template`의 `export-html.mjs`를 호출해 독립 실행형 `experiments/<exp_id>/report.html`을 생성한다.

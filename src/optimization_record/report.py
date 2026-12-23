@@ -38,6 +38,8 @@ def _format_throughput(run: RunRecord) -> str:
         return f"{run.metrics['tok_per_s']} tok/s"
     if "steps_per_s" in run.metrics:
         return f"{run.metrics['steps_per_s']} step/s"
+    if "seconds_per_image" in run.metrics:
+        return f"{run.metrics['seconds_per_image']} s/img"
     if "hz" in run.metrics:
         return f"{run.metrics['hz']} Hz"
     if "samples_per_sec" in run.metrics:

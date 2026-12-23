@@ -66,8 +66,8 @@ Whenever `senior-reviewer` is required (pre-run design, escalation debugging, po
    - Delegate to `scribe` (`Gemini Helium (Medium)`) to write `experiments/<exp_id>/review.md`, generate `report.html`, sync SQLite, update `models/<model>/overview.md`, `recipes/`, `issues.md` (for failed/OOM rounds), and `techniques/<tech>.md` (if mechanism findings emerged).
    - Report final summary, stop reason, best recipe path, and `report.html` link to the user.
 
-### Track D — Troubleshooting / Code Maintenance
-- **Code/store/report changes**: Delegate to `code-builder` (`Gemini Neon (High)` or `Medium` for minor edits), run offline tests, and invoke `senior-reviewer` for non-trivial changes.
+### Track D — Troubleshooting / Code Maintenance / Doc-Code Alignment
+- **Code/store/report changes**: Delegate to `code-builder` (`Gemini Neon (High)` or `Medium` for minor edits), run offline tests, and invoke `senior-reviewer` for non-trivial changes or **Doc ↔ Design/Code Alignment Review** (verifying `docs/`, `models/`, `README.md`, and `src/` stay consistent).
 - **Debugging failed runs**: Invoke `senior-reviewer` on existing `raw/` logs and code -> apply fix via `code-builder` or `gpu-runner` -> record root cause in `models/<model>/issues.md` via `scribe`.
 
 ## Error Handling and Escalation Policy

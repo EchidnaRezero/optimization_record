@@ -1,0 +1,80 @@
+{
+  "model_id": "Qwen/Qwen4-35B-A3B-FP8",
+  "engine": {
+    "name": "vllm",
+    "version": "0.36.0rc1.dev479+g25da15496",
+    "commit": "25da15496",
+    "torch_version": null,
+    "cuda_version": null,
+    "triton_version": null,
+    "transformers_version": null,
+    "repo_url": null,
+    "dirty": null
+  },
+  "gpu": "Colab G4 (NVIDIA RTX PRO 6000 Blackwell 96GB)",
+  "latency_ms": 18600.0,
+  "architecture_family": "slm",
+  "mode": "inference",
+  "backend_type": "http_server",
+  "record_level": "analyzed",
+  "status": "ok",
+  "run_id": "r01_qwen4_fp8_g4",
+  "baseline_run_id": null,
+  "techniques": [
+    {
+      "category": "quantization",
+      "name": "fp8_weights_nvfp4_kv",
+      "implementation": {
+        "engine": "vllm"
+      },
+      "params": {
+        "kv_cache_dtype": "nvfp4",
+        "indexer_kv_dtype": "fp8",
+        "max_model_len": 1048576
+      }
+    },
+    {
+      "category": "offload",
+      "name": "ple_cpu_offload",
+      "implementation": {
+        "module": "ngram_embedding"
+      },
+      "params": {
+        "cpu_offload": true
+      }
+    }
+  ],
+  "options": {
+    "max_model_len": 1048576,
+    "max_num_seqs": 8,
+    "reasoning_parser": "qwen3",
+    "tool_call_parser": "qwen3_coder",
+    "eval_set": "Q0 gate + math26 (no_tool)"
+  },
+  "metrics": {
+    "tok_per_s": 155.9,
+    "conc8_tok_per_s": 559.2,
+    "kv_cache_gib": 46.7,
+    "math26_score": "156/182 (85.71%)",
+    "math26_completion_tokens": 1212271
+  },
+  "quality": {
+    "score": 156,
+    "max_score": 182,
+    "score_pct": 85.71,
+    "perfect_count": 19,
+    "total_items": 26,
+    "q0_gates": "math 3/3, tool 5/5, mm_json pass"
+  },
+  "artifacts": [],
+  "batch_size": 8,
+  "input_tokens": 0,
+  "output_tokens": 1212271,
+  "reasoning_tokens": null,
+  "finish_reason": "stop",
+  "peak_gpu_memory_mib": 87653.0,
+  "peak_cpu_memory_mib": null,
+  "gpu_utilization_pct": null,
+  "cold_start_ms": 0.0,
+  "error_message": null
+}

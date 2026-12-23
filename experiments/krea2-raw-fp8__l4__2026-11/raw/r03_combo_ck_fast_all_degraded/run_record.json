@@ -1,0 +1,69 @@
+{
+  "model_id": "Comfy-Org/Krea-2",
+  "engine": {
+    "name": "comfyui",
+    "version": null,
+    "commit": null,
+    "torch_version": null,
+    "cuda_version": null,
+    "triton_version": null,
+    "transformers_version": null,
+    "repo_url": null,
+    "dirty": null
+  },
+  "gpu": "NVIDIA L4 24GB",
+  "latency_ms": 142710.0,
+  "architecture_family": "dit",
+  "mode": "inference",
+  "backend_type": "comfyui",
+  "record_level": "analyzed",
+  "status": "ok",
+  "run_id": "r03_combo_ck_fast_all_degraded",
+  "baseline_run_id": "r01_baseline_sdpa",
+  "techniques": [
+    {
+      "category": "attention_kernel",
+      "name": "ck_int8_attention",
+      "implementation": {
+        "flag": "--use-ck-attention"
+      },
+      "params": {}
+    },
+    {
+      "category": "custom_kernel",
+      "name": "comfyui_fast_all_with_fp16acc",
+      "implementation": {
+        "flag": "--fast"
+      },
+      "params": {
+        "fp16_accumulation": true
+      }
+    }
+  ],
+  "options": {
+    "preset": "combo_ck_fast_all",
+    "seed": 42,
+    "steps": 32
+  },
+  "metrics": {
+    "seconds_per_image": 142.71,
+    "s_per_fwd": 2.138,
+    "speedup": 1.24
+  },
+  "quality": {
+    "psnr_db": 23.01,
+    "hf_ratio": 1.068,
+    "note": "grain + right-edge hallucination artifact"
+  },
+  "artifacts": [],
+  "batch_size": 1,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "reasoning_tokens": null,
+  "finish_reason": null,
+  "peak_gpu_memory_mib": 13752.32,
+  "peak_cpu_memory_mib": null,
+  "gpu_utilization_pct": null,
+  "cold_start_ms": 0.0,
+  "error_message": null
+}

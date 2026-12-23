@@ -1,0 +1,9 @@
+{
+  "model_id": "Comfy-Org/Krea-2",
+  "display_name": "Krea 2 (Raw FP8 / Turbo)",
+  "primary_family": "dit",
+  "tags": ["dit", "t2i", "comfyui"],
+  "modes": ["inference"],
+  "status": "analyzed",
+  "summary": "L4 24GB Raw FP8: ck + safe --fast + EasyCache(0.20, s=0.25) -> 61.6s (2.87x, 13.43 GB)"
+}

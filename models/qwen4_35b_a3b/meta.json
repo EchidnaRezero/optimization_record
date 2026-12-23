@@ -1,0 +1,9 @@
+{
+  "model_id": "Qwen/Qwen4-35B-A3B-FP8",
+  "display_name": "Qwen4-35B-A3B (FP8 / BF16)",
+  "primary_family": "slm",
+  "tags": ["slm", "vlm", "moe", "reasoning"],
+  "modes": ["inference"],
+  "status": "analyzed",
+  "summary": "G4 96GB FP8+nvfp4 KV (conc=8 559.2 tok/s, 87.7 GiB) · BF16 (88.2 GiB, KV 18.6 GiB)"
+}

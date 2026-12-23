@@ -1,0 +1,79 @@
+{
+  "model_id": "Comfy-Org/Krea-2",
+  "engine": {
+    "name": "comfyui",
+    "version": null,
+    "commit": null,
+    "torch_version": null,
+    "cuda_version": null,
+    "triton_version": null,
+    "transformers_version": null,
+    "repo_url": null,
+    "dirty": null
+  },
+  "gpu": "NVIDIA L4 24GB",
+  "latency_ms": 61600.0,
+  "architecture_family": "dit",
+  "mode": "inference",
+  "backend_type": "comfyui",
+  "record_level": "analyzed",
+  "status": "ok",
+  "run_id": "r05_fix_full_safe_ec25",
+  "baseline_run_id": "r01_baseline_sdpa",
+  "techniques": [
+    {
+      "category": "attention_kernel",
+      "name": "ck_int8_attention",
+      "implementation": {
+        "flag": "--use-ck-attention"
+      },
+      "params": {}
+    },
+    {
+      "category": "custom_kernel",
+      "name": "comfyui_fast_safe",
+      "implementation": {
+        "flags": ["cublas_ops", "fp8_matrix_mult", "autotune"]
+      },
+      "params": {
+        "fp16_accumulation": false
+      }
+    },
+    {
+      "category": "caching_or_skip",
+      "name": "easycache",
+      "implementation": {
+        "engine": "comfyui"
+      },
+      "params": {
+        "threshold": 0.2,
+        "start": 0.25
+      }
+    }
+  ],
+  "options": {
+    "preset": "fix_full_safe_ec25",
+    "seed": 42,
+    "steps": 32
+  },
+  "metrics": {
+    "seconds_per_image": 61.6,
+    "s_per_fwd": 2.02,
+    "speedup": 2.87
+  },
+  "quality": {
+    "psnr_db": 27.16,
+    "hf_ratio": 0.917
+  },
+  "artifacts": [],
+  "batch_size": 1,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "reasoning_tokens": null,
+  "finish_reason": null,
+  "peak_gpu_memory_mib": 13752.32,
+  "peak_cpu_memory_mib": null,
+  "gpu_utilization_pct": null,
+  "cold_start_ms": 0.0,
+  "error_message": null
+}

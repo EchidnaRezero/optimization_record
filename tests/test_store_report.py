@@ -165,3 +165,49 @@ def test_unit_a_report_config_and_cli(tmp_dir):
     assert cli_main(["validate", str(exp_dir)]) == 0
     assert cli_main(["report", str(exp_dir), "--config-only", "--date", "2026-12-23"]) == 0
     assert (exp_dir / "report_config.json").is_file()
+
+
+def test_models_table_and_index_generation(tmp_dir):
+    models_root = tmp_dir / "models"
+    (models_root / "flux_dev").mkdir(parents=True)
+    (models_root / "flux_dev" / "meta.json").write_text(
+        json.dumps(
+            {
+                "model_id": "FLUX-dev",
+                "display_name": "FLUX.1-dev",
+                "primary_family": "dit",
+                "tags": ["dit", "t2i"],
+                "modes": ["inference"],
+                "status": "analyzed",
+                "summary": "L4 24GB verified",
+            }
+        ),
+        encoding="utf-8",
+    )
+    runs_root = tmp_dir / "experiments"
+    RunRecord("FLUX-dev", EngineInfo("comfyui"), "L4", 5000.0, architecture_family="dit").save(
+        runs_root / "e1" / "raw" / "r1" / "run_record.json"
+    )
+    db = tmp_dir / "runs.sqlite"
+    idx = models_root / "index.md"
+    assert (
+        cli_main(
+            [
+                "sync",
+                "--runs-root",
+                str(runs_root),
+                "--models-root",
+                str(models_root),
+                "--db",
+                str(db),
+                "--index-out",
+                str(idx),
+            ]
+        )
+        == 0
+    )
+    text = idx.read_text(encoding="utf-8")
+    assert "## DIT" in text
+    assert "`flux_dev`" in text
+    assert "L4 (1)" in text
+    assert cli_main(["query", "--target", "models", "--arch", "dit", "--db", str(db)]) == 0

@@ -1,0 +1,62 @@
+{
+  "model_id": "Comfy-Org/MOSS-Image",
+  "engine": {
+    "name": "comfyui",
+    "version": "0.47+",
+    "commit": null,
+    "torch_version": "cu130",
+    "cuda_version": "13.0",
+    "triton_version": null,
+    "transformers_version": null,
+    "repo_url": null,
+    "dirty": null
+  },
+  "gpu": "NVIDIA L4 24GB",
+  "latency_ms": 31000.0,
+  "architecture_family": "dit",
+  "mode": "inference",
+  "backend_type": "comfyui",
+  "record_level": "analyzed",
+  "status": "ok",
+  "run_id": "r02_cu130_nodynamic_spectrum",
+  "baseline_run_id": "r03_cu126_eager",
+  "techniques": [
+    {
+      "category": "quantization",
+      "name": "int8_comfy_kitchen_cuda",
+      "implementation": {
+        "torch": "cu130"
+      },
+      "params": {}
+    },
+    {
+      "category": "caching_or_skip",
+      "name": "spectrum_ksampler",
+      "implementation": {
+        "repo": "https://github.com/sorryhyun/ComfyUI-Spectrum-KSampler.git"
+      },
+      "params": {
+        "disable_dynamic_vram": true
+      }
+    }
+  ],
+  "options": {
+    "argv_flag": "--disable-dynamic-vram",
+    "torch_cuda": "cu130"
+  },
+  "metrics": {
+    "seconds_per_image": 31.0
+  },
+  "quality": {},
+  "artifacts": [],
+  "batch_size": 1,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "reasoning_tokens": null,
+  "finish_reason": null,
+  "peak_gpu_memory_mib": null,
+  "peak_cpu_memory_mib": null,
+  "gpu_utilization_pct": null,
+  "cold_start_ms": 0.0,
+  "error_message": null
+}

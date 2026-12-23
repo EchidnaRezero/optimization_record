@@ -1,0 +1,56 @@
+{
+  "model_id": "Comfy-Org/MOSS-Image",
+  "engine": {
+    "name": "comfyui",
+    "version": null,
+    "commit": null,
+    "torch_version": "2.14.1+cu130",
+    "cuda_version": "13.0",
+    "triton_version": null,
+    "transformers_version": null,
+    "repo_url": null,
+    "dirty": null
+  },
+  "gpu": "NVIDIA L4 24GB",
+  "latency_ms": 28500.0,
+  "architecture_family": "dit",
+  "mode": "inference",
+  "backend_type": "comfyui",
+  "record_level": "verified_run",
+  "status": "ok",
+  "run_id": "r01_comfyui_int8_convrot",
+  "baseline_run_id": null,
+  "techniques": [
+    {
+      "category": "quantization",
+      "name": "int8_convrot",
+      "implementation": {
+        "kernel": "comfy_kitchen CUDA INT8",
+        "diffusion": "moss_image_base_int8_convrot.safetensors",
+        "text_encoder": "qwen3.5_9b_int8_convrot.safetensors",
+        "vae": "flux2-vae.safetensors"
+      },
+      "params": {}
+    }
+  ],
+  "options": {
+    "runtime": "Colab L4 24GB"
+  },
+  "metrics": {
+    "seconds_per_image": 28.5
+  },
+  "quality": {
+    "visual_check": "pass (5-scene cross-validation)"
+  },
+  "artifacts": [],
+  "batch_size": 1,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "reasoning_tokens": null,
+  "finish_reason": null,
+  "peak_gpu_memory_mib": 6000.64,
+  "peak_cpu_memory_mib": null,
+  "gpu_utilization_pct": null,
+  "cold_start_ms": 0.0,
+  "error_message": null
+}

@@ -1,0 +1,9 @@
+{
+  "model_id": "meta-models/Muse-Glimmer-1.5-30B",
+  "display_name": "Muse-Glimmer-1.5-30B",
+  "primary_family": "slm",
+  "tags": ["slm", "reasoning"],
+  "modes": ["inference"],
+  "status": "analyzed",
+  "summary": "G4 96GB BF16 vLLM (conc=8 177.3 tok/s, 79.8 GiB, 수학 26문항 167/182)"
+}

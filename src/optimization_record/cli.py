@@ -8,7 +8,14 @@ from pathlib import Path
 
 from .report import render_report_html
 from .schema import RunRecord
-from .store import export_catalog_json, query_runs, sync_runs
+from .store import (
+    export_catalog_json,
+    generate_models_index_md,
+    query_models,
+    query_runs,
+    sync_models,
+    sync_runs,
+)
 
 
 def _cmd_validate(args: argparse.Namespace) -> int:
@@ -24,8 +31,15 @@ def _cmd_validate(args: argparse.Namespace) -> int:
 
 
 def _cmd_sync(args: argparse.Namespace) -> int:
-    count = sync_runs(args.db, args.runs_root)
-    print(f"Synced {count} run(s) into {args.db}")
+    run_count = sync_runs(args.db, args.runs_root)
+    print(f"Synced {run_count} run(s) into {args.db}")
+    models_root = Path(args.models_root)
+    if models_root.is_dir():
+        model_count = sync_models(args.db, models_root)
+        print(f"Synced {model_count} model(s) into {args.db}")
+        if args.index_out:
+            idx = generate_models_index_md(args.db, args.index_out)
+            print(f"Generated model index -> {idx}")
     if args.catalog_out:
         out = export_catalog_json(args.db, args.catalog_out)
         print(f"Exported catalog JSON -> {out}")
@@ -33,16 +47,23 @@ def _cmd_sync(args: argparse.Namespace) -> int:
 
 
 def _cmd_query(args: argparse.Namespace) -> int:
-    rows = query_runs(
-        args.db,
-        model_id=args.model,
-        architecture_family=args.arch,
-        mode=args.mode,
-        gpu=args.gpu,
-        engine_name=args.engine,
-        record_level=args.record_level,
-        status=args.status,
-    )
+    if args.target == "models":
+        rows = query_models(
+            args.db,
+            primary_family=args.arch,
+            status=args.status,
+        )
+    else:
+        rows = query_runs(
+            args.db,
+            model_id=args.model,
+            architecture_family=args.arch,
+            mode=args.mode,
+            gpu=args.gpu,
+            engine_name=args.engine,
+            record_level=args.record_level,
+            status=args.status,
+        )
     print(json.dumps(rows, ensure_ascii=False, indent=2))
     return 0
 
@@ -71,13 +92,16 @@ def build_parser() -> argparse.ArgumentParser:
     p_val.add_argument("path", help="File or directory to validate")
     p_val.set_defaults(func=_cmd_validate)
 
-    p_sync = sub.add_parser("sync", help="Sync raw run_record.json files into SQLite")
+    p_sync = sub.add_parser("sync", help="Sync raw runs and model meta.json into SQLite")
     p_sync.add_argument("--runs-root", default="experiments", help="Root directory containing raw runs")
+    p_sync.add_argument("--models-root", default="models", help="Root directory containing models/*/meta.json")
     p_sync.add_argument("--db", default="local/runs.sqlite", help="SQLite DB path")
+    p_sync.add_argument("--index-out", default="models/index.md", help="Output path for generated models/index.md")
     p_sync.add_argument("--catalog-out", default=None, help="Optional catalog JSON output path")
     p_sync.set_defaults(func=_cmd_sync)
 
-    p_q = sub.add_parser("query", help="Query indexed runs from SQLite")
+    p_q = sub.add_parser("query", help="Query indexed runs or models from SQLite")
+    p_q.add_argument("--target", choices=["runs", "models"], default="runs")
     p_q.add_argument("--db", default="local/runs.sqlite")
     p_q.add_argument("--model", default=None)
     p_q.add_argument("--arch", default=None)

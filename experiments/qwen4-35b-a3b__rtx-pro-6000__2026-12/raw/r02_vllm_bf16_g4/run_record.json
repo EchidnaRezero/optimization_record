@@ -1,0 +1,60 @@
+{
+  "model_id": "Qwen/Qwen4-35B-A3B",
+  "engine": {
+    "name": "vllm",
+    "version": "0.36.0rc1.dev479+g25da15496",
+    "commit": "25da15496",
+    "torch_version": null,
+    "cuda_version": null,
+    "triton_version": null,
+    "transformers_version": null,
+    "repo_url": null,
+    "dirty": null
+  },
+  "gpu": "Colab G4 (NVIDIA RTX PRO 6000 Blackwell 96GB)",
+  "latency_ms": 0.0,
+  "architecture_family": "slm",
+  "mode": "inference",
+  "backend_type": "http_server",
+  "record_level": "verified_run",
+  "status": "ok",
+  "run_id": "r02_vllm_bf16_g4",
+  "baseline_run_id": "r01_vllm_nvfp4",
+  "techniques": [
+    {
+      "category": "quantization",
+      "name": "bf16_weights_nvfp4_kv",
+      "implementation": {
+        "engine": "vllm"
+      },
+      "params": {
+        "kv_cache_dtype": "nvfp4",
+        "gpu_memory_utilization": 0.92,
+        "max_num_seqs": 8
+      }
+    }
+  ],
+  "options": {
+    "gpu_memory_utilization": 0.92,
+    "max_num_seqs": 8,
+    "kv_cache_dtype": "nvfp4",
+    "eval_set": "02_kmo_2nd_high (no_tool, conc=8)"
+  },
+  "metrics": {
+    "kv_cache_gib": 18.61,
+    "kv_cache_tokens": 3143707,
+    "max_concurrency_1m": 3.0
+  },
+  "quality": {},
+  "artifacts": [],
+  "batch_size": 8,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "reasoning_tokens": null,
+  "finish_reason": null,
+  "peak_gpu_memory_mib": 90316.8,
+  "peak_cpu_memory_mib": null,
+  "gpu_utilization_pct": null,
+  "cold_start_ms": 0.0,
+  "error_message": null
+}
