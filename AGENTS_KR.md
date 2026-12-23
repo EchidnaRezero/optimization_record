@@ -4,7 +4,7 @@
 
 - **개발 및 오프라인 테스트**: 로컬 Windows PC (CPU).
 - **런타임 및 GPU 측정**: 원격 GPU 환경(Colab CLI, 클라우드 SSH GPU 서버) 또는 명시적으로 요청된 로컬 GPU.
-- **프로바이더 바인딩**: 단일 프로바이더 Antigravity(`.harness/provider-lock.json`). `senior-reviewer`는 읽기 전용 Codex CLI(`gpt-6.3-astra`, high)를 primary로, `Gemini Carbon (High)`를 fallback/교차 검증으로 호출한다.
+- **프로바이더 바인딩**: 단일 프로바이더 Antigravity(`.harness/provider-lock.json`). 역할별 모델 및 CLI 폴백 설정은 `.agents/agents/*.md`에만 정의한다.
 
 ## Optimization Record 하네스
 

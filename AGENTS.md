@@ -4,7 +4,7 @@
 
 - **Development & Offline Testing**: Local Windows PC (CPU).
 - **Runtime & GPU Measurement**: Remote GPU environments (Colab CLI, cloud SSH GPU servers) or explicitly requested local GPU.
-- **Provider Binding**: Single-provider Antigravity (`.harness/provider-lock.json`), with `senior-reviewer` invoking read-only Codex CLI (`gpt-6.3-astra`, high) as primary and `Gemini Carbon (High)` as fallback/cross-check.
+- **Provider Binding**: Single-provider Antigravity (`.harness/provider-lock.json`); per-role model and CLI fallback settings live solely in `.agents/agents/*.md`.
 
 ## Harness for Optimization Record
 

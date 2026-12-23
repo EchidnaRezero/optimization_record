@@ -30,7 +30,7 @@ Publish verified raw measurements and `senior-reviewer` outputs using determinis
   ```cmd
   uv run optrec add-issue <key> --category <oom|gpu-kernel|cloud|accel-regression|loading-parser|security> --title "..." --symptom "..." --cause "..." --fix "..." [--env "..."] [--evidence "..."]
   ```
-  *Exclude* task-specific benchmark failures or model intelligence limits (e.g., failing a math problem).
+  *Exclude* task-specific benchmark failures or intrinsic model capability limits.
 - **Techniques (`techniques/<tech_id>.md`)**: Update only when `analyzed` runs establish mechanism insights or conflicts, linking `report.html`.
 
 ## 4. Final Integrity Gate

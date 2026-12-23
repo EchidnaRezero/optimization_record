@@ -30,7 +30,7 @@ description: "When verified raw experiment runs and senior-reviewer verdicts are
   ```cmd
   uv run optrec add-issue <key> --category <oom|gpu-kernel|cloud|accel-regression|loading-parser|security> --title "..." --symptom "..." --cause "..." --fix "..." [--env "..."] [--evidence "..."]
   ```
-  태스크별 벤치마크 실패나 모델 지능 한계(예: 수학 문제 오답)는 *제외*한다.
+  태스크별 벤치마크 실패나 모델 본연의 기능 한계는 *제외*한다.
 - **기법 (`techniques/<tech_id>.md`)**: `analyzed` 실행에서 메커니즘 통찰이나 충돌이 확립된 경우에만 `report.html`을 링크하며 업데이트한다.
 
 ## 4. 최종 무결성 게이트
