@@ -5,7 +5,7 @@ SLM, VLM, VLA, DiT 및 향후 신규 대형 아키텍처의 **추론(우선) · 
 ## 바로가기
 
 - **전체 모델 최적화 카탈로그 (계열별 · GPU별 자동 생성 목차)**: [models/index.md](models/index.md)
-- **설계 문서**: [direction.md](docs/direction.md) · [architecture.md](docs/architecture.md) · [status.md](plan/status.md)
+- **설계 문서**: [direction.md](docs/direction.md) · [architecture.md](docs/architecture.md) · [metrics_guideline.md](docs/metrics_guideline.md) · [status.md](plan/status.md)
 - **엔진 레퍼런스**: [vllm.md](docs/reference/engines/vllm.md) · [comfyui.md](docs/reference/engines/comfyui.md)
 
 ## 폴더 지도

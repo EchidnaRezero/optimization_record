@@ -15,6 +15,7 @@ from optimization_record import (
     HardwareProbe,
     ModelSpec,
     RunRecord,
+    StageTiming,
     TechniqueEntry,
     diagnose_bottlenecks,
     engine_info,
@@ -153,3 +154,53 @@ def test_hardware_probe_offline():
         _ = sum(range(1000))
     assert probe.summary is not None
     assert probe.summary.wall_time_ms >= 0.0
+
+
+def test_pipeline_stage_timing_audio_artifact_and_overhead():
+    stages = [
+        StageTiming(name="stt", component="whisper-large-v3", elapsed_ms=320.125, peak_gpu_memory_mib=3200.0),
+        StageTiming(name="llm", component="qwen3-8b", elapsed_ms=410.25, notes="streamed"),
+        StageTiming(name="tts", component="kokoro", elapsed_ms=150.0),
+    ]
+    run = RunRecord(
+        model_id="voice-assistant-pipeline",
+        engine=EngineInfo("pytorch", "2.7.0"),
+        gpu="L4",
+        latency_ms=1100.5,
+        cold_start_ms=100.0,
+        execution_scope="pipeline",
+        artifacts=[ArtifactRef("audio", "reply_01", "artifacts/reply_01.wav")],
+        stages=stages,
+    )
+    assert run.platform_overhead_ms == 120.125
+
+    with tempfile.TemporaryDirectory() as tmp:
+        restored = RunRecord.load(run.save(Path(tmp) / "run_record.json"))
+    assert restored == run
+    assert restored.execution_scope == "pipeline"
+    assert restored.stages == stages
+    assert restored.platform_overhead_ms == 120.125
+
+    standalone = replace(run, execution_scope="standalone", stages=[])
+    assert standalone.platform_overhead_ms is None
+
+    over_budget = replace(run, latency_ms=500.0, cold_start_ms=0.0)
+    assert over_budget.platform_overhead_ms == 0.0
+
+    with pytest.raises(ValueError, match="execution_scope"):
+        replace(run, execution_scope="distributed")
+    with pytest.raises(ValueError, match="Stage name"):
+        StageTiming(name="   ", elapsed_ms=10.0)
+    with pytest.raises(ValueError, match="elapsed_ms"):
+        StageTiming(name="tts", elapsed_ms=-1.0)
+
+
+def test_existing_experiment_run_records_load_backward_compatible():
+    repo_root = Path(__file__).resolve().parents[1]
+    records = sorted((repo_root / "experiments").rglob("run_record.json"))
+    assert records, "Expected existing run_record.json files under experiments/"
+    for path in records:
+        loaded = RunRecord.load(path)
+        assert loaded.execution_scope == "standalone"
+        assert loaded.stages == []
+        assert loaded.platform_overhead_ms is None

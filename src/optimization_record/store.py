@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS runs (
     backend_type TEXT NOT NULL,
     record_level TEXT NOT NULL,
     status TEXT NOT NULL,
+    execution_scope TEXT NOT NULL,
     engine_name TEXT NOT NULL,
     engine_version TEXT,
     engine_commit TEXT,
@@ -75,6 +76,7 @@ def _index_row(path: Path) -> dict:
         "backend_type": run.backend_type,
         "record_level": run.record_level,
         "status": run.status,
+        "execution_scope": run.execution_scope,
         "engine_name": run.engine.name,
         "engine_version": run.engine.version,
         "engine_commit": run.engine.commit,
@@ -98,6 +100,12 @@ def _index_row(path: Path) -> dict:
     }
 
 
+def _ensure_runs_columns(db: sqlite3.Connection) -> None:
+    cols = {row[1] for row in db.execute("PRAGMA table_info(runs)")}
+    if "execution_scope" not in cols:
+        db.execute("ALTER TABLE runs ADD COLUMN execution_scope TEXT NOT NULL DEFAULT 'standalone'")
+
+
 def sync_runs(db_path: str | Path, runs_root: str | Path) -> int:
     """Upsert all run_record.json files under runs_root in a single transaction."""
     root = Path(runs_root).resolve(strict=True)
@@ -108,6 +116,7 @@ def sync_runs(db_path: str | Path, runs_root: str | Path) -> int:
     sql = ""
     with closing(sqlite3.connect(db_path)) as db, db:
         db.execute(_RUNS_SCHEMA)
+        _ensure_runs_columns(db)
         db.execute(_MODELS_SCHEMA)
         for path in sorted(root.rglob("run_record.json")):
             if not path.is_file():
@@ -178,6 +187,7 @@ def query_runs(
     model_id: str | None = None,
     architecture_family: str | None = None,
     mode: str | None = None,
+    execution_scope: str | None = None,
     gpu: str | None = None,
     engine_name: str | None = None,
     record_level: str | None = None,
@@ -188,6 +198,7 @@ def query_runs(
         "model_id": model_id,
         "architecture_family": architecture_family,
         "mode": mode,
+        "execution_scope": execution_scope,
         "gpu": gpu,
         "engine_name": engine_name,
         "record_level": record_level,

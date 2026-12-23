@@ -54,6 +54,10 @@ Follow the primary read-only CLI and fallback/cross-check policy defined in `.ag
 - On hard external blockers (GPU unavailable, quota/auth failure, denied permission), halt immediately, save `loop_state.json`, and report to the user.
 - Preserve failed runs (`status: "oom"` or `"error"`) in `raw/` without fabricating values.
 
+## Git Ownership
+
+Worker agents (`researcher`, `code-builder`, `gpu-runner`, `senior-reviewer`, `scribe`) must NOT run `git commit` or `git push`. Only the orchestrator commits and pushes upon user request after `optrec check-repo` passes.
+
 ## Test Scenarios
 
 - **Normal flow (Track C)**: Draft `design.md` with stop rules -> user approves once -> `gpu-runner` executes rounds -> `senior-reviewer` issues `stop_goal_met` -> `scribe` publishes `report.html`, `review.md`, `overview.md`, and `recipes/`.

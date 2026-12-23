@@ -42,6 +42,10 @@ def _format_throughput(run: RunRecord) -> str:
         return f"{run.metrics['hz']} Hz"
     if "samples_per_sec" in run.metrics:
         return f"{run.metrics['samples_per_sec']} samples/s"
+    if "rtf" in run.metrics:
+        return f"{run.metrics['rtf']} RTF"
+    if "e2e_s" in run.metrics:
+        return f"{run.metrics['e2e_s']} s"
     if run.output_tokens > 0 and run.active_ms > 0:
         return f"{1000.0 * run.output_tokens / run.active_ms:.1f} tok/s"
     return "—"

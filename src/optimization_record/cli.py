@@ -62,6 +62,7 @@ def _cmd_query(args: argparse.Namespace) -> int:
             model_id=args.model,
             architecture_family=args.arch,
             mode=args.mode,
+            execution_scope=args.scope,
             gpu=args.gpu,
             engine_name=args.engine,
             record_level=args.record_level,
@@ -179,6 +180,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_q.add_argument("--model", default=None)
     p_q.add_argument("--arch", default=None)
     p_q.add_argument("--mode", default=None)
+    p_q.add_argument("--scope", default=None)
     p_q.add_argument("--gpu", default=None)
     p_q.add_argument("--engine", default=None)
     p_q.add_argument("--record-level", default=None)

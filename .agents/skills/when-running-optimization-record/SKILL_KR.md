@@ -54,6 +54,10 @@ description: "When a user wants to onboard a new model or acceleration technique
 - 강제 외부 차단 요인(GPU 사용 불가, 할당량/인증 실패, 권한 거부)이 발생하면 즉시 중단하고 `loop_state.json`을 저장한 뒤 사용자에게 보고한다.
 - 값을 날조하지 않고 실패한 실행(`status: "oom"` 또는 `"error"`)을 `raw/`에 보존한다.
 
+## Git 소유권
+
+워커 에이전트(`researcher`, `code-builder`, `gpu-runner`, `senior-reviewer`, `scribe`)는 `git commit` 또는 `git push`를 실행하면 안 된다. 오케스트레이터만 `optrec check-repo` 통과 후 사용자 요청 시 커밋 및 푸시한다.
+
 ## 테스트 시나리오
 
 - **정상 흐름 (Track C)**: 중단 규칙이 포함된 `design.md` 초안 작성 -> 사용자 1회 승인 -> `gpu-runner` 라운드 실행 -> `senior-reviewer`가 `stop_goal_met` 발행 -> `scribe`가 `report.html`, `review.md`, `overview.md`, `recipes/` 발행.

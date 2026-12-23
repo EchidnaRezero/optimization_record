@@ -14,13 +14,14 @@ from optimization_record import (
     ArtifactRef,
     EngineInfo,
     RunRecord,
+    StageTiming,
     TechniqueEntry,
     export_catalog_json,
     query_runs,
     sync_runs,
 )
 from optimization_record.cli import main as cli_main
-from optimization_record.report import build_unit_a_config
+from optimization_record.report import _format_throughput, build_unit_a_config
 
 
 @pytest.fixture
@@ -211,3 +212,52 @@ def test_models_table_and_index_generation(tmp_dir):
     assert "`flux_dev`" in text
     assert "L4 (1)" in text
     assert cli_main(["query", "--target", "models", "--arch", "dit", "--db", str(db)]) == 0
+
+
+def test_query_runs_execution_scope_and_cli_scope(tmp_dir, capsys):
+    root = tmp_dir / "experiments"
+    db = tmp_dir / "runs.sqlite"
+    standalone_run = RunRecord(
+        model_id="whisper-large-v3",
+        engine=EngineInfo("pytorch", "2.7.0"),
+        gpu="L4",
+        latency_ms=400.0,
+        run_id="r01_standalone",
+    )
+    pipeline_run = RunRecord(
+        model_id="voice-pipeline",
+        engine=EngineInfo("pytorch", "2.7.0"),
+        gpu="L4",
+        latency_ms=1200.0,
+        execution_scope="pipeline",
+        run_id="r02_pipeline",
+        stages=[StageTiming("stt", "whisper", 350.0), StageTiming("tts", "kokoro", 250.0)],
+        artifacts=[ArtifactRef("audio", "out_01", "artifacts/out_01.wav")],
+    )
+    standalone_run.save(root / "e1" / "raw" / "r01_standalone" / "run_record.json")
+    pipeline_run.save(root / "e1" / "raw" / "r02_pipeline" / "run_record.json")
+
+    assert sync_runs(db, root) == 2
+    pipe_rows = query_runs(db, execution_scope="pipeline")
+    assert [r["run_id"] for r in pipe_rows] == ["r02_pipeline"]
+    assert pipe_rows[0]["execution_scope"] == "pipeline"
+
+    stand_rows = query_runs(db, execution_scope="standalone")
+    assert [r["run_id"] for r in stand_rows] == ["r01_standalone"]
+
+    capsys.readouterr()
+    assert cli_main(["query", "--db", str(db), "--scope", "pipeline"]) == 0
+    cli_rows = json.loads(capsys.readouterr().out)
+    assert [r["run_id"] for r in cli_rows] == ["r02_pipeline"]
+
+
+def test_format_throughput_rtf_and_e2e_s():
+    base = RunRecord(
+        model_id="kokoro-tts",
+        engine=EngineInfo("pytorch", "2.7.0"),
+        gpu="L4",
+        latency_ms=500.0,
+    )
+    assert _format_throughput(replace(base, metrics={"rtf": 0.18})) == "0.18 RTF"
+    assert _format_throughput(replace(base, metrics={"e2e_s": 1.42})) == "1.42 s"
+    assert _format_throughput(replace(base, status="error", metrics={"rtf": 0.18})) == "—"

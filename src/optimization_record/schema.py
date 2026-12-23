@@ -25,7 +25,8 @@ MODES = frozenset({"inference", "train"})
 BACKEND_TYPES = frozenset({"http_server", "comfyui", "cli_runner", "inprocess_python"})
 RECORD_LEVELS = frozenset({"verified_run", "analyzed", "unverified_ref"})
 RUN_STATUSES = frozenset({"ok", "oom", "error"})
-ARTIFACT_KINDS = frozenset({"image", "heatmap", "text", "video", "plot", "data"})
+ARTIFACT_KINDS = frozenset({"image", "audio", "heatmap", "text", "video", "plot", "data"})
+EXECUTION_SCOPES = frozenset({"standalone", "pipeline"})
 
 
 @dataclass(frozen=True)
@@ -112,6 +113,23 @@ class ArtifactRef:
             raise ValueError("Artifact path must be relative to the run directory")
 
 
+@dataclass(frozen=True)
+class StageTiming:
+    """Timing and memory breakdown for one stage inside a pipeline run."""
+
+    name: str
+    component: str = ""
+    elapsed_ms: float = 0.0
+    peak_gpu_memory_mib: float | None = None
+    notes: str | None = None
+
+    def __post_init__(self) -> None:
+        if not self.name.strip():
+            raise ValueError("Stage name must be non-empty")
+        if self.elapsed_ms < 0:
+            raise ValueError("Stage elapsed_ms must be >= 0")
+
+
 @dataclass
 class RunRecord:
     """One inference or training measurement record, with explicit units."""
@@ -125,6 +143,7 @@ class RunRecord:
     backend_type: str = "http_server"
     record_level: str = "verified_run"
     status: str = "ok"
+    execution_scope: str = "standalone"
     run_id: str | None = None
     baseline_run_id: str | None = None
     techniques: list[TechniqueEntry] = field(default_factory=list)
@@ -132,6 +151,7 @@ class RunRecord:
     metrics: dict[str, Any] = field(default_factory=dict)
     quality: dict[str, Any] = field(default_factory=dict)
     artifacts: list[ArtifactRef] = field(default_factory=list)
+    stages: list[StageTiming] = field(default_factory=list)
     batch_size: int = 1
     input_tokens: int = 0
     output_tokens: int = 0
@@ -152,6 +172,8 @@ class RunRecord:
             raise ValueError(f"Invalid record_level: {self.record_level}")
         if self.status not in RUN_STATUSES:
             raise ValueError(f"Invalid status: {self.status}")
+        if self.execution_scope not in EXECUTION_SCOPES:
+            raise ValueError(f"Invalid execution_scope: {self.execution_scope}")
         if self.batch_size < 1 or min(self.input_tokens, self.output_tokens) < 0:
             raise ValueError("Invalid batch size or token count")
         if self.reasoning_tokens is not None and not 0 <= self.reasoning_tokens <= self.output_tokens:
@@ -170,6 +192,12 @@ class RunRecord:
         """Elapsed time excluding cold start (applies to both inference and training)."""
         return self.latency_ms - self.cold_start_ms
 
+    @property
+    def platform_overhead_ms(self) -> float | None:
+        if not self.stages:
+            return None
+        return round(max(0.0, self.active_ms - sum(s.elapsed_ms for s in self.stages)), 3)
+
     def save(self, path: str | Path) -> Path:
         target = Path(path)
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -183,6 +211,7 @@ class RunRecord:
         data["engine"] = EngineInfo(**data["engine"])
         data["techniques"] = [TechniqueEntry(**t) for t in data.get("techniques", [])]
         data["artifacts"] = [ArtifactRef(**a) for a in data.get("artifacts", [])]
+        data["stages"] = [StageTiming(**s) for s in data.get("stages", [])]
         return cls(**data)
 
 
