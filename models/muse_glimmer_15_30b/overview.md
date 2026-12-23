@@ -11,4 +11,4 @@
 ## 주의사항
 
 - `reasoning_parser=muse`, `tool_call_parser=muse` 지정 (Q0 math 3/3, tool 5/5, mm_json 통과).
-- `max_model_len=131072` 설정에서 초장문 추론 시 `finish_reason=length` 절단 주의 ([issues.md](issues.md)).
+- 네이티브 최대 컨텍스트는 `131,072` (128K) ([model_info.md](model_info.md)).
