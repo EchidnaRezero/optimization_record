@@ -1,0 +1,30 @@
+# Python / uv
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Local secrets & machine-specific configs
+local/*
+!local/.env.example
+
+# Rebuildable local indexes & temp runs
+*.sqlite
+*.sqlite3
+*.db
+_workspace/
+
+# Heavy raw traces & media (keep lightweight comparison samples in artifacts/)
+*.nsys-rep
+*.qdrep
+*.pt.trace.json
+*.pb.gz
+**/raw/**/traces/
+**/raw/**/videos_full/
+
+# External reference repos
+reference_repo/*
+!reference_repo/reference_repo_guide.md

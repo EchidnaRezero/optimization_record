@@ -1,0 +1,21 @@
+{
+  "provider": "antigravity",
+  "last_checked": "2026-12-23",
+  "version": "antigravity-host-runtime",
+  "mode": "single",
+  "paths": {
+    "agents": ".agents/agents/",
+    "skills": ".agents/skills/",
+    "instructions": "AGENTS.md"
+  },
+  "agent_format": "subagent-definition",
+  "capabilities": {
+    "native_subagent": true,
+    "worktree": true,
+    "workflow": true,
+    "max_concurrency": null,
+    "sandbox_override": false
+  },
+  "notes_ref": "providers/antigravity.md",
+  "members": []
+}

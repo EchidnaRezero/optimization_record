@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg class="architecture" viewBox="0 0 640 552" role="img" aria-labelledby="arch-label arch-desc"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <title id="arch-label">Qwen4-35B-A3B 입력부터 LM Head까지</title>
+  <desc id="arch-desc">Text와 Vision Encoder 출력이 40개 Decoder 층을 통과한다. L2는 CPU의 N-gram 테이블을 참조한다. 각 층에서 Router가 선택한 8개 Expert와 상시 활성 Shared Expert의 출력이 합쳐진다. 4개 스트림은 Norm 전에 하나로 합쳐진다.</desc>
+  <style>
+    :root, svg {
+      --bg: #0c0e11;
+      --fg: #f1f3f6;
+      --muted: #1b1e24;
+      --muted-fg: #a5adbb;
+      --border: #2b3039;
+      --accent: #64dfbc;
+      --warn-fg: #f7c46a;
+      --fail-fg: #ff888e;
+      --info-fg: #94beff;
+      font-family: "Segoe UI", "Malgun Gothic", sans-serif;
+    }
+    .architecture {
+      fill: var(--fg);
+      stroke: none;
+      stroke-width: 1.65;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      font-size: 19px;
+      text-anchor: middle;
+    }
+    .architecture .flow {
+      fill: none;
+      stroke: var(--muted-fg);
+      marker-end: url(#flow-tip);
+    }
+  </style>
+  <defs>
+    <marker id="flow-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="var(--muted-fg)" stroke="none"/>
+    </marker>
+    <g id="hybrid-four">
+      <path fill="var(--accent)" d="M0 0h10v32H0z M14 0h10v32H14z M28 0h10v32H28z"/>
+      <path fill="var(--info-fg)" d="M42 0h10v32H42z"/>
+    </g>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#0c0e11"/>
+
+  <text x="155" y="24">Text</text>
+  <text x="438" y="24">Vision Encoder <tspan fill="var(--muted-fg)">· 27 blocks</tspan></text>
+  <path class="flow" d="M155 34v12h283V34 M320 46v19"/>
+  <text x="320" y="87" font-weight="700">40 Decoder Layers · L0–L39</text>
+  <text x="320" y="116">[ <tspan fill="var(--accent)">Linear GDN ×3</tspan> + <tspan fill="var(--info-fg)">Full Attn ×1</tspan> ] ×10</text>
+  <g transform="translate(24 132)">
+    <use href="#hybrid-four" xlink:href="#hybrid-four" x="0"/>
+    <use href="#hybrid-four" xlink:href="#hybrid-four" x="60"/>
+    <use href="#hybrid-four" xlink:href="#hybrid-four" x="120"/>
+    <use href="#hybrid-four" xlink:href="#hybrid-four" x="180"/>
+    <use href="#hybrid-four" xlink:href="#hybrid-four" x="240"/>
+    <use href="#hybrid-four" xlink:href="#hybrid-four" x="300"/>
+    <use href="#hybrid-four" xlink:href="#hybrid-four" x="360"/>
+    <use href="#hybrid-four" xlink:href="#hybrid-four" x="420"/>
+    <use href="#hybrid-four" xlink:href="#hybrid-four" x="480"/>
+    <use href="#hybrid-four" xlink:href="#hybrid-four" x="540"/>
+  </g>
+  <g fill="var(--warn-fg)" text-anchor="start">
+    <path d="M57 164v24h21" stroke="var(--warn-fg)" fill="none"/>
+    <text x="86" y="194">L2 · PLE / N-gram</text>
+    <text x="86" y="217" font-size="16">CPU Offload ~20.5 GB</text>
+  </g>
+  <text x="616" y="194" text-anchor="end"><tspan fill="var(--accent)">30 Linear</tspan> + <tspan fill="var(--info-fg)">10 Full</tspan></text>
+  <path class="flow" d="M320 164v70"/>
+  <text x="320" y="258" font-weight="700">각 층의 MoE</text>
+  <path class="flow" d="M320 268v12H178v19"/>
+  <path class="flow" d="M320 280h159v19"/>
+  <text x="178" y="321">Router · <tspan fill="var(--accent)">Top-8</tspan></text>
+  <text x="479" y="321">Shared Expert ×1</text>
+  <g fill="var(--accent)">
+    <path d="M108 336h14v14h-14z M126 336h14v14h-14z M144 336h14v14h-14z M162 336h14v14h-14z
+             M180 336h14v14h-14z M198 336h14v14h-14z M216 336h14v14h-14z M234 336h14v14h-14z"/>
+    <circle cx="479" cy="343" r="7"/>
+  </g>
+  <text x="178" y="375">256 Routed Experts</text>
+  <text x="479" y="375" fill="var(--accent)">상시 활성</text>
+  <path class="flow" d="M178 385v14h128"/>
+  <path class="flow" d="M479 385v14H334"/>
+  <path d="M313 399h14m-7-7v14" stroke="var(--fg)" stroke-width="2"/>
+  <text x="320" y="431" font-weight="700">40층 × 256 = 10,240 Experts</text>
+
+  <g stroke="var(--info-fg)" stroke-width="2" fill="none">
+    <path d="M24 454h180l32 12 M24 462h180l32 4 M24 470h180l32-4 M24 478h180l32-12"/>
+  </g>
+  <path class="flow" d="M236 466h84"/>
+  <path class="flow" d="M397 466h72"/>
+  <text x="360" y="472">Norm</text>
+  <text x="545" y="472">LM Head</text>
+  <text x="120" y="506">Hyper-Connections</text>
+  <text x="120" y="531" fill="var(--info-fg)">4 streams</text>
+  <text x="545" y="506" fill="var(--muted-fg)">248K vocab</text>
+  <text x="545" y="531" fill="var(--muted-fg)">1M ctx</text>
+</svg>

@@ -1,0 +1,111 @@
+"""Command-line interface for optimization_record (`optrec`)."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+from .report import render_report_html
+from .schema import RunRecord
+from .store import export_catalog_json, query_runs, sync_runs
+
+
+def _cmd_validate(args: argparse.Namespace) -> int:
+    target = Path(args.path)
+    files = [target] if target.is_file() else sorted(target.rglob("run_record.json"))
+    if not files:
+        print(f"No run_record.json found under {target}")
+        return 1
+    for path in files:
+        RunRecord.load(path)
+    print(f"OK: validated {len(files)} run_record.json file(s)")
+    return 0
+
+
+def _cmd_sync(args: argparse.Namespace) -> int:
+    count = sync_runs(args.db, args.runs_root)
+    print(f"Synced {count} run(s) into {args.db}")
+    if args.catalog_out:
+        out = export_catalog_json(args.db, args.catalog_out)
+        print(f"Exported catalog JSON -> {out}")
+    return 0
+
+
+def _cmd_query(args: argparse.Namespace) -> int:
+    rows = query_runs(
+        args.db,
+        model_id=args.model,
+        architecture_family=args.arch,
+        mode=args.mode,
+        gpu=args.gpu,
+        engine_name=args.engine,
+        record_level=args.record_level,
+        status=args.status,
+    )
+    print(json.dumps(rows, ensure_ascii=False, indent=2))
+    return 0
+
+
+def _cmd_report(args: argparse.Namespace) -> int:
+    config_path, html_path = render_report_html(
+        args.exp_dir,
+        design_template_dir=args.design_template_dir,
+        out_path=args.out,
+        config_only=args.config_only,
+        title=args.title,
+        purpose_text=args.purpose,
+        date_str=args.date,
+    )
+    print(f"Config -> {config_path}")
+    if html_path is not None:
+        print(f"HTML   -> {html_path}")
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="optrec", description="optimization_record CLI")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_val = sub.add_parser("validate", help="Validate run_record.json file(s)")
+    p_val.add_argument("path", help="File or directory to validate")
+    p_val.set_defaults(func=_cmd_validate)
+
+    p_sync = sub.add_parser("sync", help="Sync raw run_record.json files into SQLite")
+    p_sync.add_argument("--runs-root", default="experiments", help="Root directory containing raw runs")
+    p_sync.add_argument("--db", default="local/runs.sqlite", help="SQLite DB path")
+    p_sync.add_argument("--catalog-out", default=None, help="Optional catalog JSON output path")
+    p_sync.set_defaults(func=_cmd_sync)
+
+    p_q = sub.add_parser("query", help="Query indexed runs from SQLite")
+    p_q.add_argument("--db", default="local/runs.sqlite")
+    p_q.add_argument("--model", default=None)
+    p_q.add_argument("--arch", default=None)
+    p_q.add_argument("--mode", default=None)
+    p_q.add_argument("--gpu", default=None)
+    p_q.add_argument("--engine", default=None)
+    p_q.add_argument("--record-level", default=None)
+    p_q.add_argument("--status", default=None)
+    p_q.set_defaults(func=_cmd_query)
+
+    p_rep = sub.add_parser("report", help="Generate design_template config and standalone report.html")
+    p_rep.add_argument("exp_dir", help="Experiment directory containing raw/")
+    p_rep.add_argument("--out", default=None, help="Output HTML path (default: <exp_dir>/report.html)")
+    p_rep.add_argument("--design-template-dir", default=None, help="Path to design_template repo")
+    p_rep.add_argument("--config-only", action="store_true", help="Write report_config.json without invoking Node")
+    p_rep.add_argument("--title", default=None)
+    p_rep.add_argument("--purpose", default=None)
+    p_rep.add_argument("--date", default=None)
+    p_rep.set_defaults(func=_cmd_report)
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    return int(args.func(args))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,218 @@
+"""Build design_template-compatible JSON configs from raw RunRecords and export HTML."""
+
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+import subprocess
+from pathlib import Path
+from typing import Any
+
+from .schema import RunRecord, diagnose_bottlenecks
+
+DEFAULT_DESIGN_TEMPLATE_DIR = Path(r"C:\Projects\design_template")
+
+
+def load_experiment_runs(exp_dir: str | Path) -> list[tuple[str, Path, RunRecord]]:
+    """Load all run_record.json files under <exp_dir>/raw/ in deterministic order."""
+    exp_path = Path(exp_dir).resolve()
+    raw_dir = exp_path / "raw"
+    search_root = raw_dir if raw_dir.is_dir() else exp_path
+    loaded: list[tuple[str, Path, RunRecord]] = []
+    for path in sorted(search_root.rglob("run_record.json")):
+        if not path.is_file():
+            continue
+        run = RunRecord.load(path)
+        label = run.run_id or path.parent.name
+        loaded.append((label, path, run))
+    if not loaded:
+        raise FileNotFoundError(f"No run_record.json files found under {search_root}")
+    return loaded
+
+
+def _format_throughput(run: RunRecord) -> str:
+    if run.status != "ok":
+        return "—"
+    if "tok_per_s" in run.metrics:
+        return f"{run.metrics['tok_per_s']} tok/s"
+    if "steps_per_s" in run.metrics:
+        return f"{run.metrics['steps_per_s']} step/s"
+    if "hz" in run.metrics:
+        return f"{run.metrics['hz']} Hz"
+    if "samples_per_sec" in run.metrics:
+        return f"{run.metrics['samples_per_sec']} samples/s"
+    if run.output_tokens > 0 and run.active_ms > 0:
+        return f"{1000.0 * run.output_tokens / run.active_ms:.1f} tok/s"
+    return "—"
+
+
+def _status_tone(status: str) -> str:
+    if status == "ok":
+        return "ok"
+    if status == "oom":
+        return "fail"
+    return "warn"
+
+
+def build_unit_a_config(
+    exp_dir: str | Path,
+    *,
+    title: str | None = None,
+    purpose_text: str | None = None,
+    date_str: str | None = None,
+) -> dict[str, Any]:
+    """Generate a Unit A config strictly satisfying design_template correspondence rules."""
+    exp_path = Path(exp_dir).resolve()
+    entries = load_experiment_runs(exp_path)
+
+    models = sorted({r.model_id for _, _, r in entries})
+    gpus = sorted({r.gpu for _, _, r in entries})
+    modes = sorted({r.mode for _, _, r in entries})
+    is_single = len(entries) == 1
+
+    # Ensure unique row labels matching setup.variableItems 1:1
+    labels: list[str] = []
+    seen: dict[str, int] = {}
+    for raw_label, _, _ in entries:
+        idx = seen.get(raw_label, 0)
+        seen[raw_label] = idx + 1
+        labels.append(raw_label if idx == 0 else f"{raw_label} ({idx + 1})")
+
+    metric_defs = [
+        ("Active Time (ms)", "Cold start를 제외한 실제 추론/학습 소요 시간", "zone-a"),
+        ("Peak VRAM (MiB)", "실행 중 관측된 최대 GPU 메모리 점유량", "zone-b"),
+        ("Primary Throughput", "모델·모드별 핵심 처리 속도 (tok/s, step/s, Hz 등)", "zone-c"),
+        ("Status", "실행 성공 여부 및 검증 상태", "ok"),
+    ]
+
+    controlled = [
+        f"모델: {', '.join(models)}",
+        f"GPU: {', '.join(gpus)}",
+        f"실행 모드: {', '.join(modes)}",
+    ]
+
+    rows = []
+    repro_links = []
+    limits_items: list[str] = []
+    if is_single:
+        limits_items.append("단발 실측(verified_run) 기록으로, Baseline 대비 상대 비교는 포함되지 않음.")
+
+    for label, path, run in zip(labels, [p for _, p, _ in entries], [r for _, _, r in entries]):
+        rel_path = path.relative_to(exp_path).as_posix()
+        repro_links.append({"label": f"{label} (run_record.json)", "href": rel_path})
+        for art in run.artifacts:
+            art_rel = (path.parent / art.path).relative_to(exp_path).as_posix()
+            repro_links.append({"label": f"{label} · {art.label} ({art.kind})", "href": art_rel})
+
+        vram_str = f"{run.peak_gpu_memory_mib:.0f}" if run.peak_gpu_memory_mib is not None else "미측정"
+        status_str = f"{run.status} ({run.record_level})"
+        rows.append({
+            "label": label,
+            "targetRef": label,
+            "cells": [
+                {"value": f"{run.active_ms:.1f}", "align": "right"},
+                {"value": vram_str, "align": "right"},
+                {"value": _format_throughput(run), "align": "right"},
+                {"value": status_str, "tone": _status_tone(run.status)},
+            ],
+        })
+
+        findings = diagnose_bottlenecks(run)
+        if findings:
+            limits_items.append(f"{label}: 자동 진단 플래그 — {', '.join(findings)}")
+
+    if not limits_items:
+        limits_items.append("자동 진단 기준 특이 병목 없음. 조건(배치·해상도·컨텍스트) 변화 시 재계측 필요.")
+
+    return {
+        "template": "unit-a",
+        "title": title or f"{', '.join(models)} — {', '.join(gpus)} 최적화 실측 리포트",
+        "purposes": [
+            {
+                "id": "p1",
+                "text": purpose_text
+                or (
+                    "단일 실행 조합의 실제 VRAM·속도 및 안정성을 확인한다."
+                    if is_single
+                    else "최적화 조합별 VRAM·속도·안정성 차이를 동일 기준으로 비교한다."
+                ),
+            }
+        ],
+        "setups": [
+            {
+                "purposeId": "p1",
+                "title": "실측 대상 및 통제 조건",
+                "action": "각 실행 조합을 외부 HardwareProbe로 감싸 측정하고 raw/run_record.json으로 수집한다.",
+                "verdict": "status=ok 및 목표 VRAM/속도 충족 여부로 채택 가능성을 판정한다.",
+                "variableRole": "관측 대상" if is_single else "조작 대상",
+                "variableLabel": "실행 조합",
+                "variableItems": labels,
+                "controlled": controlled,
+            }
+        ],
+        "metrics": [
+            {"purposeId": "p1", "name": name, "reason": reason, "tone": tone}
+            for name, reason, tone in metric_defs
+        ],
+        "results": [
+            {
+                "purposeId": "p1",
+                "title": "실측 결과 요약",
+                "table": {
+                    "firstColHeader": "실행 조합",
+                    "columns": [
+                        {"label": name, "metricRef": name, "align": "right" if name != "Status" else "left"}
+                        for name, _, _ in metric_defs
+                    ],
+                    "rows": rows,
+                },
+            }
+        ],
+        "limits": [{"purposeId": "p1", "items": limits_items}],
+        "repro": [
+            {
+                "label": "원본 RAW 데이터 및 산출물",
+                "text": "모든 수치는 아래 run_record.json에서 자동 집계되었습니다.",
+                "links": repro_links,
+            }
+        ],
+        "date": date_str or dt.date.today().isoformat(),
+    }
+
+
+def render_report_html(
+    exp_dir: str | Path,
+    *,
+    design_template_dir: str | Path | None = None,
+    out_path: str | Path | None = None,
+    config_only: bool = False,
+    title: str | None = None,
+    purpose_text: str | None = None,
+    date_str: str | None = None,
+) -> tuple[Path, Path | None]:
+    """Write report_config.json and optionally build standalone report.html via design_template."""
+    exp_path = Path(exp_dir).resolve()
+    config = build_unit_a_config(exp_path, title=title, purpose_text=purpose_text, date_str=date_str)
+    config_path = exp_path / "report_config.json"
+    config_path.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    if config_only:
+        return config_path, None
+
+    tpl_dir = Path(
+        design_template_dir
+        or os.environ.get("DESIGN_TEMPLATE_DIR")
+        or DEFAULT_DESIGN_TEMPLATE_DIR
+    ).resolve()
+    export_script = tpl_dir / "scripts" / "export-html.mjs"
+    if not export_script.is_file():
+        raise FileNotFoundError(f"design_template export script not found: {export_script}")
+
+    html_out = Path(out_path).resolve() if out_path else (exp_path / "report.html")
+    subprocess.run(
+        ["node", str(export_script), str(config_path), str(html_out)],
+        cwd=str(tpl_dir),
+        check=True,
+    )
+    return config_path, html_out
