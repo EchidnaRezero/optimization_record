@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="622" viewBox="0 0 960 622" role="img" aria-labelledby="title">
+<title id="title">엔진 독립 축의 예시. ComfyUI 코어 기능을 여섯 계층에 연결한다.</title>
+<rect width="960" height="622" rx="14" fill="#f8fafc"/>
+<g font-family="Malgun Gothic, sans-serif" text-anchor="middle" font-weight="600">
+<path fill="#eef1f6" d="M0 0H960V196H0Z"/>
+<path stroke="#97aabb" stroke-dasharray="6 5" d="M0 196H960"/>
+<text x="137" y="81" fill="#52677d" font-size="20">응용 영역</text>
+<text x="137" y="110" fill="#52677d" font-size="16">현재 범위 밖</text>
+<rect x="280" y="15" width="306" height="66" rx="10" fill="#fff" stroke="#94a3b8" stroke-dasharray="6 4"/>
+<text x="433" y="41" fill="#475569" font-size="19">⑥ Workflow</text>
+<text x="433" y="66" fill="#19304c" font-size="16">여러 작업의 순서와 분기</text>
+<rect x="280" y="108" width="306" height="66" rx="10" fill="#fff" stroke="#94a3b8" stroke-dasharray="6 4"/>
+<text x="433" y="134" fill="#475569" font-size="19">⑤ Pipeline</text>
+<text x="433" y="159" fill="#19304c" font-size="16">텍스트 → 이미지 생성</text>
+<path d="M433 108V87" stroke="#61788c" stroke-width="2"/><path d="M433 81l-6 9h12Z" fill="#61788c"/>
+<path d="M433 244V180" stroke="#61788c" stroke-width="2"/><path d="M433 174l-6 9h12Z" fill="#61788c"/>
+<text x="137" y="224" fill="#52677d" font-size="17">추후 확장</text>
+<rect x="11" y="244" width="252" height="66" rx="10" fill="#fff" stroke="#94a3b8" stroke-dasharray="6 4"/>
+<text x="137" y="270" fill="#475569" font-size="19">Training · 학습</text>
+<text x="137" y="295" fill="#19304c" font-size="16">순전파 → 손실 계산 → 역전파</text>
+<text x="774" y="224" fill="#22569b" font-size="20">엔진 축 · ComfyUI 코어</text>
+<path d="M433 336H137" stroke="#61788c" stroke-width="2"/>
+<path d="M137 336V316" stroke="#61788c" stroke-width="2"/><path d="M137 310l-6 9h12Z" fill="#61788c"/>
+<rect x="280" y="244" width="306" height="66" rx="10" fill="#e0f2ef" stroke="#39887d" />
+<text x="433" y="270" fill="#006456" font-size="19">④ Inference</text>
+<text x="433" y="295" fill="#19304c" font-size="16">실행 순서와 반복 횟수</text>
+<path d="M433 342V316" stroke="#61788c" stroke-width="2"/><path d="M433 310l-6 9h12Z" fill="#61788c"/>
+<rect x="624" y="244" width="308" height="66" fill="#e4edff" rx="10"/>
+<path d="M624 277h-34l8 -6m-8 6 8 6" fill="none" stroke="#3368aa" stroke-width="2"/>
+<text x="778" y="270" fill="#22569b" font-size="18">KSampler</text>
+<text x="778" y="295" fill="#19304c" font-size="16">샘플러·스케줄러·스텝 수 선택</text>
+<rect x="280" y="342" width="306" height="66" rx="10" fill="#e0f2ef" stroke="#39887d" />
+<text x="433" y="368" fill="#006456" font-size="19">③ Architecture</text>
+<text x="433" y="393" fill="#19304c" font-size="16">L1 연산부터 L7 모델까지</text>
+<path d="M433 440V414" stroke="#61788c" stroke-width="2"/><path d="M433 408l-6 9h12Z" fill="#61788c"/>
+<rect x="624" y="342" width="308" height="66" fill="#e4edff" rx="10"/>
+<path d="M624 375h-34l8 -6m-8 6 8 6" fill="none" stroke="#3368aa" stroke-width="2"/>
+<text x="778" y="368" fill="#22569b" font-size="18">Load LoRA</text>
+<text x="778" y="393" fill="#19304c" font-size="16">대상 모델과 텍스트 인코더에 적용</text>
+<rect x="280" y="440" width="306" height="66" rx="10" fill="#e0f2ef" stroke="#39887d" />
+<text x="433" y="466" fill="#006456" font-size="19">② Execution</text>
+<text x="433" y="491" fill="#19304c" font-size="16">커널과 데이터 이동</text>
+<path d="M433 538V512" stroke="#61788c" stroke-width="2"/><path d="M433 506l-6 9h12Z" fill="#61788c"/>
+<rect x="624" y="440" width="308" height="66" fill="#e4edff" rx="10"/>
+<path d="M624 473h-34l8 -6m-8 6 8 6" fill="none" stroke="#3368aa" stroke-width="2"/>
+<text x="778" y="466" fill="#22569b" font-size="18">Attention 연산</text>
+<text x="778" y="491" fill="#19304c" font-size="16">PyTorch SDPA 경로로 실행</text>
+<rect x="280" y="538" width="306" height="66" rx="10" fill="#e0f2ef" stroke="#39887d" />
+<text x="433" y="564" fill="#006456" font-size="19">① Hardware</text>
+<text x="433" y="589" fill="#19304c" font-size="16">GPU와 메모리</text>
+<rect x="624" y="538" width="308" height="66" fill="#e4edff" rx="10"/>
+<path d="M624 571h-34l8 -6m-8 6 8 6" fill="none" stroke="#3368aa" stroke-width="2"/>
+<text x="778" y="564" fill="#22569b" font-size="18">GPU 기능 판별</text>
+<text x="778" y="589" fill="#19304c" font-size="16">장치별 FP8 연산 지원 확인</text>
+<rect x="624" y="15" width="308" height="66" fill="#ffffff" stroke="#a2b2cf" rx="10"/>
+<path d="M624 48h-34l8 -6m-8 6 8 6" fill="none" stroke="#61788c" stroke-width="2"/>
+<text x="778" y="41" fill="#475569" font-size="17">ComfyUI · 워크플로 예시</text>
+<text x="778" y="66" fill="#19304c" font-size="15">생성 → 확대 → 저장</text>
+<rect x="624" y="108" width="308" height="66" fill="#ffffff" stroke="#a2b2cf" rx="10"/>
+<path d="M624 141h-34l8 -6m-8 6 8 6" fill="none" stroke="#61788c" stroke-width="2"/>
+<text x="778" y="134" fill="#475569" font-size="17">ComfyUI · 생성 경로 예시</text>
+<text x="778" y="159" fill="#19304c" font-size="15">텍스트 인코딩 → 샘플링 → VAE 복원</text>
+</g></svg>
