@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="430" viewBox="0 0 1040 430" role="img" aria-labelledby="title desc">
+  <title id="title">GPU 메모리와 시스템 RAM 단순 관점 — 모달리티별 비교</title>
+  <desc id="desc">Image, LM, Audio 모달리티 모두 공통 이름(peak_vram_gib, peak_alloc_gib, peak_ram_gib)을 사용하며, LM은 VRAM 내부에 kv_cache_gib을 추가로 추적한다.</desc>
+
+  <rect width="1040" height="430" rx="14" fill="#f8fafc"/>
+
+  <!-- Header -->
+  <g font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+    <text x="28" y="32" font-size="16" font-weight="700" fill="#0f172a">2. GPU 메모리 · 시스템 RAM 단순 관점 (전 모달리티 공통 이름 유지)</text>
+  </g>
+
+  <!-- Column headers -->
+  <g font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="13" font-weight="700">
+    <text x="156" y="64" fill="#1d4ed8">GPU VRAM · peak_vram_gib (장치 전체 점유)</text>
+    <text x="728" y="64" fill="#b45309">시스템 RAM · peak_ram_gib (오프로딩)</text>
+  </g>
+
+  <!-- ==================== ROW 1: IMAGE (y=80..152) ==================== -->
+  <g font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+    <rect x="20" y="76" width="1000" height="80" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="38" y="112" font-size="15" font-weight="700" fill="#0f766e">Image</text>
+    <text x="38" y="132" font-size="12" font-family="Consolas, monospace" fill="#64748b">t2i_default</text>
+
+    <!-- VRAM bar: x=156..696 (w=540) -->
+    <rect x="156" y="94" width="210" height="44" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+    <text x="261" y="121" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">가중치 (DiT · TE · VAE)</text>
+
+    <rect x="370" y="94" width="184" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.3"/>
+    <text x="462" y="121" text-anchor="middle" font-size="13" font-weight="600" fill="#166534">활성값 · 작업 텐서</text>
+
+    <rect x="558" y="94" width="138" height="44" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="627" y="121" text-anchor="middle" font-size="12" fill="#475569">CUDA 캐시</text>
+
+    <!-- RAM bar: x=728..1002 (w=274) -->
+    <rect x="728" y="94" width="84" height="44" rx="6" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>
+    <text x="770" y="121" text-anchor="middle" font-size="12" fill="#334155">기본</text>
+
+    <rect x="816" y="94" width="186" height="44" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+    <text x="909" y="121" text-anchor="middle" font-size="12" font-weight="600" fill="#92400e">오프로드 (TE · 블록 스왑)</text>
+  </g>
+
+  <!-- ==================== ROW 2: LM (y=170..250) ==================== -->
+  <g font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+    <rect x="20" y="168" width="1000" height="80" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="38" y="204" font-size="15" font-weight="700" fill="#1d4ed8">LM</text>
+    <text x="38" y="224" font-size="12" font-family="Consolas, monospace" fill="#64748b">lm_default</text>
+
+    <!-- VRAM bar -->
+    <rect x="156" y="186" width="196" height="44" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+    <text x="254" y="213" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">가중치 (weights)</text>
+
+    <rect x="356" y="186" width="198" height="44" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="455" y="206" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">KV Cache</text>
+    <text x="455" y="223" text-anchor="middle" font-size="11.5" font-family="Consolas, monospace" fill="#b45309">kv_cache_gib (세부 몫)</text>
+
+    <rect x="558" y="186" width="138" height="44" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="627" y="213" text-anchor="middle" font-size="12" fill="#475569">CUDA · 활성값</text>
+
+    <!-- RAM bar -->
+    <rect x="728" y="186" width="84" height="44" rx="6" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>
+    <text x="770" y="213" text-anchor="middle" font-size="12" fill="#334155">기본</text>
+
+    <rect x="816" y="186" width="186" height="44" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+    <text x="909" y="213" text-anchor="middle" font-size="12" font-weight="600" fill="#92400e">오프로드 (PLE · MoE)</text>
+  </g>
+
+  <!-- ==================== ROW 3: AUDIO (y=260..340) ==================== -->
+  <g font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+    <rect x="20" y="260" width="1000" height="80" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="38" y="296" font-size="15" font-weight="700" fill="#6d28d9">Audio</text>
+    <text x="38" y="316" font-size="12" font-family="Consolas, monospace" fill="#64748b">tts_default</text>
+
+    <!-- VRAM bar -->
+    <rect x="156" y="278" width="210" height="44" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+    <text x="261" y="305" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">가중치 (Backbone · Codec)</text>
+
+    <rect x="370" y="278" width="184" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.3"/>
+    <text x="462" y="305" text-anchor="middle" font-size="13" font-weight="600" fill="#166534">활성값 · 코덱 버퍼</text>
+
+    <rect x="558" y="278" width="138" height="44" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="627" y="305" text-anchor="middle" font-size="12" fill="#475569">CUDA 캐시</text>
+
+    <!-- RAM bar -->
+    <rect x="728" y="278" width="84" height="44" rx="6" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>
+    <text x="770" y="305" text-anchor="middle" font-size="12" fill="#334155">기본</text>
+
+    <rect x="816" y="278" width="186" height="44" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+    <text x="909" y="305" text-anchor="middle" font-size="12" font-weight="600" fill="#92400e">전문가 캐시 (RAM)</text>
+  </g>
+
+  <!-- ==================== BOTTOM SHARED BRACKETS ==================== -->
+  <g font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+    <!-- peak_alloc_gib bracket -->
+    <path d="M156,350 V358 H554 V350" fill="none" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="355" y="375" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803d">peak_alloc_gib (PyTorch 순수 텐서 할당 · 선택)</text>
+
+    <!-- peak_vram_gib outer bracket -->
+    <path d="M156,386 V394 H696 V386" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="426" y="412" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">peak_vram_gib (GPU 장치 전체 점유 · 공통 필수)</text>
+
+    <!-- peak_ram_gib bracket -->
+    <path d="M728,350 V358 H1002 V350" fill="none" stroke="#d97706" stroke-width="1.8"/>
+    <text x="865" y="376" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">peak_ram_gib (공통 필수)</text>
+    <text x="865" y="398" text-anchor="middle" font-size="12" fill="#64748b">오프로딩 병목·RAM OOM 감지</text>
+  </g>
+</svg>

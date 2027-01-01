@@ -403,6 +403,7 @@ class RuntimeInfo:
 class StageSample:
     ms: float
     peak_vram_gib: float | None = None
+    peak_ram_gib: float | None = None
 
     def validate(self, stage_name: str) -> None:
         if not isinstance(self.ms, (int, float)) or self.ms < 0:
@@ -411,6 +412,10 @@ class StageSample:
             not isinstance(self.peak_vram_gib, (int, float)) or self.peak_vram_gib < 0
         ):
             raise ValueError(f"stages.{stage_name}.peak_vram_gib must be >= 0")
+        if self.peak_ram_gib is not None and (
+            not isinstance(self.peak_ram_gib, (int, float)) or self.peak_ram_gib < 0
+        ):
+            raise ValueError(f"stages.{stage_name}.peak_ram_gib must be >= 0")
 
 
 @dataclass

@@ -1,0 +1,38 @@
+{
+  "id": "tts_default",
+  "task_kind": "default",
+  "exec_pattern": "repeat",
+  "scope": "pipeline",
+  "level": "D5",
+  "modality": "audio",
+  "mode": "inference",
+  "stages": ["load", "generate", "codec_decode"],
+  "primary_metric": {
+    "key": "rtf",
+    "direction": "lower_is_better"
+  },
+  "quant_metrics": [
+    "rtf",
+    "ttfa_ms",
+    "first_ms",
+    "repeat_ms",
+    "peak_vram_gib",
+    "peak_ram_gib",
+    "gpu_util_pct",
+    "mem_util_pct",
+    "pcie_rx_mbs",
+    "pcie_tx_mbs",
+    "power_w"
+  ],
+  "qual_check": {
+    "required": false,
+    "artifact_kind": "audio",
+    "compare_against": "baseline",
+    "tags": []
+  },
+  "inputs": {
+    "warmup_runs": 1,
+    "repeat_runs": 3
+  },
+  "note": "Audio D5 single-utterance TTS baseline template (load -> generate -> codec)"
+}

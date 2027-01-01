@@ -6,12 +6,27 @@
   "level": "D5",
   "modality": "image",
   "mode": "inference",
+  "extends": "d4_diffusion_step",
   "stages": ["load", "encode", "denoise", "decode"],
   "primary_metric": {
     "key": "s_per_img",
     "direction": "lower_is_better"
   },
-  "quant_metrics": ["s_per_img", "s_per_fwd", "peak_vram_gib", "psnr_db", "hf_ratio"],
+  "quant_metrics": [
+    "s_per_img",
+    "s_per_fwd",
+    "first_ms",
+    "repeat_ms",
+    "peak_vram_gib",
+    "peak_ram_gib",
+    "gpu_util_pct",
+    "mem_util_pct",
+    "pcie_rx_mbs",
+    "pcie_tx_mbs",
+    "power_w",
+    "psnr_db",
+    "hf_ratio"
+  ],
   "qual_check": {
     "required": true,
     "artifact_kind": "image",
@@ -20,7 +35,9 @@
   },
   "inputs": {
     "seed": 42,
-    "resolution": "1024x1024"
+    "resolution": "1024x1024",
+    "warmup_runs": 1,
+    "repeat_runs": 3
   },
   "note": "Image D5 single-task T2I baseline template (TE -> DiT -> VAE)"
 }

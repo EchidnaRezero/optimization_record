@@ -214,6 +214,8 @@ def render_experiment_report_md(
                         ms_part += f" ({dpct:+.0f}%{flag})"
                 if sample.peak_vram_gib is not None:
                     ms_part += f" / {sample.peak_vram_gib:.2f}G"
+                if sample.peak_ram_gib is not None:
+                    ms_part += f" (RAM {sample.peak_ram_gib:.1f}G)"
                 cells.append(ms_part)
             lines.append(f"| `{r.run_id}` | " + " | ".join(cells) + " |")
 

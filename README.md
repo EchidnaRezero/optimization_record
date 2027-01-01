@@ -8,7 +8,7 @@
 - **실행 환경 목록**: [runtimes/index.md](runtimes/index.md)
 - **기법 카탈로그**: [techniques/index.md](techniques/index.md) · [techniques/catalog.json](techniques/catalog.json)
 - **벤치마크 템플릿 목록**: [bench_templates/index.md](bench_templates/index.md)
-- **설계 문서**: [direction.md](docs/direction.md) · [architecture.md](docs/architecture.md) · [optimization-layers.md](docs/optimization-layers.md) · [AGENTS.md](AGENTS.md)
+- **설계 문서**: [direction.md](docs/direction.md) · [architecture.md](docs/architecture.md) · [optimization-layers.md](docs/optimization-layers.md) · [metrics-and-anatomy.md](docs/metrics-and-anatomy.md) · [AGENTS.md](AGENTS.md)
 
 ## 폴더 구조
 
@@ -31,7 +31,7 @@
 | **GPU** | `NVIDIA L4 24GB` (Colab L4, SM89) · `NVIDIA RTX PRO 6000 Blackwell 96GB` (Colab G4, SM120) | [models/index.md](models/index.md) |
 | **실행 환경 (`runtimes/`)** | [ComfyUI](runtimes/comfyui/overview.md) · [vLLM](runtimes/vllm/overview.md) | [runtimes/index.md](runtimes/index.md) |
 | **기법 풀 (`techniques/`)** | `D1~D6` 15개 기법 (`comfy_kitchen_cuda_int8`, `ck_int8_attention`, `kv_nvfp4`, `easycache`, `spectrum` 등) | [techniques/index.md](techniques/index.md) |
-| **벤치마크 템플릿** | `common` (`micro_train_lora`) · `image` (`t2i_default`) · `lm` (`llm_caption_json`, `llm_math26`) | [bench_templates/index.md](bench_templates/index.md) |
+| **벤치마크 템플릿** | `common` (`d2_kernel_micro`, `d4_diffusion_step`, `d4_ar_step`, `micro_train_lora`) · `image` (`t2i_default`) · `lm` (`lm_default`, `llm_caption_json`, `llm_math26`) · `audio` (`tts_default`) | [bench_templates/index.md](bench_templates/index.md) |
 
 ## 빠른 실행 (로컬 CPU)
 

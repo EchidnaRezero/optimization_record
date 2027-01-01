@@ -4,7 +4,7 @@
 
 > 이 문서는 특정 모델이나 도구 목록을 고정하는 문서가 아니라, **어떤 모델·GPU·런타임이든 병목을 쪼개 진단하기 위한 공통 기준(`D1~D6`)** 을 정의합니다.
 > - 개별 기법 풀: [techniques/catalog.json](../techniques/catalog.json) (기법별 작용 깊이 `depths: [...]` 복수 표기)
-> - 벤치마크 템플릿: `bench_templates/` (`common/` `D1~D4` 공통 골격 + `<modality>/` 모달리티 특화, `D1~D6` 전 깊이) · 실측 허브: [models/index.md](../models/index.md)
+> - 벤치마크 템플릿: `bench_templates/` (`common/` `D1~D4` 공통 골격 + `<modality>/` 모달리티 특화, `D1~D6` 전 깊이) · 정량 지표·계측 구조: [metrics-and-anatomy.md](metrics-and-anatomy.md) · 실측 허브: [models/index.md](../models/index.md)
 > - 실행 환경 가이드: `runtimes/` ([ComfyUI](../runtimes/comfyui/overview.md), [vLLM](../runtimes/vllm/overview.md) 등 — 모델 횡단 관리)
 
 ## 1. 세 가지 경계

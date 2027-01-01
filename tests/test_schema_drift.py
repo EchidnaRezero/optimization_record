@@ -40,7 +40,7 @@ def test_run_record_strict_validation():
         status="ok",
         outcome="baseline",
         metrics={"s_per_img": 100.0, "peak_vram_gib": 12.5},
-        stages={"denoise": StageSample(ms=95000.0, peak_vram_gib=12.5)},
+        stages={"denoise": StageSample(ms=95000.0, peak_vram_gib=12.5, peak_ram_gib=18.2)},
         quality=QualityResult(verdict="pass", tags=[]),
         artifacts=[ArtifactRef(label="s1", kind="image", path="artifacts/s1.png")],
         note="Short single-line note",
@@ -192,3 +192,4 @@ def test_stage_recorder():
         time.sleep(0.02)
     assert "load" in rec.stages
     assert rec.stages["load"]["ms"] >= 10.0
+    assert "peak_ram_gib" in rec.stages["load"]

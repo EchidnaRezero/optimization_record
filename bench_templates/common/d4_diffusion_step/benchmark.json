@@ -1,0 +1,38 @@
+{
+  "id": "d4_diffusion_step",
+  "task_kind": "selected",
+  "exec_pattern": "repeat",
+  "scope": "model",
+  "level": "D4",
+  "modality": "common",
+  "mode": "inference",
+  "stages": ["encode", "denoise_step"],
+  "primary_metric": {
+    "key": "s_per_fwd",
+    "direction": "lower_is_better"
+  },
+  "quant_metrics": [
+    "s_per_fwd",
+    "first_ms",
+    "repeat_ms",
+    "peak_vram_gib",
+    "peak_ram_gib",
+    "peak_alloc_gib",
+    "gpu_util_pct",
+    "mem_util_pct",
+    "pcie_rx_mbs",
+    "pcie_tx_mbs",
+    "power_w"
+  ],
+  "qual_check": {
+    "required": false,
+    "artifact_kind": "data",
+    "compare_against": "baseline",
+    "tags": []
+  },
+  "inputs": {
+    "warmup_runs": 1,
+    "repeat_runs": 3
+  },
+  "note": "Common D4 Diffusion/Flow Matching single-step template (shared by image/video/3D)"
+}

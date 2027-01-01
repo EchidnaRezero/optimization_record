@@ -4,7 +4,12 @@
 
 | Modality | ID | Level | Mode | Primary Metric | Stages | Template | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `common` | `d2_kernel_micro` | `D2` | `inference` | `repeat_ms` (↓) | `warmup`, `kernel` | [benchmark.json](common/d2_kernel_micro/benchmark.json) | Common D2 kernel microbenchmark template (time, VRAM/RAM, NVML probes, rel_l2) |
+| `common` | `d4_ar_step` | `D4` | `inference` | `tok_per_s` (↑) | `prefill`, `decode` | [benchmark.json](common/d4_ar_step/benchmark.json) | Common D4 autoregressive Prefill/Decode template (shared by LM/VLM/AR audio) |
+| `common` | `d4_diffusion_step` | `D4` | `inference` | `s_per_fwd` (↓) | `encode`, `denoise_step` | [benchmark.json](common/d4_diffusion_step/benchmark.json) | Common D4 Diffusion/Flow Matching single-step template (shared by image/video/3D) |
 | `common` | `micro_train_lora` | `D5` | `micro_train` | `step_ms` (↓) | `load`, `forward`, `backward`, `optim` | [benchmark.json](common/micro_train_lora/benchmark.json) | Common D4 training micro-step template at D5 scope |
+| `audio` | `tts_default` | `D5` | `inference` | `rtf` (↓) | `load`, `generate`, `codec_decode` | [benchmark.json](audio/tts_default/benchmark.json) | Audio D5 single-utterance TTS baseline template (load -> generate -> codec) |
 | `image` | `t2i_default` | `D5` | `inference` | `s_per_img` (↓) | `load`, `encode`, `denoise`, `decode` | [benchmark.json](image/t2i_default/benchmark.json) | Image D5 single-task T2I baseline template (TE -> DiT -> VAE) |
+| `lm` | `lm_default` | `D5` | `inference` | `tok_per_s` (↑) | `load`, `prefill`, `decode` | [benchmark.json](lm/lm_default/benchmark.json) | LM D5 single-request baseline template (load -> prefill -> decode) |
 | `lm` | `llm_caption_json` | `D6` | `inference` | `tok_per_s` (↑) | `load`, `prefill`, `decode` | [benchmark.json](lm/llm_caption_json/benchmark.json) | LM D6 composite preset template for structured JSON captioning |
 | `lm` | `llm_math26` | `D6` | `inference` | `conc8_tok_per_s` (↑) | `load`, `prefill`, `decode` | [benchmark.json](lm/llm_math26/benchmark.json) | LM D6 composite preset template for 26-item math reasoning at conc=8 |
