@@ -6,12 +6,12 @@
 
 ## 1. 핵심 결론 요약 (모델 체급별 도구 효과 지도)
 
-IMO 2026 최난도 3문항(`P2`, `P3`, `P6`) 대조(`no_tool` vs `numerical` ComfyUI Python venv) 및 Putnam 2026(2026-12-05 시행, 100% 컷오프 이후) 검증에서 모델 체급에 따른 도구 효과가 다음과 같이 분화됨.
+IMO 2026 선별 3문항(`P2`, `P3`, `P6`, GPT 임의 선별 — 오픈웨이트 실행 시간 부담으로 일부 선별) 대조(`no_tool` vs `numerical` ComfyUI Python venv) 및 Putnam 2026(2026-12-05 시행, 100% 컷오프 이후) 검증에서 모델 체급에 따른 도구 효과가 다음과 같이 분화됨.
 
 | 체급 / 모델 | `no_tool` 성능 (IMO P2·P3·P6) | `numerical` (Python) 반응 | 도구 효과 판정 |
 |---|---|---|---|
 | **최상위 프론티어**<br>`gpt-6.3-astra` (`low` / `medium` / `high`) | `medium`: IMO P2·P3·P6 **21/21** (공식), Putnam **112/120** (공식) + `high` B2 **120/120** (공식)<br>**`low` (최저)**: IMO 전 6문항 **36/42 (공식: 7,7,6,2,7,7)** · Putnam **120/120 원샷 (공식)** | Python **0회** 호출<br>(자체 추론 완결, 21/21 유지) | **천장 포화 (Tool-Independent)**<br>최저 단계(`low`)에서도 Putnam 120/120 · IMO 36/42 확정. (`none` 미지원) |
-| **최상위 프론티어**<br>`Gemini Neon` (`Low` / `High`) | **`High`**: Putnam **`no_tool` 원샷 120/120 (공식)** (약 4분 20초)<br>**`Low` (최저)**: Putnam **120/120 원샷 (공식)** (약 3분 30초) · IMO 전 6문항 **26/42 (공식: 7,2,2,7,7,1)** | — (`no_tool` 단독 검증) | **Putnam 천장 포화 / IMO `Low`는 격차 발생**<br>Putnam은 `Low`도 120/120이나, IMO 최난도(P2·P3·P6)에서는 `Low` 추론 한계 드러남. |
+| **최상위 프론티어**<br>`Gemini Neon` (`Low` / `High`) | **`High`**: Putnam **`no_tool` 원샷 120/120 (공식)** (약 4분 20초)<br>**`Low` (최저)**: Putnam **120/120 원샷 (공식)** (약 3분 30초) · IMO 전 6문항 **26/42 (공식: 7,2,2,7,7,1)** | — (`no_tool` 단독 검증) | **Putnam 천장 포화 / IMO `Low`는 격차 발생**<br>Putnam은 `Low`도 120/120이나, IMO 선별 3문항(P2·P3·P6)에서는 `Low` 추론 한계 드러남. |
 | **중상위 프론티어**<br>`Gemini Helium` (`Medium`) | **12 / 21 (공식 확정)**<br>P2 7/7, P3 4/7 (상계만 완결), P6 1/7 | Python **23회** 적극 탐색<br>→ **16 / 21 (+4점, 공식 확정)** (P2 7, P3 7, P6 2) | **핵심 돌파 구간 (High Tool Leverage)**<br>Python 수치 탐색·반례 기각으로 P3 하계 증명 돌파(4→7) 및 P2 합성기하 전환 달성. |
 | **하위→상향 프론티어**<br>`gpt-6.1-terra` (`medium` / `ultra`)<br>`gpt-6-luna` (`medium`) | `terra (medium)`: **1 / 21 (공식)**<br>`terra (ultra, no_tool)`: **~1–2 / 21 (추정)**<br>`luna (medium)`: **0 / 21 (공식)** | `terra (medium)`: Python 0회, **1 / 21 (공식)**<br>`terra (ultra, numerical)`: **15 / 21 (+14점, 공식 확정)** (P2 7, P3 7, P6 1)<br>`luna (medium)`: 1회 확인 후 포기, **0 / 21 (공식)** | **`medium` 역량 미달 → `ultra`+도구 조합 시 급상승**<br>`terra`는 `ultra`에서도 `no_tool`은 P2 포기·P3 오답이었으나 `numerical`에서 P2 행렬식 발견으로 15/21 돌파. |
 | **로컬 베이스라인**<br>`Qwen4-35B-A3B-FP8` | **3 / 21** (공식 채점: P2 2, P3 0, P6 1;<br>전체 6문항 23/42) | (본 대조표에서는 `no_tool` 기준선으로 사용) | 프론티어 최상위·중상위군 대비 P3·P6 구조적 증명력 격차 뚜렷함. |
@@ -31,7 +31,7 @@ IMO 2026 최난도 3문항(`P2`, `P3`, `P6`) 대조(`no_tool` vs `numerical` Com
 
 ---
 
-## 3. IMO 2026 최난도 3문항(`P2`, `P3`, `P6`) `no_tool` vs `numerical` 대조표
+## 3. IMO 2026 선별 3문항(`P2`, `P3`, `P6`) `no_tool` vs `numerical` 대조표
 
 > 채점 기준: 아래 전 항목(`terra ultra no_tool` 제외)은 `gpt-6.3-astra` 공식 독립 채점 보고서([grade_codex_astra_ab_p236.md](03_imo_2026/grade_codex_astra_ab_p236.md), [grade_imo2026_helium_terra_luna.md](03_imo_2026/grade_imo2026_helium_terra_luna.md), [grade_qwen4_orig_no_tool.md](../../../../experiments/qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/grade_03_imo_no_tool.md)) 확정 점수임.
 

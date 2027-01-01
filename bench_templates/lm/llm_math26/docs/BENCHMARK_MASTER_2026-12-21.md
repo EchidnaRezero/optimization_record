@@ -7,7 +7,7 @@
 | 로컬 26문항 종합 | Muse BF16 **167/182점**, Qwen4 FP8 **156/182점** |
 | 로컬 만점 문항 | Muse 23/26, Qwen4 19/26 |
 | IMO 2026 전 6문항 | Astra low **36/42점** |
-| IMO 최난도 3문항 | Astra medium 양쪽 조건 **21/21점**, Python 호출 0회 |
+| IMO 선별 3문항 | Astra medium 양쪽 조건 **21/21점**, Python 호출 0회 |
 | 동일 추론 수준의 도구 효과 | Helium Medium 12→16/21점, **+4점** |
 | 수치 계산 허용 시 추론 강도 효과 | Terra medium→ultra 1→15/21점, **+14점** |
 | Putnam 2026 | Astra low, Neon Low·High 각각 **120/120점** |
@@ -184,9 +184,9 @@ Muse는 KMO 8문항 모두 7점을 받았다.
 
 ¹ P4 만점 모델은 Muse와 Neon으로 **2/4**다.
 
-### 3.3. 최난도 3문항 A/B
+### 3.3. 선별 3문항 A/B
 
-대상은 P2·P3·P6이며 각 7점, 총 21점이다.
+대상은 P2·P3·P6(GPT 임의 선별 — 오픈웨이트 실행 시간 부담으로 일부 선별)이며 각 7점, 총 21점이다.
 
 | 모델 | 추론 수준 | 조건 | Python 호출 | P2 | P3 | P6 | 합계 /21 | 소요시간 |
 |---|---|---|---:|---:|---:|---:|---:|---:|
@@ -529,7 +529,7 @@ Astra와 Neon에서 확인된 최저 추론 수준은 각각 `low`와 `Low`다. 
 | Astra low | [답안](../ceilings/03_imo_2026/codex_astra_low_no_tool_p145.md) | [답안](../ceilings/03_imo_2026/codex_astra_low_no_tool_p236.md) |
 | Neon Low | [답안](../ceilings/03_imo_2026/gemini_neon_low_no_tool_p145.md) | [답안](../ceilings/03_imo_2026/gemini_neon_low_no_tool_p236.md) |
 
-#### 최난도 3문항 A/B
+#### 선별 3문항 A/B
 
 | 모델 | 추론 수준 | `no_tool` | `numerical` |
 |---|---|---|---|
