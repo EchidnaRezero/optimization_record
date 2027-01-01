@@ -9,7 +9,14 @@ from typing import Any
 
 from .audit import audit_hf_repo, audit_local_dir
 from .drift import check_experiment_drift
-from .hub import build_repository, load_benchmarks, load_techniques, query_catalog, query_techniques
+from .hub import (
+    build_repository,
+    load_benchmarks,
+    load_techniques,
+    query_benchmarks,
+    query_catalog,
+    query_techniques,
+)
 from .path_check import check_repository_paths
 from .scaffold import start_experiment
 from .schema import ExperimentSpec, IssueRecord, RunRecord
@@ -122,6 +129,13 @@ def _cmd_query(args: argparse.Namespace) -> int:
             runtime=args.runtime,
             category=args.category,
         )
+    elif args.target == "benchmarks":
+        rows = query_benchmarks(
+            args.root,
+            level=args.level or args.depth,
+            modality=args.modality,
+            mode=args.mode,
+        )
     else:
         rows = query_catalog(
             args.root,
@@ -152,7 +166,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_start.add_argument("exp_id", help="Experiment ID (e.g. 20270101_krea2_l4_ec)")
     p_start.add_argument("--model", required=True, help="Model key under models/ (e.g. krea2)")
     p_start.add_argument("--gpu", required=True, help="Target GPU label (e.g. 'NVIDIA L4 24GB')")
-    p_start.add_argument("--bench", required=True, help="Benchmark ID under benchmarks/")
+    p_start.add_argument("--bench", required=True, help="Benchmark ID under bench_templates/")
     p_start.add_argument("--kind", choices=["baseline", "challenger"], default="challenger")
     p_start.add_argument("--model-id", default=None, help="Canonical HF/model ID")
     p_start.add_argument("--family", default=None, help="Model family tag (e.g. qwen, moss, krea)")
@@ -174,13 +188,16 @@ def build_parser() -> argparse.ArgumentParser:
     p_build.add_argument("--root", default=".")
     p_build.set_defaults(func=_cmd_build)
 
-    p_query = sub.add_parser("query", help="Query models/catalog.json or techniques/catalog.json")
-    p_query.add_argument("--target", choices=["hub", "techniques"], default="hub")
+    p_query = sub.add_parser("query", help="Query models/catalog.json, techniques/catalog.json, or bench_templates/")
+    p_query.add_argument("--target", choices=["hub", "techniques", "benchmarks"], default="hub")
     p_query.add_argument("--model", default=None)
     p_query.add_argument("--family", default=None)
     p_query.add_argument("--gpu", default=None)
     p_query.add_argument("--bench", default=None)
     p_query.add_argument("--depth", default=None, help="Diagnostic depth D1..D6")
+    p_query.add_argument("--level", default=None, help="Benchmark level D1..D6")
+    p_query.add_argument("--modality", default=None, help="Benchmark modality (common, image, text, ...)")
+    p_query.add_argument("--mode", default=None, help="Benchmark mode (inference, micro_train)")
     p_query.add_argument("--quant", default=None, help="Filter hub by weights.quant")
     p_query.add_argument("--format", dest="weights_format", default=None, help="Filter hub by weights.format")
     p_query.add_argument("--technique", default=None, help="Filter hub by technique ID")

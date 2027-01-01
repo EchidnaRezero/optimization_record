@@ -4,8 +4,8 @@
 
 > 이 문서는 특정 모델이나 도구 목록을 고정하는 문서가 아니라, **어떤 모델·GPU·엔진이든 병목을 쪼개 진단하기 위한 공통 기준(`D1~D6`)** 을 정의합니다.
 > - 개별 기법 풀: [techniques/catalog.json](../techniques/catalog.json) (기법별 작용 깊이 `depths: [...]` 복수 표기)
-> - 태스크 기준: `benchmarks/` (`D5` 단일 베이스라인 / `D6` 복합·LLM 프리셋) · 실측 허브: [models/index.md](../models/index.md)
-> - 대형 엔진 참고: `docs/reference/engines/` ([ComfyUI](reference/engines/comfyui.md), [vLLM](reference/engines/vllm.md) 등 — 기법 풀과 별도 관리)
+> - 벤치마크 템플릿: `bench_templates/` (`common/` `D1~D4` 공통 골격 + `<modality>/` 모달리티 특화, `D1~D6` 전 깊이) · 실측 허브: [models/index.md](../models/index.md)
+> - 실행 환경 가이드: `runtimes/` ([ComfyUI](../runtimes/comfyui/overview.md), [vLLM](../runtimes/vllm/overview.md) 등 — 모델 횡단 관리)
 
 ## 1. 세 가지 경계
 
@@ -26,7 +26,7 @@
 
 - **`D1` vs `D2` 경계**: 물리 GPU·인스턴스를 바꾸지 않으면 안 변하는 제약은 **`D1`**, 같은 GPU 위에서 커널·빌드·컴파일·메모리 이동 옵션으로 바꾸는 것은 **`D2`** 다.
 - **실전 진단 흐름 (Top-down)**: 실전에서는 보통 **`D6`에서 시작**해 구역을 나누고 중복 연산·불필요한 모델 전환을 먼저 걷어낸 뒤, 병목이 걸린 구역만 필요에 따라 깊이(`D5 → D1`)와 넓이를 조절하며 파고든다.
-- **대형 엔진 해석**: ComfyUI·vLLM 같은 엔진은 기법 풀과 분리해 `docs/reference/engines/`에 두되, 위 그림의 ComfyUI 예시처럼 엔진 내부 모듈을 `D1~D6` 관점으로 쪼개어 분석한다.
+- **실행 환경(`runtimes/`) 해석**: ComfyUI·vLLM 같은 실행 환경은 기법 풀과 분리해 `runtimes/<runtime>/overview.md`에 두되, 위 그림의 ComfyUI·vLLM 예시처럼 내부 모듈을 `D1~D6` 관점으로 쪼개어 병목·커스텀 포인트를 관리한다.
 
 ## 3. `D3` Architecture 내부 레벨 (`L1~L7`)
 

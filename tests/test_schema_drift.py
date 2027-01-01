@@ -126,19 +126,24 @@ def test_technique_benchmark_issue_roundtrip():
         assert loaded_cat.techniques[0].depths == ["D2", "D3"]
 
         bm = BenchmarkSpec(
-            id="t2i_default",
-            task_kind="default",
+            id="d2_attn_kernel",
+            task_kind="selected",
             exec_pattern="single",
-            scope="pipeline",
-            level="D5",
+            scope="model",
+            level="D2",
+            modality="common",
             mode="inference",
-            stages=["load", "denoise", "decode"],
-            primary_metric=PrimaryMetricSpec(key="s_per_img", direction="lower_is_better"),
+            extends=None,
+            script_ref="profile_attn.py",
+            stages=["kernel"],
+            primary_metric=PrimaryMetricSpec(key="ms", direction="lower_is_better"),
         )
         bp = bm.save(root / "benchmark.json")
         loaded_bm = BenchmarkSpec.load(bp)
-        assert loaded_bm.stages == ["load", "denoise", "decode"]
-        assert loaded_bm.level == "D5"
+        assert loaded_bm.stages == ["kernel"]
+        assert loaded_bm.level == "D2"
+        assert loaded_bm.modality == "common"
+        assert loaded_bm.script_ref == "profile_attn.py"
 
         iss = IssueRecord(
             exp_id="exp1",

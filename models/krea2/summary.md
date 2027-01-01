@@ -10,7 +10,7 @@
 
 | GPU | Benchmark | Champion Run | Weights | Runtime | Diagnostic View (`D1~D6`) | Primary Metric | Peak VRAM (GiB) | Quality | Recipe | Report |
 | --- | --- | --- | --- | --- | --- | ---: | ---: | --- | --- | --- |
-| NVIDIA L4 24GB | `t2i_default` | `r05_fix_full_safe_ec25` | `fp8_scaled / safetensors` | `comfyui` | `D2:` ck_int8_attention, comfyui_fast_safe / `D3:` ck_int8_attention / `D4:` easycache:0.20,0.25 / `D5:` te_dit_vae_pipeline | `s_per_img=61.6` | 13.43 | `pass` | — | [report](../../experiments/krea2-raw-fp8__l4__2026-11/report.md) |
+| NVIDIA L4 24GB | `t2i_default` | `r05_fix_full_safe_ec25` | `fp8_scaled / safetensors` | [`comfyui`](../../runtimes/comfyui/overview.md) | `D2:` ck_int8_attention, comfyui_fast_safe / `D3:` ck_int8_attention / `D4:` easycache:0.20,0.25 / `D5:` te_dit_vae_pipeline | `s_per_img=61.6` | 13.43 | `pass` | — | [report](../../experiments/krea2-raw-fp8__l4__2026-11/report.md) |
 
 ## By Quantization (`weights.quant`)
 

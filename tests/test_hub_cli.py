@@ -21,6 +21,7 @@ from optimization_record import (
     TechniqueImpl,
     WeightsInfo,
     build_repository,
+    query_benchmarks,
     query_catalog,
     query_techniques,
     start_experiment,
@@ -49,11 +50,14 @@ def test_full_start_build_champion_promotion_and_issue_flow():
             exec_pattern="single",
             scope="pipeline",
             level="D5",
+            modality="image",
             mode="inference",
             stages=["load", "denoise", "decode"],
             primary_metric=PrimaryMetricSpec(key="s_per_img", direction="lower_is_better"),
             qual_check=QualCheckSpec(required=True, artifact_kind="image"),
-        ).save(root / "benchmarks" / "t2i_default" / "benchmark.json")
+        ).save(root / "bench_templates" / "image" / "t2i_default" / "benchmark.json")
+        (root / "runtimes" / "comfyui").mkdir(parents=True)
+        (root / "runtimes" / "comfyui" / "overview.md").write_text("# ComfyUI\n", encoding="utf-8")
 
         # 1. Start baseline experiment -> creates BOTH experiments/<id> and issues/<id>
         res1 = start_experiment(
@@ -174,12 +178,16 @@ def test_full_start_build_champion_promotion_and_issue_flow():
         assert len(slot["avoid"]) == 1
         assert len(state["issues"]) == 1
 
-        # Verify query by depth, family, quant, and technique
+        # Verify query by depth, family, quant, technique, benchmarks, and runtime link
         hub_rows = query_catalog(root, family="krea", gpu="L4", depth="D3", quant="fp8_scaled", technique="ck_attn")
         assert len(hub_rows) == 1
         assert hub_rows[0]["champion_run_id"] == "r01_ck_ok"
         tech_rows = query_techniques(root, depth="D3", runtime="comfyui")
         assert len(tech_rows) == 1
+        bench_rows = query_benchmarks(root, level="D5", modality="image")
+        assert len(bench_rows) == 1 and bench_rows[0]["id"] == "t2i_default"
+        summary_md = (root / "models" / "krea2" / "summary.md").read_text(encoding="utf-8")
+        assert "../../runtimes/comfyui/overview.md" in summary_md
 
         # CLI check passes on clean repo, fails on unplanned file
         assert cli_main(["check", "--root", str(root)]) == 0

@@ -10,7 +10,7 @@
 
 | GPU | Benchmark | Champion Run | Weights | Runtime | Diagnostic View (`D1~D6`) | Primary Metric | Peak VRAM (GiB) | Quality | Recipe | Report |
 | --- | --- | --- | --- | --- | --- | ---: | ---: | --- | --- | --- |
-| NVIDIA RTX PRO 6000 Blackwell 96GB | `llm_math26` | `r01_muse_bf16` | `bf16 / safetensors` | `vllm` | — | `conc8_tok_per_s=177.3` | 77.96 | `pass` | — | [report](../../experiments/muse-glimmer-15-30b__vllm-math26__2026-12/report.md) |
+| NVIDIA RTX PRO 6000 Blackwell 96GB | `llm_math26` | `r01_muse_bf16` | `bf16 / safetensors` | [`vllm`](../../runtimes/vllm/overview.md) | — | `conc8_tok_per_s=177.3` | 77.96 | `pass` | — | [report](../../experiments/muse-glimmer-15-30b__vllm-math26__2026-12/report.md) |
 
 ## By Quantization (`weights.quant`)
 

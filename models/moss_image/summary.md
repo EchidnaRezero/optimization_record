@@ -10,7 +10,7 @@
 
 | GPU | Benchmark | Champion Run | Weights | Runtime | Diagnostic View (`D1~D6`) | Primary Metric | Peak VRAM (GiB) | Quality | Recipe | Report |
 | --- | --- | --- | --- | --- | --- | ---: | ---: | --- | --- | --- |
-| NVIDIA L4 24GB | `t2i_default` | `r01_comfyui_int8_convrot` | `int8_convrot / safetensors` | `comfyui` | `D1:` comfy_kitchen_cuda_int8 / `D2:` comfy_kitchen_cuda_int8, disable_dynamic_vram / `D5:` disable_dynamic_vram, te_dit_vae_pipeline | `s_per_img=28.5` | 5.86 | `pass` | [`l4_comfyui_t2i_official.json`](../../models/moss_image/recipes/l4_comfyui_t2i_official.json) | [report](../../experiments/moss-image__l4__2026-12/report.md) |
+| NVIDIA L4 24GB | `t2i_default` | `r01_comfyui_int8_convrot` | `int8_convrot / safetensors` | [`comfyui`](../../runtimes/comfyui/overview.md) | `D1:` comfy_kitchen_cuda_int8 / `D2:` comfy_kitchen_cuda_int8, disable_dynamic_vram / `D5:` disable_dynamic_vram, te_dit_vae_pipeline | `s_per_img=28.5` | 5.86 | `pass` | [`l4_comfyui_t2i_official.json`](../../models/moss_image/recipes/l4_comfyui_t2i_official.json) | [report](../../experiments/moss-image__l4__2026-12/report.md) |
 
 ## By Quantization (`weights.quant`)
 

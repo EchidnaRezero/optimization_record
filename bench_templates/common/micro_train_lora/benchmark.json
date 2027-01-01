@@ -4,6 +4,7 @@
   "exec_pattern": "micro_train",
   "scope": "pipeline",
   "level": "D5",
+  "modality": "common",
   "mode": "micro_train",
   "stages": ["load", "forward", "backward", "optim"],
   "primary_metric": {
@@ -21,5 +22,5 @@
     "warmup_steps": 2,
     "measure_steps": 5
   },
-  "note": "D4 training algorithm micro-step benchmark at D5 baseline scope"
+  "note": "Common D4 training micro-step template at D5 scope"
 }

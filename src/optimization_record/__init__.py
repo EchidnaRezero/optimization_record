@@ -6,6 +6,7 @@ from .hub import (
     load_benchmarks,
     load_technique_index,
     load_techniques,
+    query_benchmarks,
     query_catalog,
     query_techniques,
 )
@@ -62,6 +63,7 @@ __all__ = [
     "load_benchmarks",
     "load_technique_index",
     "load_techniques",
+    "query_benchmarks",
     "query_catalog",
     "query_techniques",
     "start_experiment",

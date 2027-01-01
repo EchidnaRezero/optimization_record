@@ -26,12 +26,17 @@ from .schema import (
 
 
 def load_benchmarks(repo_root: Path) -> dict[str, BenchmarkSpec]:
-    b_root = repo_root / "benchmarks"
+    """Load benchmark templates from bench_templates/**/benchmark.json (or legacy benchmarks/)."""
+    b_root = repo_root / "bench_templates"
+    if not b_root.is_dir():
+        b_root = repo_root / "benchmarks"
     result: dict[str, BenchmarkSpec] = {}
     if not b_root.is_dir():
         return result
-    for p in sorted(b_root.glob("*/benchmark.json")):
+    for p in sorted(b_root.rglob("benchmark.json")):
         b = BenchmarkSpec.load(p)
+        if b.id in result:
+            raise ValueError(f"Duplicate benchmark id {b.id!r} found at {p}")
         result[b.id] = b
     return result
 
@@ -73,7 +78,19 @@ def _is_better_metric(new_val: Any, old_val: Any, direction: str) -> bool:
     return float(new_val) > float(old_val)
 
 
-def _render_model_summary_md(model_key: str, state: dict[str, Any]) -> str:
+def _fmt_runtime_link(runtime_name: str, available_runtimes: set[str], *, prefix: str = "../../runtimes") -> str:
+    if runtime_name in available_runtimes:
+        return f"[`{runtime_name}`]({prefix}/{runtime_name}/overview.md)"
+    return f"`{runtime_name}`"
+
+
+def _render_model_summary_md(
+    model_key: str,
+    state: dict[str, Any],
+    *,
+    available_runtimes: set[str] | None = None,
+) -> str:
+    rt_set = available_runtimes or set()
     family_line = f"- **Family**: `{state['family']}`" if state.get("family") else None
     lines = [
         f"# Model Hub — `{model_key}`",
@@ -107,7 +124,7 @@ def _render_model_summary_md(model_key: str, state: dict[str, Any]) -> str:
         rep_link = f"[report](../../experiments/{champ['exp_id']}/report.md)"
         lines.append(
             f"| {slot['gpu']} | `{slot['benchmark_id']}` | `{champ['run_id']}` | "
-            f"{_fmt_weights(champ.get('weights'))} | `{champ['runtime']}` | "
+            f"{_fmt_weights(champ.get('weights'))} | {_fmt_runtime_link(champ['runtime'], rt_set)} | "
             f"{_fmt_depths(champ.get('applied_depths', {}))} | `{pm_key}={_fmt_num(pm_val)}` | {_fmt_num(vram)} | "
             f"`{champ['quality_verdict']}` | {recipe_cell} | {rep_link} |"
         )
@@ -260,6 +277,12 @@ def build_repository(repo_root: str | Path, *, only_exp_id: str | None = None) -
     exp_root = root / "experiments"
     issues_root = root / "issues"
     models_root = root / "models"
+    runtimes_root = root / "runtimes"
+    available_runtimes = (
+        {p.parent.name for p in runtimes_root.glob("*/overview.md")}
+        if runtimes_root.is_dir()
+        else set()
+    )
     models_root.mkdir(parents=True, exist_ok=True)
 
     # 1. Process issues (clean empty dirs, render issue.md)
@@ -418,7 +441,10 @@ def build_repository(repo_root: str | Path, *, only_exp_id: str | None = None) -
         (m_dir / "state.json").write_text(
             json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
-        (m_dir / "summary.md").write_text(_render_model_summary_md(mk, state), encoding="utf-8")
+        (m_dir / "summary.md").write_text(
+            _render_model_summary_md(mk, state, available_runtimes=available_runtimes),
+            encoding="utf-8",
+        )
 
         for slot in slots_list:
             champ = slot.get("champion")
@@ -530,4 +556,25 @@ def query_techniques(
         if category and t.get("category") != category:
             continue
         results.append(t)
+    return results
+
+
+def query_benchmarks(
+    repo_root: str | Path,
+    *,
+    level: str | None = None,
+    modality: str | None = None,
+    mode: str | None = None,
+) -> list[dict[str, Any]]:
+    root = Path(repo_root).resolve()
+    benches = load_benchmarks(root)
+    results: list[dict[str, Any]] = []
+    for b in benches.values():
+        if level and b.level != level:
+            continue
+        if modality and b.modality.lower() != modality.lower():
+            continue
+        if mode and b.mode != mode:
+            continue
+        results.append(asdict(b))
     return results

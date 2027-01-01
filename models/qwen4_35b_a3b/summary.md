@@ -10,8 +10,8 @@
 
 | GPU | Benchmark | Champion Run | Weights | Runtime | Diagnostic View (`D1~D6`) | Primary Metric | Peak VRAM (GiB) | Quality | Recipe | Report |
 | --- | --- | --- | --- | --- | --- | ---: | ---: | --- | --- | --- |
-| NVIDIA RTX PRO 6000 Blackwell 96GB | `llm_caption_json` | `r01_vllm_nvfp4` | `fp8 / safetensors` | `vllm` | `D1:` kv_nvfp4 / `D2:` kv_nvfp4, ple_cpu_offload / `D3:` ple_cpu_offload / `D4:` kv_nvfp4 | `tok_per_s=171.3` | 82.9 | `pass` | [`rtx_pro_6000_vllm_nvfp4.sh`](../../models/qwen4_35b_a3b/recipes/rtx_pro_6000_vllm_nvfp4.sh) | [report](../../experiments/qwen4-35b-a3b__rtx-pro-6000__2026-12/report.md) |
-| NVIDIA RTX PRO 6000 Blackwell 96GB | `llm_math26` | `r01_qwen4_fp8` | `fp8 / safetensors` | `vllm` | `D1:` kv_nvfp4 / `D2:` kv_nvfp4, ple_cpu_offload / `D3:` ple_cpu_offload / `D4:` kv_nvfp4 | `conc8_tok_per_s=559.2` | 85.6 | `pass` | [`colab_vllm_nvfp4.sh`](../../models/qwen4_35b_a3b/recipes/colab_vllm_nvfp4.sh) | [report](../../experiments/qwen4-35b-a3b__vllm-math26__2026-12/report.md) |
+| NVIDIA RTX PRO 6000 Blackwell 96GB | `llm_caption_json` | `r01_vllm_nvfp4` | `fp8 / safetensors` | [`vllm`](../../runtimes/vllm/overview.md) | `D1:` kv_nvfp4 / `D2:` kv_nvfp4, ple_cpu_offload / `D3:` ple_cpu_offload / `D4:` kv_nvfp4 | `tok_per_s=171.3` | 82.9 | `pass` | [`rtx_pro_6000_vllm_nvfp4.sh`](../../models/qwen4_35b_a3b/recipes/rtx_pro_6000_vllm_nvfp4.sh) | [report](../../experiments/qwen4-35b-a3b__rtx-pro-6000__2026-12/report.md) |
+| NVIDIA RTX PRO 6000 Blackwell 96GB | `llm_math26` | `r01_qwen4_fp8` | `fp8 / safetensors` | [`vllm`](../../runtimes/vllm/overview.md) | `D1:` kv_nvfp4 / `D2:` kv_nvfp4, ple_cpu_offload / `D3:` ple_cpu_offload / `D4:` kv_nvfp4 | `conc8_tok_per_s=559.2` | 85.6 | `pass` | [`colab_vllm_nvfp4.sh`](../../models/qwen4_35b_a3b/recipes/colab_vllm_nvfp4.sh) | [report](../../experiments/qwen4-35b-a3b__vllm-math26__2026-12/report.md) |
 
 ## By Quantization (`weights.quant`)
 

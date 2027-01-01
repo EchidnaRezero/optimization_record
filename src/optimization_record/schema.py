@@ -13,7 +13,7 @@ from typing import Any
 DEPTHS = ("D1", "D2", "D3", "D4", "D5", "D6")
 # L1..L7: Architecture (D3) internal hierarchy (Operator -> Model)
 ARCH_LEVELS = ("L1", "L2", "L3", "L4", "L5", "L6", "L7")
-BENCH_LEVELS = ("D5", "D6")
+BENCH_LEVELS = DEPTHS
 MODES = ("inference", "micro_train")
 
 # Backward-compatibility mapping for legacy experiments still using L1..L6 keys
@@ -234,7 +234,11 @@ class BenchmarkSpec:
     stages: list[str]
     primary_metric: PrimaryMetricSpec
     level: str = "D5"
+    modality: str = "common"
     mode: str = "inference"
+    extends: str | None = None
+    dataset_ref: str | None = None
+    script_ref: str | None = None
     quant_metrics: list[str] = field(default_factory=list)
     qual_check: QualCheckSpec = field(default_factory=QualCheckSpec)
     inputs: dict[str, Any] = field(default_factory=dict)
@@ -246,7 +250,19 @@ class BenchmarkSpec:
         _check_enum(self.exec_pattern, EXEC_PATTERNS, "benchmark.exec_pattern")
         _check_enum(self.scope, SCOPES, "benchmark.scope")
         _check_enum(self.level, BENCH_LEVELS, "benchmark.level")
+        _check_short_text(self.modality, "benchmark.modality", max_len=40)
+        _check_non_empty(self.modality, "benchmark.modality")
         _check_enum(self.mode, MODES, "benchmark.mode")
+        if self.extends is not None:
+            _check_short_text(self.extends, "benchmark.extends", max_len=80)
+        if self.dataset_ref is not None:
+            _check_short_text(self.dataset_ref, "benchmark.dataset_ref", max_len=160)
+            if Path(self.dataset_ref).is_absolute():
+                raise ValueError(f"benchmark.dataset_ref must be relative, got {self.dataset_ref!r}")
+        if self.script_ref is not None:
+            _check_short_text(self.script_ref, "benchmark.script_ref", max_len=160)
+            if Path(self.script_ref).is_absolute():
+                raise ValueError(f"benchmark.script_ref must be relative, got {self.script_ref!r}")
         if not self.stages:
             raise ValueError("benchmark.stages must be non-empty")
         for s in self.stages:
@@ -272,7 +288,11 @@ class BenchmarkSpec:
             exec_pattern=data["exec_pattern"],
             scope=data["scope"],
             level=data.get("level", default_level),
+            modality=data.get("modality", "common"),
             mode=data.get("mode", default_mode),
+            extends=data.get("extends"),
+            dataset_ref=data.get("dataset_ref"),
+            script_ref=data.get("script_ref"),
             stages=list(data["stages"]),
             primary_metric=pm if isinstance(pm, PrimaryMetricSpec) else PrimaryMetricSpec(**pm),
             quant_metrics=list(data.get("quant_metrics", [])),

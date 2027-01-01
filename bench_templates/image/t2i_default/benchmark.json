@@ -4,6 +4,7 @@
   "exec_pattern": "single",
   "scope": "pipeline",
   "level": "D5",
+  "modality": "image",
   "mode": "inference",
   "stages": ["load", "encode", "denoise", "decode"],
   "primary_metric": {
@@ -21,5 +22,5 @@
     "seed": 42,
     "resolution": "1024x1024"
   },
-  "note": "Standard D5 single-task T2I baseline (TE -> DiT -> VAE)"
+  "note": "Image D5 single-task T2I baseline template (TE -> DiT -> VAE)"
 }
