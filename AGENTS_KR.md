@@ -28,7 +28,7 @@
 3. **구조화된 데이터만 사용 (데이터 및 허브 영역)**:
    - 스키마 정의는 `src/optimization_record/schema.py`에 있습니다.
    - 데이터는 JSON 파일에만 기록합니다: `techniques/catalog.json`, `bench_templates/**/benchmark.json`, `experiments/*/spec.json`, `experiments/*/raw/*/run.json`, `issues/*/issue.json`.
-   - 자동 생성되는 Markdown 출력물(`experiments/*/report.md`, `issues/*/issue.md`, `models/*/summary.md`, `models/index.md`, `models/*/state.json`, `models/catalog.json`)을 수동으로 편집하지 않습니다. 항상 `uv run optrec build`로 재생성합니다.
+   - 자동 생성되는 Markdown 출력물(`experiments/*/report.md`, `issues/*/issue.md`, `models/*/summary.md`, `models/index.md`, `models/*/state.json`, `models/catalog.json`, `techniques/index.md`, `runtimes/index.md`, `bench_templates/index.md`)을 수동으로 편집하지 않습니다. 항상 `uv run optrec build`로 재생성합니다.
 4. **`issue-worker` 필수 위임**:
    - `uv run optrec check`가 `[UNPLANNED_FILES]`를 보고하거나 예상 밖의 실행 사고로 계획된 실행이 두 번 막히면 즉시 `.agents/agents/issue-worker.md`에 위임합니다.
    - 계획 외 파일을 `issues/<exp_id>/debug/`로 옮기고, `issue-worker`가 디버깅, 수정 또는 우회 방법 문서화, `issues/<exp_id>/issue.json` 작성 후 한 줄 상태를 반환해 메인 흐름이 재개되도록 합니다.

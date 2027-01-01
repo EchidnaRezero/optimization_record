@@ -28,7 +28,7 @@
 3. **Structured Data Only (Data & Hub Areas)**:
    - Schema definitions live in `src/optimization_record/schema.py`.
    - Record data strictly in JSON files: `techniques/catalog.json`, `bench_templates/**/benchmark.json`, `experiments/*/spec.json`, `experiments/*/raw/*/run.json`, `issues/*/issue.json`.
-   - Never manually edit auto-generated Markdown outputs (`experiments/*/report.md`, `issues/*/issue.md`, `models/*/summary.md`, `models/index.md`, `models/*/state.json`, `models/catalog.json`). Always regenerate them via `uv run optrec build`.
+   - Never manually edit auto-generated Markdown outputs (`experiments/*/report.md`, `issues/*/issue.md`, `models/*/summary.md`, `models/index.md`, `models/*/state.json`, `models/catalog.json`, `techniques/index.md`, `runtimes/index.md`, `bench_templates/index.md`). Always regenerate them via `uv run optrec build`.
 4. **Mandatory Delegation to `issue-worker`**:
    - Delegate immediately to `.agents/agents/issue-worker.md` whenever `uv run optrec check` reports `[UNPLANNED_FILES]` or an unexpected execution accident blocks a planned run twice.
    - Move any unplanned files into `issues/<exp_id>/debug/` and let `issue-worker` debug, fix or document a workaround, write `issues/<exp_id>/issue.json`, and return a one-line status so the main flow can resume.

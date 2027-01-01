@@ -188,6 +188,9 @@ def test_full_start_build_champion_promotion_and_issue_flow():
         assert len(bench_rows) == 1 and bench_rows[0]["id"] == "t2i_default"
         summary_md = (root / "models" / "krea2" / "summary.md").read_text(encoding="utf-8")
         assert "../../runtimes/comfyui/overview.md" in summary_md
+        assert (root / "techniques" / "index.md").is_file()
+        assert (root / "runtimes" / "index.md").is_file()
+        assert (root / "bench_templates" / "index.md").is_file()
 
         # CLI check passes on clean repo, fails on unplanned file
         assert cli_main(["check", "--root", str(root)]) == 0
