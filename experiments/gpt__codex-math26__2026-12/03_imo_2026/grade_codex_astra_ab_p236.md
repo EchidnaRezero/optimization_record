@@ -62,7 +62,7 @@ PK^2-PA^2=\frac{ad}{S}
 
 ## 대조 자료
 
-- [문제 원문](../../../../bench_templates/lm/llm_math26/items.json)
+- [문제 원문](../../../bench_templates/lm/llm_math26/items.json)
 - `GPT-5.6 Sol xhigh 참고 풀이`
 - `Claude Fable 5 참고 풀이`
 

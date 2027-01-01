@@ -1,0 +1,20 @@
+{
+  "exp_id": "gemini__antigravity-math26__2026-12",
+  "kind": "baseline",
+  "model_key": "gemini_ceiling",
+  "model_id": "google/gemini-neon-and-helium",
+  "gpu": "External API (Antigravity)",
+  "benchmark_id": "llm_math26",
+  "family": "gemini",
+  "date": "2026-12",
+  "champion_ref": null,
+  "budget": {},
+  "planned_changes": [],
+  "expected_files": [
+    "spec.json",
+    "report.md",
+    "03_imo_2026/*",
+    "04_putnam_2026/*"
+  ],
+  "note": "Gemini (Antigravity) IMO 2026 and Putnam 2026 upper-bound reference runs"
+}

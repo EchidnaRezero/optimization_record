@@ -1,0 +1,23 @@
+{
+  "exp_id": "math26-rollup__2026-12",
+  "kind": "baseline",
+  "model_key": "math26_rollup",
+  "model_id": "multi-family/math26-summary",
+  "gpu": "Multi-Family Summary (Reference)",
+  "benchmark_id": "llm_math26",
+  "family": "multi",
+  "date": "2026-12",
+  "champion_ref": null,
+  "budget": {},
+  "planned_changes": [],
+  "expected_files": [
+    "spec.json",
+    "report.md",
+    "imo_2026_benchmark.md",
+    "upper_bound_summary.md",
+    "docs/*",
+    "deedy_imo2026/*",
+    "deedy_imo2026/grades/*"
+  ],
+  "note": "2026-12-21 cross-family math26/IMO/Putnam summary reports and external deedy IMO grades"
+}

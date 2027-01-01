@@ -482,9 +482,9 @@ Astra와 Neon에서 확인된 최저 추론 수준은 각각 `low`와 `Low`다. 
 |---|---|
 | 실험 세부 조건 | [DETAILS_2026-12-21.md](DETAILS_2026-12-21.md) |
 | 수학 26문항 원문 | [math_26_manifest.json](../../../bench_templates/lm/llm_math26/items.json) |
-| IMO 종합 벤치마크 | [imo_2026_benchmark.md](../ceilings/imo_2026_benchmark.md) |
-| 프론티어 A/B 종합 기록 | [frontier_ab_control_summary.md](../ceilings/frontier_ab_control_summary.md) |
-| Astra 독립 감사 및 Session ID | [audit_astra_offline_logs.md](../ceilings/audit_astra_offline_logs.md) |
+| IMO 종합 벤치마크 | [imo_2026_benchmark.md](../imo_2026_benchmark.md) |
+| 프론티어 A/B 종합 기록 | [frontier_ab_control_summary.md](../upper_bound_summary.md) |
+| Astra 독립 감사 및 Session ID | [audit_astra_offline_logs.md](../../gpt__codex-math26__2026-12/audit_astra_offline_logs.md) |
 
 ### 6.2. KMC 2026
 
@@ -514,9 +514,9 @@ Astra와 Neon에서 확인된 최저 추론 수준은 각각 `low`와 `Low`다. 
 |---|---|
 | Qwen4 채점 | [grade_qwen4_orig_no_tool.md](../../qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/grade_03_imo_no_tool.md) |
 | Muse 채점 | [grade_muse_orig_no_tool.md](../../muse-glimmer-15-30b__vllm-math26__2026-12/raw/r01_muse_bf16/artifacts/grade_03_imo_no_tool.md) |
-| Astra low · Neon Low | [grade_imo2026_astra_vs_neon_low.md](../ceilings/03_imo_2026/grade_imo2026_astra_vs_neon_low.md) |
-| Astra medium A/B | [grade_codex_astra_ab_p236.md](../ceilings/03_imo_2026/grade_codex_astra_ab_p236.md) |
-| Helium · Terra · Luna | [grade_imo2026_helium_terra_luna.md](../ceilings/03_imo_2026/grade_imo2026_helium_terra_luna.md) |
+| Astra low · Neon Low | [grade_imo2026_astra_vs_neon_low.md](../../gpt__codex-math26__2026-12/03_imo_2026/grade_imo2026_astra_vs_neon_low.md) |
+| Astra medium A/B | [grade_codex_astra_ab_p236.md](../../gpt__codex-math26__2026-12/03_imo_2026/grade_codex_astra_ab_p236.md) |
+| Helium · Terra · Luna | [grade_imo2026_helium_terra_luna.md](../../gpt__codex-math26__2026-12/03_imo_2026/grade_imo2026_helium_terra_luna.md) |
 | Qwen4 실행 원본 | [qwen4_orig_03_imo_2026_no_tool.json](../../qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/qwen4_orig_03_imo_2026_no_tool.json) |
 | Muse 실행 원본 | [muse_orig_03_imo_2026_no_tool.json](../../muse-glimmer-15-30b__vllm-math26__2026-12/raw/r01_muse_bf16/artifacts/muse_orig_03_imo_2026_no_tool.json) |
 
@@ -526,36 +526,36 @@ Astra와 Neon에서 확인된 최저 추론 수준은 각각 `low`와 `Low`다. 
 
 | 모델 | P1·P4·P5 | P2·P3·P6 |
 |---|---|---|
-| Astra low | [답안](../ceilings/03_imo_2026/codex_astra_low_no_tool_p145.md) | [답안](../ceilings/03_imo_2026/codex_astra_low_no_tool_p236.md) |
-| Neon Low | [답안](../ceilings/03_imo_2026/gemini_neon_low_no_tool_p145.md) | [답안](../ceilings/03_imo_2026/gemini_neon_low_no_tool_p236.md) |
+| Astra low | [답안](../../gpt__codex-math26__2026-12/03_imo_2026/codex_astra_low_no_tool_p145.md) | [답안](../../gpt__codex-math26__2026-12/03_imo_2026/codex_astra_low_no_tool_p236.md) |
+| Neon Low | [답안](../../gemini__antigravity-math26__2026-12/03_imo_2026/gemini_neon_low_no_tool_p145.md) | [답안](../../gemini__antigravity-math26__2026-12/03_imo_2026/gemini_neon_low_no_tool_p236.md) |
 
 #### 선별 3문항 A/B
 
 | 모델 | 추론 수준 | `no_tool` | `numerical` |
 |---|---|---|---|
-| Astra | medium | [답안](../ceilings/03_imo_2026/codex_astra_no_tool_p236.md) | [답안](../ceilings/03_imo_2026/codex_astra_numerical_p236.md) |
-| Helium | Medium | [답안](../ceilings/03_imo_2026/gemini_helium_no_tool_p236.md) | [답안](../ceilings/03_imo_2026/gemini_helium_numerical_p236.md) |
-| Terra | medium | [답안](../ceilings/03_imo_2026/codex_terra_no_tool_p236.md) | [답안](../ceilings/03_imo_2026/codex_terra_numerical_p236.md) |
-| Terra | ultra | [미채점 답안](../ceilings/03_imo_2026/codex_terra_ultra_no_tool_p236.md) | [답안](../ceilings/03_imo_2026/codex_terra_ultra_numerical_p236.md) |
-| Luna | medium | [답안](../ceilings/03_imo_2026/codex_luna_no_tool_p236.md) | [답안](../ceilings/03_imo_2026/codex_luna_numerical_p236.md) |
-| Luna | max | — | [중단 파일](../ceilings/03_imo_2026/codex_luna_max_numerical_p236.md) |
+| Astra | medium | [답안](../../gpt__codex-math26__2026-12/03_imo_2026/codex_astra_no_tool_p236.md) | [답안](../../gpt__codex-math26__2026-12/03_imo_2026/codex_astra_numerical_p236.md) |
+| Helium | Medium | [답안](../../gemini__antigravity-math26__2026-12/03_imo_2026/gemini_helium_no_tool_p236.md) | [답안](../../gemini__antigravity-math26__2026-12/03_imo_2026/gemini_helium_numerical_p236.md) |
+| Terra | medium | [답안](../../gpt__codex-math26__2026-12/03_imo_2026/codex_terra_no_tool_p236.md) | [답안](../../gpt__codex-math26__2026-12/03_imo_2026/codex_terra_numerical_p236.md) |
+| Terra | ultra | [미채점 답안](../../gpt__codex-math26__2026-12/03_imo_2026/codex_terra_ultra_no_tool_p236.md) | [답안](../../gpt__codex-math26__2026-12/03_imo_2026/codex_terra_ultra_numerical_p236.md) |
+| Luna | medium | [답안](../../gpt__codex-math26__2026-12/03_imo_2026/codex_luna_no_tool_p236.md) | [답안](../../gpt__codex-math26__2026-12/03_imo_2026/codex_luna_numerical_p236.md) |
+| Luna | max | — | [중단 파일](../../gpt__codex-math26__2026-12/03_imo_2026/codex_luna_max_numerical_p236.md) |
 
 #### 단일 통풀이
 
 | 모델 | 파일 |
 |---|---|
-| Astra low | [codex_astra_low_single_imo6.md](../ceilings/03_imo_2026/codex_astra_low_single_imo6.md) |
-| Astra high | [codex_astra_high_single_imo6.md](../ceilings/03_imo_2026/codex_astra_high_single_imo6.md) |
+| Astra low | [codex_astra_low_single_imo6.md](../../gpt__codex-math26__2026-12/03_imo_2026/codex_astra_low_single_imo6.md) |
+| Astra high | [codex_astra_high_single_imo6.md](../../gpt__codex-math26__2026-12/03_imo_2026/codex_astra_high_single_imo6.md) |
 
 ### 6.6. IMO 2026 외부 기준선
 
 | 자료 | 파일 |
 |---|---|
 | deedy/imo-2026 리더보드 | `README.md` |
-| 실행시간·토큰·비용·시도 횟수 | [REPORT.md](../ceilings/deedy_imo2026/REPORT.md) |
+| 실행시간·토큰·비용·시도 횟수 | [REPORT.md](../deedy_imo2026/REPORT.md) |
 | 문제 원문 | `problems/` |
 | 참고 풀이 | `solutions/` |
-| 문항별 채점 | [P1](../ceilings/deedy_imo2026/grades/problem-01.json) · [P2](../ceilings/deedy_imo2026/grades/problem-02.json) · [P3](../ceilings/deedy_imo2026/grades/problem-03.json) · [P4](../ceilings/deedy_imo2026/grades/problem-04.json) · [P5](../ceilings/deedy_imo2026/grades/problem-05.json) · [P6](../ceilings/deedy_imo2026/grades/problem-06.json) |
+| 문항별 채점 | [P1](../deedy_imo2026/grades/problem-01.json) · [P2](../deedy_imo2026/grades/problem-02.json) · [P3](../deedy_imo2026/grades/problem-03.json) · [P4](../deedy_imo2026/grades/problem-04.json) · [P5](../deedy_imo2026/grades/problem-05.json) · [P6](../deedy_imo2026/grades/problem-06.json) |
 
 ### 6.7. Putnam 2026 원문 및 채점
 
@@ -563,20 +563,20 @@ Astra와 Neon에서 확인된 최저 추론 수준은 각각 `low`와 `Low`다. 
 |---|---|
 | 문제 원문 | `2026.tex` |
 | 공식 해설 | `2026s.tex` |
-| Astra medium·B2 high 및 Neon 초기 채점 | [grade_putnam2026_astra_vs_neon.md](../ceilings/04_putnam_2026/grade_putnam2026_astra_vs_neon.md) |
-| Neon High 전 문항 채점 | [grade_putnam2026_neon_high.md](../ceilings/04_putnam_2026/grade_putnam2026_neon_high.md) |
-| Astra low · Neon Low 채점 | [grade_putnam2026_astra_vs_neon_low.md](../ceilings/04_putnam_2026/grade_putnam2026_astra_vs_neon_low.md) |
+| Astra medium·B2 high 및 Neon 초기 채점 | [grade_putnam2026_astra_vs_neon.md](../../gpt__codex-math26__2026-12/04_putnam_2026/grade_putnam2026_astra_vs_neon.md) |
+| Neon High 전 문항 채점 | [grade_putnam2026_neon_high.md](../../gemini__antigravity-math26__2026-12/04_putnam_2026/grade_putnam2026_neon_high.md) |
+| Astra low · Neon Low 채점 | [grade_putnam2026_astra_vs_neon_low.md](../../gpt__codex-math26__2026-12/04_putnam_2026/grade_putnam2026_astra_vs_neon_low.md) |
 
 ### 6.8. Putnam 2026 실행 답안
 
 | 모델 | A3·B3·D3 | A1·A2·B1·B2·C1 | C2·C3·D1·D2 |
 |---|---|---|---|
-| Astra low | [답안](../ceilings/04_putnam_2026/codex_astra_low_no_tool_a3b3d3.md) | [답안](../ceilings/04_putnam_2026/codex_astra_low_no_tool_a1a2b1b2c1.md) | [답안](../ceilings/04_putnam_2026/codex_astra_low_no_tool_c2c3d1d2.md) |
-| Astra medium | [답안](../ceilings/04_putnam_2026/codex_astra_no_tool_a3b3d3.md) | [답안](../ceilings/04_putnam_2026/codex_astra_no_tool_a1a2b1b2c1.md) | [답안](../ceilings/04_putnam_2026/codex_astra_no_tool_c2c3d1d2.md) |
-| Neon Low | [답안](../ceilings/04_putnam_2026/gemini_neon_low_no_tool_a3b3d3.md) | [답안](../ceilings/04_putnam_2026/gemini_neon_low_no_tool_a1a2b1b2c1.md) | [답안](../ceilings/04_putnam_2026/gemini_neon_low_no_tool_c2c3d1d2.md) |
-| Neon High | [답안](../ceilings/04_putnam_2026/gemini_neon_high_no_tool_a3b3d3.md) | [답안](../ceilings/04_putnam_2026/gemini_neon_high_no_tool_a1a2b1b2c1.md) | [답안](../ceilings/04_putnam_2026/gemini_neon_high_no_tool_c2c3d1d2.md) |
+| Astra low | [답안](../../gpt__codex-math26__2026-12/04_putnam_2026/codex_astra_low_no_tool_a3b3d3.md) | [답안](../../gpt__codex-math26__2026-12/04_putnam_2026/codex_astra_low_no_tool_a1a2b1b2c1.md) | [답안](../../gpt__codex-math26__2026-12/04_putnam_2026/codex_astra_low_no_tool_c2c3d1d2.md) |
+| Astra medium | [답안](../../gpt__codex-math26__2026-12/04_putnam_2026/codex_astra_no_tool_a3b3d3.md) | [답안](../../gpt__codex-math26__2026-12/04_putnam_2026/codex_astra_no_tool_a1a2b1b2c1.md) | [답안](../../gpt__codex-math26__2026-12/04_putnam_2026/codex_astra_no_tool_c2c3d1d2.md) |
+| Neon Low | [답안](../../gemini__antigravity-math26__2026-12/04_putnam_2026/gemini_neon_low_no_tool_a3b3d3.md) | [답안](../../gemini__antigravity-math26__2026-12/04_putnam_2026/gemini_neon_low_no_tool_a1a2b1b2c1.md) | [답안](../../gemini__antigravity-math26__2026-12/04_putnam_2026/gemini_neon_low_no_tool_c2c3d1d2.md) |
+| Neon High | [답안](../../gemini__antigravity-math26__2026-12/04_putnam_2026/gemini_neon_high_no_tool_a3b3d3.md) | [답안](../../gemini__antigravity-math26__2026-12/04_putnam_2026/gemini_neon_high_no_tool_a1a2b1b2c1.md) | [답안](../../gemini__antigravity-math26__2026-12/04_putnam_2026/gemini_neon_high_no_tool_c2c3d1d2.md) |
 
 | 별도 실행 | 파일 |
 |---|---|
-| Astra high B2 재실행 | [codex_astra_high_no_tool_b2.md](../ceilings/04_putnam_2026/codex_astra_high_no_tool_b2.md) |
-| Astra low 전 12문항 단일 통풀이 | [codex_astra_low_single_putnam12.md](../ceilings/04_putnam_2026/codex_astra_low_single_putnam12.md) |
+| Astra high B2 재실행 | [codex_astra_high_no_tool_b2.md](../../gpt__codex-math26__2026-12/04_putnam_2026/codex_astra_high_no_tool_b2.md) |
+| Astra low 전 12문항 단일 통풀이 | [codex_astra_low_single_putnam12.md](../../gpt__codex-math26__2026-12/04_putnam_2026/codex_astra_low_single_putnam12.md) |

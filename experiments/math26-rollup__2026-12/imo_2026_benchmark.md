@@ -73,10 +73,10 @@ Astra의 전체 실행시간은 P2·P3·P6 244.9초와 P1·P4·P5 191.9초의 �
 
 **근거 자료**
 
-- [Astra low 및 Neon Low 채점 보고서](03_imo_2026/grade_imo2026_astra_vs_neon_low.md)
-- [Muse 채점 보고서](../../muse-glimmer-15-30b__vllm-math26__2026-12/raw/r01_muse_bf16/artifacts/grade_03_imo_no_tool.md)
-- [Qwen4 채점 보고서](../../qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/grade_03_imo_no_tool.md)
-- [Frontier 실행 지표 종합 기록](frontier_ab_control_summary.md)
+- [Astra low 및 Neon Low 채점 보고서](../gpt__codex-math26__2026-12/03_imo_2026/grade_imo2026_astra_vs_neon_low.md)
+- [Muse 채점 보고서](../muse-glimmer-15-30b__vllm-math26__2026-12/raw/r01_muse_bf16/artifacts/grade_03_imo_no_tool.md)
+- [Qwen4 채점 보고서](../qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/grade_03_imo_no_tool.md)
+- [Frontier 실행 지표 종합 기록](upper_bound_summary.md)
 
 ### 2.2. 로컬 모델 문항별 실행 기록
 
@@ -96,7 +96,7 @@ P3·P6 모두 `response`가 빈 문자열이다. 추론 과정에서 생성된 �
 
 정상 종료한 4문항에서는 모두 7점을 획득했다.
 
-[원본 실행 JSON](../../muse-glimmer-15-30b__vllm-math26__2026-12/raw/r01_muse_bf16/artifacts/muse_orig_03_imo_2026_no_tool.json)
+[원본 실행 JSON](../muse-glimmer-15-30b__vllm-math26__2026-12/raw/r01_muse_bf16/artifacts/muse_orig_03_imo_2026_no_tool.json)
 
 #### Qwen4-35B-A3B-FP8
 
@@ -112,7 +112,7 @@ P3·P6 모두 `response`가 빈 문자열이다. 추론 과정에서 생성된 �
 
 전 문항이 `stop`으로 종료됐다. 가장 많은 토큰을 사용한 P3의 점수는 0점이었다.
 
-[원본 실행 JSON](../../qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/qwen4_orig_03_imo_2026_no_tool.json)
+[원본 실행 JSON](../qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/qwen4_orig_03_imo_2026_no_tool.json)
 
 ### 2.3. 외부 기준선 — deedy/imo-2026
 
@@ -272,7 +272,7 @@ Terra의 +14점은 추론 강도와 실제 Python 사용 여부가 함께 달라
 
 `numerical` P6의 중간 명제에 반례가 확인됐으나 이후의 독립적인 강한 귀납법 증명이 성립해 감점되지 않았다.
 
-[독립 채점 보고서](03_imo_2026/grade_codex_astra_ab_p236.md)
+[독립 채점 보고서](../gpt__codex-math26__2026-12/03_imo_2026/grade_codex_astra_ab_p236.md)
 
 #### Gemini Helium
 
@@ -312,7 +312,7 @@ P6에서는 배수 출현과 간격 상계에 관한 부분 결과만 인정됐�
 
 `max` 실행에서는 P2의 수치 관계 확인, P3의 후보값 탐색, P6의 수열 생성이 진행됐으나 완전한 증명이나 유효한 부분점수로 연결되지 않았다.
 
-[Helium·Terra·Luna 독립 채점 보고서](03_imo_2026/grade_imo2026_helium_terra_luna.md) · [실행 및 중단 기록](frontier_ab_control_summary.md)
+[Helium·Terra·Luna 독립 채점 보고서](../gpt__codex-math26__2026-12/03_imo_2026/grade_imo2026_helium_terra_luna.md) · [실행 및 중단 기록](upper_bound_summary.md)
 
 ---
 
@@ -565,44 +565,44 @@ P3에서는 수치 탐색 이후 일반적인 증명으로 연결된 사례가 �
 
 | 자료 | 파일 |
 |---|---|
-| IMO 2026 문제 원문 포함 Manifest | [math_26_manifest.json](../../../bench_templates/lm/llm_math26/items.json) |
-| 실험 세부 조건 | [DETAILS_2026-12-21.md](../docs/DETAILS_2026-12-21.md) |
-| Frontier A/B 실행 및 채점 종합 기록 | [frontier_ab_control_summary.md](frontier_ab_control_summary.md) |
+| IMO 2026 문제 원문 포함 Manifest | [math_26_manifest.json](../../bench_templates/lm/llm_math26/items.json) |
+| 실험 세부 조건 | [DETAILS_2026-12-21.md](docs/DETAILS_2026-12-21.md) |
+| Frontier A/B 실행 및 채점 종합 기록 | [frontier_ab_control_summary.md](upper_bound_summary.md) |
 
 ### 5.2. 자체 독립 채점 보고서
 
 | 대상 | 채점 보고서 |
 |---|---|
-| Qwen4-35B-A3B-FP8 | [grade_qwen4_orig_no_tool.md](../../qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/grade_03_imo_no_tool.md) |
-| Muse-Glimmer-1.5-30B BF16 | [grade_muse_orig_no_tool.md](../../muse-glimmer-15-30b__vllm-math26__2026-12/raw/r01_muse_bf16/artifacts/grade_03_imo_no_tool.md) |
-| Astra low · Neon Low | [grade_imo2026_astra_vs_neon_low.md](03_imo_2026/grade_imo2026_astra_vs_neon_low.md) |
-| Astra medium A/B | [grade_codex_astra_ab_p236.md](03_imo_2026/grade_codex_astra_ab_p236.md) |
-| Helium · Terra · Luna | [grade_imo2026_helium_terra_luna.md](03_imo_2026/grade_imo2026_helium_terra_luna.md) |
+| Qwen4-35B-A3B-FP8 | [grade_qwen4_orig_no_tool.md](../qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/grade_03_imo_no_tool.md) |
+| Muse-Glimmer-1.5-30B BF16 | [grade_muse_orig_no_tool.md](../muse-glimmer-15-30b__vllm-math26__2026-12/raw/r01_muse_bf16/artifacts/grade_03_imo_no_tool.md) |
+| Astra low · Neon Low | [grade_imo2026_astra_vs_neon_low.md](../gpt__codex-math26__2026-12/03_imo_2026/grade_imo2026_astra_vs_neon_low.md) |
+| Astra medium A/B | [grade_codex_astra_ab_p236.md](../gpt__codex-math26__2026-12/03_imo_2026/grade_codex_astra_ab_p236.md) |
+| Helium · Terra · Luna | [grade_imo2026_helium_terra_luna.md](../gpt__codex-math26__2026-12/03_imo_2026/grade_imo2026_helium_terra_luna.md) |
 
 ### 5.3. 로컬 모델 실행 원본
 
 | 모델 | 실행 결과 |
 |---|---|
-| Qwen4-35B-A3B-FP8 | [qwen4_orig_03_imo_2026_no_tool.json](../../qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/qwen4_orig_03_imo_2026_no_tool.json) |
-| Muse-Glimmer-1.5-30B BF16 | [muse_orig_03_imo_2026_no_tool.json](../../muse-glimmer-15-30b__vllm-math26__2026-12/raw/r01_muse_bf16/artifacts/muse_orig_03_imo_2026_no_tool.json) |
+| Qwen4-35B-A3B-FP8 | [qwen4_orig_03_imo_2026_no_tool.json](../qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/qwen4_orig_03_imo_2026_no_tool.json) |
+| Muse-Glimmer-1.5-30B BF16 | [muse_orig_03_imo_2026_no_tool.json](../muse-glimmer-15-30b__vllm-math26__2026-12/raw/r01_muse_bf16/artifacts/muse_orig_03_imo_2026_no_tool.json) |
 
 ### 5.4. 전 6문항 프론티어 답안 원본
 
 | 모델 | P1·P4·P5 | P2·P3·P6 |
 |---|---|---|
-| gpt-6.3-astra (low) | [No tool](03_imo_2026/codex_astra_low_no_tool_p145.md) | [No tool](03_imo_2026/codex_astra_low_no_tool_p236.md) |
-| Gemini Neon (Low) | [No tool](03_imo_2026/gemini_neon_low_no_tool_p145.md) | [No tool](03_imo_2026/gemini_neon_low_no_tool_p236.md) |
+| gpt-6.3-astra (low) | [No tool](../gpt__codex-math26__2026-12/03_imo_2026/codex_astra_low_no_tool_p145.md) | [No tool](../gpt__codex-math26__2026-12/03_imo_2026/codex_astra_low_no_tool_p236.md) |
+| Gemini Neon (Low) | [No tool](../gemini__antigravity-math26__2026-12/03_imo_2026/gemini_neon_low_no_tool_p145.md) | [No tool](../gemini__antigravity-math26__2026-12/03_imo_2026/gemini_neon_low_no_tool_p236.md) |
 
 ### 5.5. 선별 3문항 A/B 답안 원본
 
 | 모델 | 추론 수준 | No tool | Numerical |
 |---|---|---|---|
-| gpt-6.3-astra | medium | [답안](03_imo_2026/codex_astra_no_tool_p236.md) | [답안](03_imo_2026/codex_astra_numerical_p236.md) |
-| Gemini Helium | Medium | [답안](03_imo_2026/gemini_helium_no_tool_p236.md) | [답안](03_imo_2026/gemini_helium_numerical_p236.md) |
-| gpt-6.1-terra | medium | [답안](03_imo_2026/codex_terra_no_tool_p236.md) | [답안](03_imo_2026/codex_terra_numerical_p236.md) |
-| gpt-6.1-terra | ultra | [미채점 답안](03_imo_2026/codex_terra_ultra_no_tool_p236.md) | [답안](03_imo_2026/codex_terra_ultra_numerical_p236.md) |
-| gpt-6-luna | medium | [답안](03_imo_2026/codex_luna_no_tool_p236.md) | [답안](03_imo_2026/codex_luna_numerical_p236.md) |
-| gpt-6-luna | max | — | [중단 파일·0바이트](03_imo_2026/codex_luna_max_numerical_p236.md) |
+| gpt-6.3-astra | medium | [답안](../gpt__codex-math26__2026-12/03_imo_2026/codex_astra_no_tool_p236.md) | [답안](../gpt__codex-math26__2026-12/03_imo_2026/codex_astra_numerical_p236.md) |
+| Gemini Helium | Medium | [답안](../gemini__antigravity-math26__2026-12/03_imo_2026/gemini_helium_no_tool_p236.md) | [답안](../gemini__antigravity-math26__2026-12/03_imo_2026/gemini_helium_numerical_p236.md) |
+| gpt-6.1-terra | medium | [답안](../gpt__codex-math26__2026-12/03_imo_2026/codex_terra_no_tool_p236.md) | [답안](../gpt__codex-math26__2026-12/03_imo_2026/codex_terra_numerical_p236.md) |
+| gpt-6.1-terra | ultra | [미채점 답안](../gpt__codex-math26__2026-12/03_imo_2026/codex_terra_ultra_no_tool_p236.md) | [답안](../gpt__codex-math26__2026-12/03_imo_2026/codex_terra_ultra_numerical_p236.md) |
+| gpt-6-luna | medium | [답안](../gpt__codex-math26__2026-12/03_imo_2026/codex_luna_no_tool_p236.md) | [답안](../gpt__codex-math26__2026-12/03_imo_2026/codex_luna_numerical_p236.md) |
+| gpt-6-luna | max | — | [중단 파일·0바이트](../gpt__codex-math26__2026-12/03_imo_2026/codex_luna_max_numerical_p236.md) |
 
 ### 5.6. 외부 기준선 및 검증 자료
 

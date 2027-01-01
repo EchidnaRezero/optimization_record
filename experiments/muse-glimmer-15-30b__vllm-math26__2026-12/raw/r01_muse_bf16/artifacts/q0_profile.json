@@ -1,6 +1,6 @@
 {
   "date": "2026-12-21",
-  "runtime": "runtimes/r-be267e5d-05b9-43d2-ab23-1b78e5cf7e47",
+  "runtime": "colab-g4-rtx-pro-6000",
   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition (97,887 MiB, SM 12.0)",
   "vllm_version": "0.36.0rc1.dev479+g25da15496",
   "profiles": {

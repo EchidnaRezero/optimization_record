@@ -4,8 +4,7 @@ Here are complete and rigorous proofs for all four problems (C2, C3, D1, D2).
 
 ## Problem C2
 
-**Problem.** Given distinct positive real numbers $r_1, r_2, \dots, r_n$, prove that there exists a positive real number $x$ such that
-$$\sin(e^{r_1 x}) < \sin(e^{r_2 x}) < \cdots < \sin(e^{r_n x}).$$
+*(Problem statement omitted; see `bench_templates/lm/llm_math26/items.json`.)*
 
 ### Proof
 
@@ -52,7 +51,7 @@ $$\sin(e^{r_1 x}) < \sin(e^{r_2 x}) < \cdots < \sin(e^{r_n x}). \qquad \blacksqu
 
 ## Problem C3
 
-**Problem.** An equilateral triangle of side length $n$ is tiled with $n^2$ congruent equilateral triangles, and each vertex of the tiling is colored either black or white. Show that there must be a path connecting $\lceil 2n/3 \rceil + 1$ vertices all of the same color, walking along the edges of the tiling and never visiting the same vertex twice.
+*(Problem statement omitted; see `bench_templates/lm/llm_math26/items.json`.)*
 
 ### Proof
 
@@ -120,7 +119,7 @@ Therefore at least one of these three integers is at least $2n/3$, and hence at 
 
 ## Problem D1
 
-**Problem.** Squares $Q_1, Q_2, Q_3, \dots$ touch one another, the coordinate axes, and the hyperbola $xy = 1$ in the manner shown in the figure. Let $s_i$ be the length of a side of $Q_i$. Show that the series $\sum_{i=1}^\infty s_i s_{i+1}^2$ converges, and find its sum.
+*(Problem statement omitted; see `bench_templates/lm/llm_math26/items.json`.)*
 
 **Answer.** The series converges and its sum is $1$.
 
@@ -153,7 +152,7 @@ $$\sum_{i=1}^\infty s_i s_{i+1}^2 = \lim_{N \to \infty} (1 - s_{N+1}) = 1. \qqua
 
 ## Problem D2
 
-**Problem.** For positive integers $k$ and $n$, let $S_k(n)$ be the number of solutions $(x_1, \dots, x_k)$ of $x_1^2 + \cdots + x_k^2 = n$ in integers $x_1, \dots, x_k$. Let $d$ be the greatest common divisor of $S_k(1), S_k(2), S_k(3), \dots$. Prove that $d - 1$ divides the sum of all positive integer divisors of $k$.
+*(Problem statement omitted; see `bench_templates/lm/llm_math26/items.json`.)*
 
 ### Proof
 

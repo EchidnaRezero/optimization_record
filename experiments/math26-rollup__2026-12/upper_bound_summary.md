@@ -33,7 +33,7 @@ IMO 2026 선별 3문항(`P2`, `P3`, `P6`, GPT 임의 선별 — 오픈웨이트 
 
 ## 3. IMO 2026 선별 3문항(`P2`, `P3`, `P6`) `no_tool` vs `numerical` 대조표
 
-> 채점 기준: 아래 전 항목(`terra ultra no_tool` 제외)은 `gpt-6.3-astra` 공식 독립 채점 보고서([grade_codex_astra_ab_p236.md](03_imo_2026/grade_codex_astra_ab_p236.md), [grade_imo2026_helium_terra_luna.md](03_imo_2026/grade_imo2026_helium_terra_luna.md), [grade_qwen4_orig_no_tool.md](../../qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/grade_03_imo_no_tool.md)) 확정 점수임.
+> 채점 기준: 아래 전 항목(`terra ultra no_tool` 제외)은 `gpt-6.3-astra` 공식 독립 채점 보고서([grade_codex_astra_ab_p236.md](../gpt__codex-math26__2026-12/03_imo_2026/grade_codex_astra_ab_p236.md), [grade_imo2026_helium_terra_luna.md](../gpt__codex-math26__2026-12/03_imo_2026/grade_imo2026_helium_terra_luna.md), [grade_qwen4_orig_no_tool.md](../qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/grade_03_imo_no_tool.md)) 확정 점수임.
 
 | 모델 (추론 수준) | 조건 | Python 호출 | P2 (기하) | P3 (조합·게임) | P6 (정수·수열 주기성) | 합계 (만점 21) |
 |---|---|---:|---|---|---|---|
@@ -76,7 +76,7 @@ IMO 2026 선별 3문항(`P2`, `P3`, `P6`, GPT 임의 선별 — 오픈웨이트 
 > - **`Gemini Neon` (`Low`)**: **120 / 120 (원샷 전 12문항 10/10, 공식 확정)** — 3배치 병렬 약 3분 30초 (`no_tool`)
 > - **`gpt-6.3-astra` (`medium`)**: **112 / 120** (11문항 10/10, B2 2/10) · **`high` B2 반영 시 120 / 120 (공식 확정)** — 총 194.3s + 42.6s  
 > - **`Gemini Neon (High)` (`no_tool`)**: **120 / 120 (원샷 전 12문항 10/10, 감점 0건, 공식 확정)** — 3배치 병렬 약 4분 20초  
-> - 공식 채점 보고서: [grade_putnam2026_astra_vs_neon.md](04_putnam_2026/grade_putnam2026_astra_vs_neon.md) · [grade_putnam2026_neon_high.md](04_putnam_2026/grade_putnam2026_neon_high.md)
+> - 공식 채점 보고서: [grade_putnam2026_astra_vs_neon.md](../gpt__codex-math26__2026-12/04_putnam_2026/grade_putnam2026_astra_vs_neon.md) · [grade_putnam2026_neon_high.md](../gemini__antigravity-math26__2026-12/04_putnam_2026/grade_putnam2026_neon_high.md)
 
 | 문항 | 공식 해답 핵심 / 정답 | `gpt-6.3-astra (medium)` 답안 및 증명 상태 | 대조 판정 (추정) |
 |---|---|---|---|
@@ -99,18 +99,18 @@ IMO 2026 선별 3문항(`P2`, `P3`, `P6`, GPT 임의 선별 — 오픈웨이트 
 ## 5. 원본 파일 링크 목록
 
 ### IMO 2026 (`03_imo_2026`)
-- `gpt-6.3-astra` (`low`, `no_tool`, IMO 전 6문항): [codex_astra_low_no_tool_p236.md](03_imo_2026/codex_astra_low_no_tool_p236.md) · [codex_astra_low_no_tool_p145.md](03_imo_2026/codex_astra_low_no_tool_p145.md)
-- `Gemini Neon` (`Low`, `no_tool`, IMO 전 6문항): [gemini_neon_low_no_tool_p145.md](03_imo_2026/gemini_neon_low_no_tool_p145.md) · [gemini_neon_low_no_tool_p236.md](03_imo_2026/gemini_neon_low_no_tool_p236.md) · 공식 채점: [grade_imo2026_astra_vs_neon_low.md](03_imo_2026/grade_imo2026_astra_vs_neon_low.md)
-- `gpt-6.3-astra` (`medium`): [codex_astra_no_tool_p236.md](03_imo_2026/codex_astra_no_tool_p236.md) · [codex_astra_numerical_p236.md](03_imo_2026/codex_astra_numerical_p236.md) · [grade_codex_astra_ab_p236.md](03_imo_2026/grade_codex_astra_ab_p236.md)
-- `Gemini Helium` (`Medium`): [gemini_helium_no_tool_p236.md](03_imo_2026/gemini_helium_no_tool_p236.md) · [gemini_helium_numerical_p236.md](03_imo_2026/gemini_helium_numerical_p236.md)
-- `gpt-6.1-terra` (`medium`): [codex_terra_no_tool_p236.md](03_imo_2026/codex_terra_no_tool_p236.md) · [codex_terra_numerical_p236.md](03_imo_2026/codex_terra_numerical_p236.md)
-- `gpt-6-luna` (`medium`): [codex_luna_no_tool_p236.md](03_imo_2026/codex_luna_no_tool_p236.md) · [codex_luna_numerical_p236.md](03_imo_2026/codex_luna_numerical_p236.md)
-- `Qwen4-35B-A3B-FP8` 기준선: [grade_qwen4_orig_no_tool.md](../../qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/grade_03_imo_no_tool.md)
+- `gpt-6.3-astra` (`low`, `no_tool`, IMO 전 6문항): [codex_astra_low_no_tool_p236.md](../gpt__codex-math26__2026-12/03_imo_2026/codex_astra_low_no_tool_p236.md) · [codex_astra_low_no_tool_p145.md](../gpt__codex-math26__2026-12/03_imo_2026/codex_astra_low_no_tool_p145.md)
+- `Gemini Neon` (`Low`, `no_tool`, IMO 전 6문항): [gemini_neon_low_no_tool_p145.md](../gemini__antigravity-math26__2026-12/03_imo_2026/gemini_neon_low_no_tool_p145.md) · [gemini_neon_low_no_tool_p236.md](../gemini__antigravity-math26__2026-12/03_imo_2026/gemini_neon_low_no_tool_p236.md) · 공식 채점: [grade_imo2026_astra_vs_neon_low.md](../gpt__codex-math26__2026-12/03_imo_2026/grade_imo2026_astra_vs_neon_low.md)
+- `gpt-6.3-astra` (`medium`): [codex_astra_no_tool_p236.md](../gpt__codex-math26__2026-12/03_imo_2026/codex_astra_no_tool_p236.md) · [codex_astra_numerical_p236.md](../gpt__codex-math26__2026-12/03_imo_2026/codex_astra_numerical_p236.md) · [grade_codex_astra_ab_p236.md](../gpt__codex-math26__2026-12/03_imo_2026/grade_codex_astra_ab_p236.md)
+- `Gemini Helium` (`Medium`): [gemini_helium_no_tool_p236.md](../gemini__antigravity-math26__2026-12/03_imo_2026/gemini_helium_no_tool_p236.md) · [gemini_helium_numerical_p236.md](../gemini__antigravity-math26__2026-12/03_imo_2026/gemini_helium_numerical_p236.md)
+- `gpt-6.1-terra` (`medium`): [codex_terra_no_tool_p236.md](../gpt__codex-math26__2026-12/03_imo_2026/codex_terra_no_tool_p236.md) · [codex_terra_numerical_p236.md](../gpt__codex-math26__2026-12/03_imo_2026/codex_terra_numerical_p236.md)
+- `gpt-6-luna` (`medium`): [codex_luna_no_tool_p236.md](../gpt__codex-math26__2026-12/03_imo_2026/codex_luna_no_tool_p236.md) · [codex_luna_numerical_p236.md](../gpt__codex-math26__2026-12/03_imo_2026/codex_luna_numerical_p236.md)
+- `Qwen4-35B-A3B-FP8` 기준선: [grade_qwen4_orig_no_tool.md](../qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/grade_03_imo_no_tool.md)
 
 ### Putnam 2026 (`04_putnam_2026`) & 공식 해답
-- `gpt-6.3-astra` (`low`, `no_tool`, 원샷 12/12): [codex_astra_low_no_tool_a3b3d3.md](04_putnam_2026/codex_astra_low_no_tool_a3b3d3.md) · [codex_astra_low_no_tool_a1a2b1b2c1.md](04_putnam_2026/codex_astra_low_no_tool_a1a2b1b2c1.md) · [codex_astra_low_no_tool_c2c3d1d2.md](04_putnam_2026/codex_astra_low_no_tool_c2c3d1d2.md)
-- `gpt-6.3-astra` (`medium`, `no_tool`): [codex_astra_no_tool_a1a2b1b2c1.md](04_putnam_2026/codex_astra_no_tool_a1a2b1b2c1.md) · [codex_astra_no_tool_a3b3d3.md](04_putnam_2026/codex_astra_no_tool_a3b3d3.md) · [codex_astra_no_tool_c2c3d1d2.md](04_putnam_2026/codex_astra_no_tool_c2c3d1d2.md)
-- `gpt-6.3-astra` (`high`, `no_tool`, B2 단독): [codex_astra_high_no_tool_b2.md](04_putnam_2026/codex_astra_high_no_tool_b2.md)
-- `Gemini Neon` (`Low`, `no_tool`, 원샷 120/120): [gemini_neon_low_no_tool_a3b3d3.md](04_putnam_2026/gemini_neon_low_no_tool_a3b3d3.md) · [gemini_neon_low_no_tool_a1a2b1b2c1.md](04_putnam_2026/gemini_neon_low_no_tool_a1a2b1b2c1.md) · [gemini_neon_low_no_tool_c2c3d1d2.md](04_putnam_2026/gemini_neon_low_no_tool_c2c3d1d2.md) · 공식 채점: [grade_putnam2026_astra_vs_neon_low.md](04_putnam_2026/grade_putnam2026_astra_vs_neon_low.md)
-- `Gemini Neon` (`High`, `no_tool`, 원샷 12/12): [gemini_neon_high_no_tool_a3b3d3.md](04_putnam_2026/gemini_neon_high_no_tool_a3b3d3.md) · [gemini_neon_high_no_tool_a1a2b1b2c1.md](04_putnam_2026/gemini_neon_high_no_tool_a1a2b1b2c1.md) · [gemini_neon_high_no_tool_c2c3d1d2.md](04_putnam_2026/gemini_neon_high_no_tool_c2c3d1d2.md)
+- `gpt-6.3-astra` (`low`, `no_tool`, 원샷 12/12): [codex_astra_low_no_tool_a3b3d3.md](../gpt__codex-math26__2026-12/04_putnam_2026/codex_astra_low_no_tool_a3b3d3.md) · [codex_astra_low_no_tool_a1a2b1b2c1.md](../gpt__codex-math26__2026-12/04_putnam_2026/codex_astra_low_no_tool_a1a2b1b2c1.md) · [codex_astra_low_no_tool_c2c3d1d2.md](../gpt__codex-math26__2026-12/04_putnam_2026/codex_astra_low_no_tool_c2c3d1d2.md)
+- `gpt-6.3-astra` (`medium`, `no_tool`): [codex_astra_no_tool_a1a2b1b2c1.md](../gpt__codex-math26__2026-12/04_putnam_2026/codex_astra_no_tool_a1a2b1b2c1.md) · [codex_astra_no_tool_a3b3d3.md](../gpt__codex-math26__2026-12/04_putnam_2026/codex_astra_no_tool_a3b3d3.md) · [codex_astra_no_tool_c2c3d1d2.md](../gpt__codex-math26__2026-12/04_putnam_2026/codex_astra_no_tool_c2c3d1d2.md)
+- `gpt-6.3-astra` (`high`, `no_tool`, B2 단독): [codex_astra_high_no_tool_b2.md](../gpt__codex-math26__2026-12/04_putnam_2026/codex_astra_high_no_tool_b2.md)
+- `Gemini Neon` (`Low`, `no_tool`, 원샷 120/120): [gemini_neon_low_no_tool_a3b3d3.md](../gemini__antigravity-math26__2026-12/04_putnam_2026/gemini_neon_low_no_tool_a3b3d3.md) · [gemini_neon_low_no_tool_a1a2b1b2c1.md](../gemini__antigravity-math26__2026-12/04_putnam_2026/gemini_neon_low_no_tool_a1a2b1b2c1.md) · [gemini_neon_low_no_tool_c2c3d1d2.md](../gemini__antigravity-math26__2026-12/04_putnam_2026/gemini_neon_low_no_tool_c2c3d1d2.md) · 공식 채점: [grade_putnam2026_astra_vs_neon_low.md](../gpt__codex-math26__2026-12/04_putnam_2026/grade_putnam2026_astra_vs_neon_low.md)
+- `Gemini Neon` (`High`, `no_tool`, 원샷 12/12): [gemini_neon_high_no_tool_a3b3d3.md](../gemini__antigravity-math26__2026-12/04_putnam_2026/gemini_neon_high_no_tool_a3b3d3.md) · [gemini_neon_high_no_tool_a1a2b1b2c1.md](../gemini__antigravity-math26__2026-12/04_putnam_2026/gemini_neon_high_no_tool_a1a2b1b2c1.md) · [gemini_neon_high_no_tool_c2c3d1d2.md](../gemini__antigravity-math26__2026-12/04_putnam_2026/gemini_neon_high_no_tool_c2c3d1d2.md)
 - Putnam 2026 공식 해답: `2026s.tex` (external Putnam official source — not tracked in repo)

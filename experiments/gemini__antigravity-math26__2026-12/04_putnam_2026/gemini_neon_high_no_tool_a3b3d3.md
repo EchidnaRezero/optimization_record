@@ -4,8 +4,7 @@ Here are complete, rigorous proofs for all three problems (A3, B3, D3).
 
 ## Problem A3
 
-**Statement.** Let $f\colon [0, \infty) \to [0, \infty)$ be a continuous function such that $f(x) + f(y) + f(x+y) \leq 1$ for all $x, y \geq 0$. Prove that
-$$\int_0^\infty f(x)e^{-x}\,dx \leq \frac{1}{3}.$$
+*(Problem statement omitted; see `bench_templates/lm/llm_math26/items.json`.)*
 
 ### Proof
 
@@ -78,9 +77,7 @@ whence $\displaystyle \int_0^\infty f(x) e^{-x}\,dx \leq \frac{1}{3}$. $\blacksq
 
 ## Problem B3
 
-**Statement.** Let $n$ be a positive integer, and let $F$ be a family of $n$ distinct nonempty subsets of $\{1,2,\dots,n\}$ such that whenever $S, T \in F$ are distinct,
-$$|S \cap T| \leq \frac{7}{9}\cdot\frac{|S|\cdot |T|}{n}.$$
-Show that some set $S \in F$ has at most three elements.
+*(Problem statement omitted; see `bench_templates/lm/llm_math26/items.json`.)*
 
 ### Proof
 
@@ -119,7 +116,7 @@ Therefore, at least one set $S \in F$ must have $|S| \leq 3$. $\blacksquare$
 
 ## Problem D3
 
-**Statement.** Let $n \geq 2$ be a fixed integer. On spaces $1, 2, \dots, n$, for each pair $i > j$ independently with probability $1/n$, an arrow is drawn from $i$ to $j$. Two players alternate moving a token starting at space $n$ along arrows; a player with no legal move loses. Prove that the probability that the first player has a winning strategy is at most $1/2$.
+*(Problem statement omitted; see `bench_templates/lm/llm_math26/items.json`.)*
 
 ### Proof
 

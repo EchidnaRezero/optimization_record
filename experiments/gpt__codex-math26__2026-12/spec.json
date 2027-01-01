@@ -1,0 +1,22 @@
+{
+  "exp_id": "gpt__codex-math26__2026-12",
+  "kind": "baseline",
+  "model_key": "gpt_ceiling",
+  "model_id": "openai/gpt-astra-terra-luna",
+  "gpu": "External API (Codex CLI)",
+  "benchmark_id": "llm_math26",
+  "family": "gpt",
+  "date": "2026-12",
+  "champion_ref": null,
+  "budget": {},
+  "planned_changes": [],
+  "expected_files": [
+    "spec.json",
+    "report.md",
+    "audit_astra_offline_logs.md",
+    "kmo_2025_2nd_high_p5_p8_gpt63astra_en.md",
+    "03_imo_2026/*",
+    "04_putnam_2026/*"
+  ],
+  "note": "GPT (Codex CLI) IMO/Putnam upper-bound runs, Astra grading reports, and offline audit"
+}
