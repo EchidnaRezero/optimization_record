@@ -27,10 +27,11 @@
 
 | 축 | 관리 중인 항목 | 연결 문서 |
 | --- | --- | --- |
-| **모델 패밀리** | `krea` ([krea2](models/krea2/summary.md)) · `moss` ([moss_image](models/moss_image/summary.md)) · `muse` ([muse_glimmer_15_30b](models/muse_glimmer_15_30b/summary.md)) · `qwen` ([qwen4_35b_a3b](models/qwen4_35b_a3b/summary.md)) | [models/index.md](models/index.md) |
+| **모델 패밀리** | **image**: `krea` ([krea2](models/krea2/summary.md)) · `moss` ([moss_image](models/moss_image/summary.md))<br>**lm**: `muse` ([muse_glimmer_15_30b](models/muse_glimmer_15_30b/summary.md)) · `qwen` ([qwen4_35b_a3b](models/qwen4_35b_a3b/summary.md)) | [models/index.md](models/index.md) |
+| **GPU** | `NVIDIA L4 24GB` (Colab L4, SM89) · `NVIDIA RTX PRO 6000 Blackwell 96GB` (Colab G4, SM120) | [models/index.md](models/index.md) |
 | **실행 환경 (`runtimes/`)** | [ComfyUI](runtimes/comfyui/overview.md) · [vLLM](runtimes/vllm/overview.md) | [runtimes/index.md](runtimes/index.md) |
 | **기법 풀 (`techniques/`)** | `D1~D6` 15개 기법 (`comfy_kitchen_cuda_int8`, `ck_int8_attention`, `kv_nvfp4`, `easycache`, `spectrum` 등) | [techniques/index.md](techniques/index.md) |
-| **벤치마크 템플릿** | `common` (`micro_train_lora`) · `image` (`t2i_default`) · `text` (`llm_caption_json`, `llm_math26`) | [bench_templates/index.md](bench_templates/index.md) |
+| **벤치마크 템플릿** | `common` (`micro_train_lora`) · `image` (`t2i_default`) · `lm` (`llm_caption_json`, `llm_math26`) | [bench_templates/index.md](bench_templates/index.md) |
 
 ## 빠른 실행 (로컬 CPU)
 
@@ -42,7 +43,7 @@ uv run optrec build
 uv run optrec query --target hub
 uv run optrec query --target hub --family qwen --quant fp8
 uv run optrec query --target techniques --depth D2
-uv run optrec query --target benchmarks --modality text
+uv run optrec query --target benchmarks --modality lm
 ```
 
 ### 새 실험 시작

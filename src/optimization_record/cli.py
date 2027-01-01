@@ -196,7 +196,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_query.add_argument("--bench", default=None)
     p_query.add_argument("--depth", default=None, help="Diagnostic depth D1..D6")
     p_query.add_argument("--level", default=None, help="Benchmark level D1..D6")
-    p_query.add_argument("--modality", default=None, help="Benchmark modality (common, image, text, ...)")
+    p_query.add_argument("--modality", default=None, help="Benchmark modality (common, image, lm, ...)")
     p_query.add_argument("--mode", default=None, help="Benchmark mode (inference, micro_train)")
     p_query.add_argument("--quant", default=None, help="Filter hub by weights.quant")
     p_query.add_argument("--format", dest="weights_format", default=None, help="Filter hub by weights.format")

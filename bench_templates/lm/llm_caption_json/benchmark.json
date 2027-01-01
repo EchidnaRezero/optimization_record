@@ -4,7 +4,7 @@
   "exec_pattern": "repeat",
   "scope": "workflow",
   "level": "D6",
-  "modality": "text",
+  "modality": "lm",
   "mode": "inference",
   "stages": ["load", "prefill", "decode"],
   "primary_metric": {
@@ -22,5 +22,5 @@
     "sample_count": 11,
     "seed": 42
   },
-  "note": "Text D6 composite preset template for structured JSON captioning"
+  "note": "LM D6 composite preset template for structured JSON captioning"
 }

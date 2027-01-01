@@ -6,5 +6,5 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `common` | `micro_train_lora` | `D5` | `micro_train` | `step_ms` (↓) | `load`, `forward`, `backward`, `optim` | [benchmark.json](common/micro_train_lora/benchmark.json) | Common D4 training micro-step template at D5 scope |
 | `image` | `t2i_default` | `D5` | `inference` | `s_per_img` (↓) | `load`, `encode`, `denoise`, `decode` | [benchmark.json](image/t2i_default/benchmark.json) | Image D5 single-task T2I baseline template (TE -> DiT -> VAE) |
-| `text` | `llm_caption_json` | `D6` | `inference` | `tok_per_s` (↑) | `load`, `prefill`, `decode` | [benchmark.json](text/llm_caption_json/benchmark.json) | Text D6 composite preset template for structured JSON captioning |
-| `text` | `llm_math26` | `D6` | `inference` | `conc8_tok_per_s` (↑) | `load`, `prefill`, `decode` | [benchmark.json](text/llm_math26/benchmark.json) | Text D6 composite preset template for 26-item math reasoning at conc=8 |
+| `lm` | `llm_caption_json` | `D6` | `inference` | `tok_per_s` (↑) | `load`, `prefill`, `decode` | [benchmark.json](lm/llm_caption_json/benchmark.json) | LM D6 composite preset template for structured JSON captioning |
+| `lm` | `llm_math26` | `D6` | `inference` | `conc8_tok_per_s` (↑) | `load`, `prefill`, `decode` | [benchmark.json](lm/llm_math26/benchmark.json) | LM D6 composite preset template for 26-item math reasoning at conc=8 |
