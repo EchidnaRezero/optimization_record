@@ -1,0 +1,146 @@
+{
+  "entries": [
+    {
+      "model_key": "krea2",
+      "gpu": "NVIDIA L4 24GB",
+      "benchmark_id": "t2i_default",
+      "champion_exp_id": "krea2-raw-fp8__l4__2026-11",
+      "champion_run_id": "r05_fix_full_safe_ec25",
+      "runtime": "comfyui",
+      "applied_layers": {
+        "L1": [
+          "l4_sm89"
+        ],
+        "L2": [
+          "ck_int8_attention",
+          "comfyui_fast_safe"
+        ],
+        "L3": [
+          "dit_linear_fp8"
+        ],
+        "L4": [
+          "easycache:0.20,0.25"
+        ],
+        "L5": [
+          "te_dit_vae_pipeline"
+        ],
+        "L6": []
+      },
+      "primary_metric": "s_per_img",
+      "primary_value": 61.6,
+      "peak_vram_gib": 13.43,
+      "quality_verdict": "pass",
+      "avoid_count": 1,
+      "recipe_file": null
+    },
+    {
+      "model_key": "moss_image",
+      "gpu": "NVIDIA L4 24GB",
+      "benchmark_id": "t2i_default",
+      "champion_exp_id": "moss-image__l4__2026-12",
+      "champion_run_id": "r01_comfyui_int8_convrot",
+      "runtime": "comfyui",
+      "applied_layers": {
+        "L1": [
+          "l4_sm89"
+        ],
+        "L2": [
+          "int8_convrot",
+          "disable_dynamic_vram"
+        ],
+        "L3": [
+          "dit_linear_int8"
+        ],
+        "L4": [],
+        "L5": [
+          "te_dit_vae_pipeline"
+        ],
+        "L6": []
+      },
+      "primary_metric": "s_per_img",
+      "primary_value": 28.5,
+      "peak_vram_gib": 5.86,
+      "quality_verdict": "pass",
+      "avoid_count": 2,
+      "recipe_file": "models/moss_image/recipes/l4_comfyui_t2i_official.json"
+    },
+    {
+      "model_key": "muse_glimmer_15_30b",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell 96GB",
+      "benchmark_id": "llm_math26",
+      "champion_exp_id": "qwen4-vs-muse__vllm-math26__2026-12",
+      "champion_run_id": "r02_muse_bf16",
+      "runtime": "vllm",
+      "applied_layers": {
+        "L1": [
+          "rtx_pro_6000_sm120"
+        ],
+        "L2": [],
+        "L3": [],
+        "L4": [],
+        "L5": [],
+        "L6": []
+      },
+      "primary_metric": "conc8_tok_per_s",
+      "primary_value": 177.3,
+      "peak_vram_gib": 77.96,
+      "quality_verdict": "pass",
+      "avoid_count": 0,
+      "recipe_file": null
+    },
+    {
+      "model_key": "qwen4_35b_a3b",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell 96GB",
+      "benchmark_id": "llm_caption_json",
+      "champion_exp_id": "qwen4-35b-a3b__rtx-pro-6000__2026-12",
+      "champion_run_id": "r01_vllm_nvfp4",
+      "runtime": "vllm",
+      "applied_layers": {
+        "L1": [
+          "rtx_pro_6000_sm120"
+        ],
+        "L2": [
+          "fp8_weights_nvfp4_kv",
+          "ple_cpu_offload"
+        ],
+        "L3": [],
+        "L4": [],
+        "L5": [],
+        "L6": []
+      },
+      "primary_metric": "tok_per_s",
+      "primary_value": 171.3,
+      "peak_vram_gib": 82.9,
+      "quality_verdict": "pass",
+      "avoid_count": 0,
+      "recipe_file": "models/qwen4_35b_a3b/recipes/rtx_pro_6000_vllm_nvfp4.sh"
+    },
+    {
+      "model_key": "qwen4_35b_a3b",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell 96GB",
+      "benchmark_id": "llm_math26",
+      "champion_exp_id": "qwen4-vs-muse__vllm-math26__2026-12",
+      "champion_run_id": "r01_qwen4_fp8",
+      "runtime": "vllm",
+      "applied_layers": {
+        "L1": [
+          "rtx_pro_6000_sm120"
+        ],
+        "L2": [
+          "fp8_weights_nvfp4_kv",
+          "ple_cpu_offload"
+        ],
+        "L3": [],
+        "L4": [],
+        "L5": [],
+        "L6": []
+      },
+      "primary_metric": "conc8_tok_per_s",
+      "primary_value": 559.2,
+      "peak_vram_gib": 85.6,
+      "quality_verdict": "pass",
+      "avoid_count": 0,
+      "recipe_file": "models/qwen4_35b_a3b/recipes/colab_vllm_nvfp4.sh"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "run_id": "r01_qwen4_fp8",
+  "model_key": "qwen4_35b_a3b",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell 96GB",
+  "benchmark_id": "llm_math26",
+  "runtime": {
+    "name": "vllm",
+    "version": "0.36.0rc1.dev479+g25da15496",
+    "commit": "25da15496",
+    "repo": null
+  },
+  "applied_layers": {
+    "L1": [
+      "rtx_pro_6000_sm120"
+    ],
+    "L2": [
+      "fp8_weights_nvfp4_kv",
+      "ple_cpu_offload"
+    ],
+    "L3": [],
+    "L4": [],
+    "L5": [],
+    "L6": []
+  },
+  "status": "ok",
+  "outcome": "promoted",
+  "metrics": {
+    "conc8_tok_per_s": 559.2,
+    "tok_per_s": 155.9,
+    "peak_vram_gib": 85.6,
+    "kv_cache_gib": 46.7
+  },
+  "stages": {},
+  "quality": {
+    "verdict": "pass",
+    "tags": [],
+    "metrics": {
+      "math26_score_pct": 85.71,
+      "perfect_count": 19
+    }
+  },
+  "baseline_run_id": null,
+  "recipe_file": "models/qwen4_35b_a3b/recipes/colab_vllm_nvfp4.sh",
+  "options": {
+    "max_model_len": 1048576,
+    "max_num_seqs": 8
+  },
+  "artifacts": [],
+  "note": "conc=8 559.2 tok/s; math26 156/182 (85.71%)"
+}

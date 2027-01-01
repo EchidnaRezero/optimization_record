@@ -97,3 +97,44 @@ class HardwareProbe:
             gpu_utilization_pct=round(avg_util, 2) if avg_util is not None else None,
             samples=self._sample_count,
         )
+
+
+class StageRecorder:
+    """Record per-stage wall time (ms) and peak VRAM (GiB) directly for run.json."""
+
+    def __init__(self, *, poll_interval_s: float = 0.25, gpu_index: int = 0) -> None:
+        self.poll_interval_s = poll_interval_s
+        self.gpu_index = gpu_index
+        self.stages: dict[str, dict[str, float | None]] = {}
+
+    def stage(self, name: str) -> "_StageContext":
+        return _StageContext(self, name)
+
+
+class _StageContext:
+    def __init__(self, recorder: StageRecorder, name: str) -> None:
+        self._recorder = recorder
+        self._name = name
+        self._probe = HardwareProbe(
+            poll_interval_s=recorder.poll_interval_s,
+            gpu_index=recorder.gpu_index,
+        )
+
+    def __enter__(self) -> "_StageContext":
+        self._probe.__enter__()
+        return self
+
+    def __exit__(self, exc_type, exc, tb) -> None:
+        self._probe.__exit__(exc_type, exc, tb)
+        s = self._probe.summary
+        if s is not None:
+            vram_gib = (
+                round(s.peak_gpu_memory_mib / 1024.0, 2)
+                if s.peak_gpu_memory_mib is not None
+                else None
+            )
+            self._recorder.stages[self._name] = {
+                "ms": round(s.wall_time_ms, 1),
+                "peak_vram_gib": vram_gib,
+            }
+

@@ -1,0 +1,47 @@
+{
+  "run_id": "r04_dynamic_vram_on",
+  "model_key": "moss_image",
+  "gpu": "NVIDIA L4 24GB",
+  "benchmark_id": "t2i_default",
+  "runtime": {
+    "name": "comfyui",
+    "version": "0.47+/cu130",
+    "commit": null,
+    "repo": null
+  },
+  "applied_layers": {
+    "L1": [
+      "l4_sm89"
+    ],
+    "L2": [
+      "int8_convrot"
+    ],
+    "L3": [
+      "dit_linear_int8"
+    ],
+    "L4": [],
+    "L5": [
+      "te_dit_vae_pipeline"
+    ],
+    "L6": []
+  },
+  "status": "ok",
+  "outcome": "avoid",
+  "metrics": {
+    "s_per_img": 232.0
+  },
+  "stages": {},
+  "quality": {
+    "verdict": "unverified",
+    "tags": [],
+    "metrics": {}
+  },
+  "baseline_run_id": null,
+  "recipe_file": null,
+  "options": {
+    "argv_flag": "default dynamic VRAM enabled",
+    "torch_cuda": "cu130"
+  },
+  "artifacts": [],
+  "note": "Default dynamic VRAM causes severe offload thrashing (232s)"
+}

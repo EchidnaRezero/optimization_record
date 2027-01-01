@@ -1,0 +1,187 @@
+{
+  "model_key": "moss_image",
+  "model_ids": [
+    "Comfy-Org/MOSS-Image"
+  ],
+  "recipes": [
+    "models/moss_image/recipes/l4_comfyui_t2i_official.json"
+  ],
+  "slots": [
+    {
+      "gpu": "NVIDIA L4 24GB",
+      "benchmark_id": "t2i_default",
+      "primary_metric": "s_per_img",
+      "primary_direction": "lower_is_better",
+      "champion": {
+        "exp_id": "moss-image__l4__2026-12",
+        "date": "2026-12",
+        "run_id": "r01_comfyui_int8_convrot",
+        "runtime": "comfyui",
+        "applied_layers": {
+          "L1": [
+            "l4_sm89"
+          ],
+          "L2": [
+            "int8_convrot",
+            "disable_dynamic_vram"
+          ],
+          "L3": [
+            "dit_linear_int8"
+          ],
+          "L4": [],
+          "L5": [
+            "te_dit_vae_pipeline"
+          ],
+          "L6": []
+        },
+        "status": "ok",
+        "outcome": "promoted",
+        "metrics": {
+          "s_per_img": 28.5,
+          "peak_vram_gib": 5.86
+        },
+        "quality_verdict": "pass",
+        "quality_tags": [],
+        "recipe_file": "models/moss_image/recipes/l4_comfyui_t2i_official.json",
+        "note": "INT8 ConvRot + cu130 + no-dynamic-vram; 5-scene visual pass"
+      },
+      "history": [
+        {
+          "exp_id": "moss-image__l4__2026-12",
+          "date": "2026-12",
+          "run_id": "r01_comfyui_int8_convrot",
+          "runtime": "comfyui",
+          "applied_layers": {
+            "L1": [
+              "l4_sm89"
+            ],
+            "L2": [
+              "int8_convrot",
+              "disable_dynamic_vram"
+            ],
+            "L3": [
+              "dit_linear_int8"
+            ],
+            "L4": [],
+            "L5": [
+              "te_dit_vae_pipeline"
+            ],
+            "L6": []
+          },
+          "status": "ok",
+          "outcome": "promoted",
+          "metrics": {
+            "s_per_img": 28.5,
+            "peak_vram_gib": 5.86
+          },
+          "quality_verdict": "pass",
+          "quality_tags": [],
+          "recipe_file": "models/moss_image/recipes/l4_comfyui_t2i_official.json",
+          "note": "INT8 ConvRot + cu130 + no-dynamic-vram; 5-scene visual pass"
+        }
+      ],
+      "envelope": [],
+      "conditional": [
+        {
+          "exp_id": "moss-image__l4__2026-12",
+          "date": "2026-12",
+          "run_id": "r02_cu130_nodynamic_spectrum",
+          "runtime": "comfyui",
+          "applied_layers": {
+            "L1": [
+              "l4_sm89"
+            ],
+            "L2": [
+              "int8_convrot",
+              "disable_dynamic_vram"
+            ],
+            "L3": [
+              "dit_linear_int8"
+            ],
+            "L4": [
+              "spectrum"
+            ],
+            "L5": [
+              "te_dit_vae_pipeline"
+            ],
+            "L6": []
+          },
+          "status": "ok",
+          "outcome": "conditional",
+          "metrics": {
+            "s_per_img": 31.0
+          },
+          "quality_verdict": "unverified",
+          "quality_tags": [],
+          "recipe_file": null,
+          "note": "cu130 + Spectrum KSampler wrapper (~31s)"
+        }
+      ],
+      "avoid": [
+        {
+          "exp_id": "moss-image__l4__2026-12",
+          "date": "2026-12",
+          "run_id": "r03_cu126_eager",
+          "runtime": "comfyui",
+          "applied_layers": {
+            "L1": [
+              "l4_sm89"
+            ],
+            "L2": [
+              "disable_dynamic_vram"
+            ],
+            "L3": [
+              "dit_linear_int8"
+            ],
+            "L4": [],
+            "L5": [
+              "te_dit_vae_pipeline"
+            ],
+            "L6": []
+          },
+          "status": "ok",
+          "outcome": "avoid",
+          "metrics": {
+            "s_per_img": 186.0
+          },
+          "quality_verdict": "unverified",
+          "quality_tags": [],
+          "recipe_file": null,
+          "note": "cu126 disables comfy_kitchen INT8 on SM89 -> slow eager 186s"
+        },
+        {
+          "exp_id": "moss-image__l4__2026-12",
+          "date": "2026-12",
+          "run_id": "r04_dynamic_vram_on",
+          "runtime": "comfyui",
+          "applied_layers": {
+            "L1": [
+              "l4_sm89"
+            ],
+            "L2": [
+              "int8_convrot"
+            ],
+            "L3": [
+              "dit_linear_int8"
+            ],
+            "L4": [],
+            "L5": [
+              "te_dit_vae_pipeline"
+            ],
+            "L6": []
+          },
+          "status": "ok",
+          "outcome": "avoid",
+          "metrics": {
+            "s_per_img": 232.0
+          },
+          "quality_verdict": "unverified",
+          "quality_tags": [],
+          "recipe_file": null,
+          "note": "Default dynamic VRAM causes severe offload thrashing (232s)"
+        }
+      ]
+    }
+  ],
+  "issues": []
+}

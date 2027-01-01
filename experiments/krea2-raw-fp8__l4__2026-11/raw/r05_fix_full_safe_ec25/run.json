@@ -1,0 +1,56 @@
+{
+  "run_id": "r05_fix_full_safe_ec25",
+  "model_key": "krea2",
+  "gpu": "NVIDIA L4 24GB",
+  "benchmark_id": "t2i_default",
+  "runtime": {
+    "name": "comfyui",
+    "version": null,
+    "commit": null,
+    "repo": null
+  },
+  "applied_layers": {
+    "L1": [
+      "l4_sm89"
+    ],
+    "L2": [
+      "ck_int8_attention",
+      "comfyui_fast_safe"
+    ],
+    "L3": [
+      "dit_linear_fp8"
+    ],
+    "L4": [
+      "easycache:0.20,0.25"
+    ],
+    "L5": [
+      "te_dit_vae_pipeline"
+    ],
+    "L6": []
+  },
+  "status": "ok",
+  "outcome": "promoted",
+  "metrics": {
+    "s_per_img": 61.6,
+    "s_per_fwd": 2.02,
+    "peak_vram_gib": 13.43
+  },
+  "stages": {},
+  "quality": {
+    "verdict": "pass",
+    "tags": [],
+    "metrics": {
+      "psnr_db": 27.16,
+      "hf_ratio": 0.917
+    }
+  },
+  "baseline_run_id": "r01_baseline_sdpa",
+  "recipe_file": null,
+  "options": {
+    "preset": "fix_full_safe_ec25",
+    "seed": 42,
+    "steps": 32
+  },
+  "artifacts": [],
+  "note": "2.87x speedup vs baseline; L4 practical champion"
+}

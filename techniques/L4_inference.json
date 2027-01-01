@@ -1,0 +1,35 @@
+{
+  "layer": "L4",
+  "techniques": [
+    {
+      "id": "easycache",
+      "category": "step_caching",
+      "requires_sm": [],
+      "conflicts_with": ["split_cfg_outer"],
+      "impls": [
+        { "runtime": "comfyui", "apply": "EasyCache(threshold=0.20-0.25, start=0.20-0.25, end=0.80-0.85)" }
+      ],
+      "note": "Zero-order residual hold; register outermost, disable torch.compile on wrapper"
+    },
+    {
+      "id": "scheduled_cfg",
+      "category": "cfg_skip",
+      "requires_sm": [],
+      "conflicts_with": [],
+      "impls": [
+        { "runtime": "comfyui", "apply": "KJNodes Scheduled CFG (switch CFG->1.0 at 60-65%)" }
+      ],
+      "note": "Drops late uncond pass; near-lossless 1.22x-1.33x, stacks with EasyCache"
+    },
+    {
+      "id": "spectrum",
+      "category": "step_extrapolation",
+      "requires_sm": [],
+      "conflicts_with": ["teacache"],
+      "impls": [
+        { "runtime": "comfyui", "apply": "ComfyUI-Spectrum-KSampler (degree=3, ridge=0.50, warmup=8)" }
+      ],
+      "note": "Chebyshev step extrapolation; avoid degree=6/ridge=0.05 (Runge blowup)"
+    }
+  ]
+}

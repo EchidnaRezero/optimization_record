@@ -1,4 +1,4 @@
-"""Check tracked or staged repository files for hardcoded local/machine paths."""
+"""Check tracked, untracked, or staged repository files for hardcoded local/machine paths."""
 
 from __future__ import annotations
 
@@ -29,15 +29,24 @@ class PathViolation:
     file: str
     line: int
     rule: str
-    match: str
-    snippet: str
+    redacted_match: str
 
 
-def scan_file_for_local_paths(path: Path, *, repo_root: Path) -> list[PathViolation]:
-    if not path.is_file() or path.suffix.lower() in SKIP_EXTENSIONS:
+def _redact_match(rule: str, matched: str) -> str:
+    """Return a non-sensitive preview of a matched path without echoing full path or line text."""
+    if rule == "windows_drive_path" and len(matched) >= 3:
+        return f"{matched[:3]}[REDACTED]"
+    if rule == "unix_user_home":
+        prefix = "/Users/" if matched.startswith("/Users/") else "/home/"  # path-check: ignore
+        return f"{prefix}[REDACTED]"
+    if rule == "file_uri_local" and len(matched) >= 11:
+        return f"{matched[:11]}[REDACTED]"
+    return "[REDACTED]"
+
+
+def scan_text_for_local_paths(text: str, *, rel_path: str) -> list[PathViolation]:
+    if Path(rel_path).suffix.lower() in SKIP_EXTENSIONS:
         return []
-    rel = path.relative_to(repo_root).as_posix()
-    text = path.read_text(encoding="utf-8", errors="replace")
     violations: list[PathViolation] = []
     for lineno, line in enumerate(text.splitlines(), start=1):
         if IGNORE_MARKER in line:
@@ -49,24 +58,41 @@ def scan_file_for_local_paths(path: Path, *, repo_root: Path) -> list[PathViolat
                     continue
                 violations.append(
                     PathViolation(
-                        file=rel,
+                        file=rel_path,
                         line=lineno,
                         rule=rule,
-                        match=matched,
-                        snippet=line.strip()[:160],
+                        redacted_match=_redact_match(rule, matched),
                     )
                 )
     return violations
 
 
-def list_git_files(repo_root: Path, *, staged_only: bool = False) -> list[Path]:
+def scan_file_for_local_paths(path: Path, *, repo_root: Path) -> list[PathViolation]:
+    if not path.is_file() or path.suffix.lower() in SKIP_EXTENSIONS:
+        return []
+    rel = path.relative_to(repo_root).as_posix()
+    text = path.read_text(encoding="utf-8", errors="replace")
+    return scan_text_for_local_paths(text, rel_path=rel)
+
+
+def _list_git_relpaths(repo_root: Path, *, staged_only: bool = False) -> list[str]:
     cmd = (
-        ["git", "diff", "--cached", "--name-only", "--diff-filter=ACMR"]
+        ["git", "diff", "--cached", "--name-only", "-z", "--diff-filter=ACMR"]
         if staged_only
-        else ["git", "ls-files"]
+        else ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"]
     )
-    out = subprocess.check_output(cmd, cwd=str(repo_root), text=True, encoding="utf-8")
-    return [repo_root / line.strip() for line in out.splitlines() if line.strip()]
+    out = subprocess.check_output(cmd, cwd=str(repo_root))
+    relpaths = [entry.decode("utf-8", errors="replace") for entry in out.split(b"\x00") if entry]
+    return sorted(set(relpaths))
+
+
+def list_git_files(repo_root: Path, *, staged_only: bool = False) -> list[Path]:
+    return [repo_root / rel for rel in _list_git_relpaths(repo_root, staged_only=staged_only)]
+
+
+def _read_staged_text(repo_root: Path, rel_path: str) -> str:
+    raw = subprocess.check_output(["git", "show", f":{rel_path}"], cwd=str(repo_root))
+    return raw.decode("utf-8", errors="replace")
 
 
 def check_repository_paths(
@@ -76,19 +102,32 @@ def check_repository_paths(
     explicit_files: list[str | Path] | None = None,
 ) -> dict[str, Any]:
     root = Path(repo_root).resolve()
-    files = (
-        [Path(f).resolve() for f in explicit_files]
-        if explicit_files is not None
-        else list_git_files(root, staged_only=staged_only)
-    )
     violations: list[PathViolation] = []
-    for f in files:
-        if f.is_file():
-            violations.extend(scan_file_for_local_paths(f, repo_root=root))
+    if explicit_files is not None:
+        files = [Path(f).resolve() for f in explicit_files]
+        for f in files:
+            if f.is_file():
+                violations.extend(scan_file_for_local_paths(f, repo_root=root))
+        files_checked = len(files)
+    elif staged_only:
+        relpaths = _list_git_relpaths(root, staged_only=True)
+        for rel in relpaths:
+            if Path(rel).suffix.lower() in SKIP_EXTENSIONS:
+                continue
+            text = _read_staged_text(root, rel)
+            violations.extend(scan_text_for_local_paths(text, rel_path=rel))
+        files_checked = len(relpaths)
+    else:
+        relpaths = _list_git_relpaths(root, staged_only=False)
+        for rel in relpaths:
+            f = root / rel
+            if f.is_file():
+                violations.extend(scan_file_for_local_paths(f, repo_root=root))
+        files_checked = len(relpaths)
     return {
         "repo_root": str(root),
         "staged_only": staged_only,
-        "files_checked": len(files),
+        "files_checked": files_checked,
         "violation_count": len(violations),
         "passed": len(violations) == 0,
         "violations": [asdict(v) for v in violations],

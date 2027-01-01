@@ -1,0 +1,44 @@
+{
+  "run_id": "r02_vllm_bf16_g4",
+  "model_key": "qwen4_35b_a3b",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell 96GB",
+  "benchmark_id": "llm_caption_json",
+  "runtime": {
+    "name": "vllm",
+    "version": "0.36.0rc1.dev479+g25da15496",
+    "commit": "25da15496",
+    "repo": null
+  },
+  "applied_layers": {
+    "L1": [
+      "rtx_pro_6000_sm120"
+    ],
+    "L2": [],
+    "L3": [],
+    "L4": [],
+    "L5": [],
+    "L6": []
+  },
+  "status": "ok",
+  "outcome": "envelope",
+  "metrics": {
+    "peak_vram_gib": 88.2,
+    "kv_cache_gib": 18.61,
+    "max_concurrency_1m": 3.0
+  },
+  "stages": {},
+  "quality": {
+    "verdict": "unverified",
+    "tags": [],
+    "metrics": {}
+  },
+  "baseline_run_id": "r01_vllm_nvfp4",
+  "recipe_file": null,
+  "options": {
+    "gpu_memory_utilization": 0.92,
+    "max_num_seqs": 8,
+    "kv_cache_dtype": "nvfp4"
+  },
+  "artifacts": [],
+  "note": "BF16 weights + nvfp4 KV capacity envelope on 96GB"
+}

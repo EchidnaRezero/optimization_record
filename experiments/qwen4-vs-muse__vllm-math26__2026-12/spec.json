@@ -1,0 +1,22 @@
+{
+  "exp_id": "qwen4-vs-muse__vllm-math26__2026-12",
+  "kind": "challenger",
+  "model_key": "qwen4_35b_a3b",
+  "model_id": "Qwen/Qwen4-35B-A3B-FP8",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell 96GB",
+  "benchmark_id": "llm_math26",
+  "date": "2026-12",
+  "champion_ref": null,
+  "budget": {
+    "max_vram_gib": 92.0
+  },
+  "planned_changes": [],
+  "expected_files": [
+    "spec.json",
+    "raw/*/run.json",
+    "raw/*/snapshot.*",
+    "raw/*/artifacts/*",
+    "report.md"
+  ],
+  "note": "G4 96GB conc=8 math26 comparison (Qwen4 FP8 vs Muse BF16)"
+}

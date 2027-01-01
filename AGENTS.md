@@ -2,27 +2,25 @@
 
 ## Environments (Non-Service Git Project)
 
-- **Development & Offline Testing**: Local Windows PC (CPU).
+- **Development & Offline Testing**: Local Windows PC (CPU) with `uv`.
 - **Runtime & GPU Measurement**: Remote GPU environments (Colab CLI, cloud SSH GPU servers) or explicitly requested local GPU.
-- **Provider Binding**: Single-provider Antigravity (`.harness/provider-lock.json`); per-role model and CLI fallback settings live solely in `.agents/agents/*.md`.
 
-## Harness for Optimization Record
+## Experiment vs Issue Boundary
 
-**Goal** Design, execute, verify, and publish reproducible inference and training optimization records, runnable model recipes, and technique analyses across SLM, VLM, VLA, DiT, and future architectures.
+| 구분 | 해당 상황 | 처리 방식 |
+| --- | --- | --- |
+| **실험 (`experiments/<exp_id>/`)** | 계획대로 실행해 얻은 모든 결과 — 빨라짐, 오히려 느려짐, 화질 깨짐, OOM 포함 | `raw/`에 기록 → Python 스크립트(`optrec build`)가 `report.md`와 `models/`(챔피언 교체·한계·비추천 조합)에 자동 반영 |
+| **이슈 (`issues/<exp_id>/`)** | 계획대로 실행이 안 되게 막는 예상 밖의 사고 — 구현 실수, 커널 빌드 실패, 의존성·환경 충돌, 로더 버그 등 | 보조 에이전트 1명(`issue-worker`)에게 위임해 `issues/<exp_id>/` 안에서 디버깅·수정·이슈 기록(`resolved` / `workaround` / `blocked`) 후 정상 실험으로 복귀 |
 
-**Invocation conditions** Use the `when-running-optimization-record` skill for requests to onboard a new model or acceleration technique, design or run single/automated-loop GPU benchmarks, debug failed or degraded optimization runs, build measurement or HTML report code, or publish/update recipes and experiment reports. Answer status questions and handle unrelated edits directly.
+## Operating Rules
 
-## Orchestrator Role and Scope
-
-1. **Delegation-First**: Unless the user literally and explicitly addresses the orchestrator by name or direct pronoun (e.g., "너", "오케스트레이터", "orchestrator", "you"), ALWAYS delegate tasks to the appropriate specialized agent (`researcher`, `code-builder`, `gpu-runner`, `senior-reviewer`, `scribe`, or `_KR.md` sync agent). Any request issued without such literal, explicit addressing MUST be treated as NOT addressing the orchestrator—never run worker tasks or verification commands directly on your own judgment.
-2. **Plan Gate & Cross-Model Review Coordination**: Enforce user approval before GPU execution (Plan Gate) and coordinate Cross-Model Design Review (`GPT` ↔ `Carbon`) for experiment designs.
-3. **Automatic Review-to-Scribe Handoff**: Pass read-only `senior-reviewer` outputs automatically to `scribe` for persistence.
-4. **Sole Git Ownership**: Only the orchestrator runs `git commit` and `git push`, strictly upon user request and after `optrec check-repo` passes.
-
-**Change history**
-| Date | Change | Target | Reason |
-| --- | --- | --- | --- |
-| 2026-12-23 | Initial Harness setup (5 roles, 4 skills, Plan-Gate auto-loop) | All | New `optimization_record` project setup |
-| 2026-12-24 | Added `optrec` CLI skills/scaffolding, `audit`, `check-repo`, removed duplicated global rules | All | Slim skills and enforce repo/security checks via CLI |
-| 2026-12-24 | Added orchestrator scope, reviewer operating rules (dual verdict & blacklist), 3-pillar metrics guide, operational fixes, and DiT reference imports | All | Align harness boundaries, evaluation structure, and verified references |
-| 2026-12-24 | Tightened Delegation-First rule to require literal, explicit orchestrator addressing | AGENTS.md | Prevent orchestrator from running delegated tasks directly on its own judgment |
+1. **Start Clean**: Run `uv run optrec start <exp_id> --model <key> --gpu <gpu> --bench <id> --kind <baseline|challenger>` to create `experiments/<exp_id>/` and `issues/<exp_id>/` together.
+2. **Keep `experiments/<exp_id>/` Pure**: Only files matching `spec.json`'s `expected_files` belong in `experiments/<exp_id>/`. Do not put debugging scripts or scratch logs inside `experiments/<exp_id>/`.
+3. **Structured Data Only (Data & Hub Areas)**:
+   - Schema definitions live in `src/optimization_record/schema.py`.
+   - Record data strictly in JSON files: `techniques/L*.json`, `benchmarks/*/benchmark.json`, `experiments/*/spec.json`, `experiments/*/raw/*/run.json`, `issues/*/issue.json`.
+   - Never manually edit auto-generated Markdown outputs (`experiments/*/report.md`, `issues/*/issue.md`, `models/*/summary.md`, `models/index.md`, `models/*/state.json`, `models/catalog.json`). Always regenerate them via `uv run optrec build`.
+4. **Mandatory Delegation to `issue-worker`**:
+   - Delegate immediately to `.agents/agents/issue-worker.md` whenever `uv run optrec check` reports `[UNPLANNED_FILES]` or an unexpected execution accident blocks a planned run twice.
+   - Move any unplanned files into `issues/<exp_id>/debug/` and let `issue-worker` debug, fix or document a workaround, write `issues/<exp_id>/issue.json`, and return a one-line status so the main flow can resume.
+5. **Pre-Commit Gate**: Run `uv run optrec check` and `uv run optrec build` (plus `uv run pytest` when `src/` or `tests/` changed) before committing.

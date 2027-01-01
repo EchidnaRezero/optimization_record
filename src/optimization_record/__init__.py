@@ -1,32 +1,50 @@
-"""optimization_record: architecture-agnostic optimization benchmark recorder."""
+"""Core package for optimization_record."""
 
-from .probes import HardwareProbe, ProbeSummary
+from .drift import DriftReport, check_experiment_drift
+from .hub import build_repository, load_benchmarks, load_techniques, query_catalog, query_techniques
+from .probes import HardwareProbe, ProbeSummary, StageRecorder
+from .scaffold import start_experiment
 from .schema import (
     ArtifactRef,
-    EngineInfo,
+    BenchmarkSpec,
+    ExperimentSpec,
+    IssueRecord,
+    PlannedChange,
+    PrimaryMetricSpec,
+    QualCheckSpec,
+    QualityResult,
     RunRecord,
-    StageTiming,
+    RuntimeInfo,
+    StageSample,
     TechniqueEntry,
-    diagnose_bottlenecks,
-    engine_info,
+    TechniqueImpl,
+    TechniqueLayerFile,
 )
-from .specs import BUILTIN_MODEL_SPECS, ModelSpec, load_model_spec
-from .store import export_catalog_json, query_runs, sync_runs
 
 __all__ = [
     "ArtifactRef",
-    "BUILTIN_MODEL_SPECS",
-    "EngineInfo",
+    "BenchmarkSpec",
+    "DriftReport",
+    "ExperimentSpec",
     "HardwareProbe",
-    "ModelSpec",
+    "IssueRecord",
+    "PlannedChange",
+    "PrimaryMetricSpec",
     "ProbeSummary",
+    "QualCheckSpec",
+    "QualityResult",
     "RunRecord",
-    "StageTiming",
+    "RuntimeInfo",
+    "StageRecorder",
+    "StageSample",
     "TechniqueEntry",
-    "diagnose_bottlenecks",
-    "engine_info",
-    "export_catalog_json",
-    "load_model_spec",
-    "query_runs",
-    "sync_runs",
+    "TechniqueImpl",
+    "TechniqueLayerFile",
+    "build_repository",
+    "check_experiment_drift",
+    "load_benchmarks",
+    "load_techniques",
+    "query_catalog",
+    "query_techniques",
+    "start_experiment",
 ]

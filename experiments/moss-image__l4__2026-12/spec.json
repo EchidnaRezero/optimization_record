@@ -1,0 +1,39 @@
+{
+  "exp_id": "moss-image__l4__2026-12",
+  "kind": "challenger",
+  "model_key": "moss_image",
+  "model_id": "Comfy-Org/MOSS-Image",
+  "gpu": "NVIDIA L4 24GB",
+  "benchmark_id": "t2i_default",
+  "date": "2026-12",
+  "champion_ref": null,
+  "budget": {
+    "max_vram_gib": 22.0,
+    "target_primary": 60.0
+  },
+  "planned_changes": [
+    {
+      "op": "swap",
+      "layer": "L2",
+      "technique_id": "int8_convrot"
+    },
+    {
+      "op": "on",
+      "layer": "L2",
+      "technique_id": "disable_dynamic_vram"
+    },
+    {
+      "op": "on",
+      "layer": "L4",
+      "technique_id": "spectrum"
+    }
+  ],
+  "expected_files": [
+    "spec.json",
+    "raw/*/run.json",
+    "raw/*/snapshot.*",
+    "raw/*/artifacts/*",
+    "report.md"
+  ],
+  "note": "MOSS-Image L4 INT8 CUDA kernel vs cu126 eager and dynamic VRAM"
+}

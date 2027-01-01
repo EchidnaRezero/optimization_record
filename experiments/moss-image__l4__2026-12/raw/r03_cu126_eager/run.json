@@ -1,0 +1,47 @@
+{
+  "run_id": "r03_cu126_eager",
+  "model_key": "moss_image",
+  "gpu": "NVIDIA L4 24GB",
+  "benchmark_id": "t2i_default",
+  "runtime": {
+    "name": "comfyui",
+    "version": "0.47+/cu126",
+    "commit": null,
+    "repo": null
+  },
+  "applied_layers": {
+    "L1": [
+      "l4_sm89"
+    ],
+    "L2": [
+      "disable_dynamic_vram"
+    ],
+    "L3": [
+      "dit_linear_int8"
+    ],
+    "L4": [],
+    "L5": [
+      "te_dit_vae_pipeline"
+    ],
+    "L6": []
+  },
+  "status": "ok",
+  "outcome": "avoid",
+  "metrics": {
+    "s_per_img": 186.0
+  },
+  "stages": {},
+  "quality": {
+    "verdict": "unverified",
+    "tags": [],
+    "metrics": {}
+  },
+  "baseline_run_id": null,
+  "recipe_file": null,
+  "options": {
+    "argv_flag": "--disable-dynamic-vram",
+    "torch_cuda": "cu126"
+  },
+  "artifacts": [],
+  "note": "cu126 disables comfy_kitchen INT8 on SM89 -> slow eager 186s"
+}

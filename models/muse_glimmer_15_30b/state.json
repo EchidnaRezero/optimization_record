@@ -1,0 +1,75 @@
+{
+  "model_key": "muse_glimmer_15_30b",
+  "model_ids": [],
+  "recipes": [],
+  "slots": [
+    {
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell 96GB",
+      "benchmark_id": "llm_math26",
+      "primary_metric": "conc8_tok_per_s",
+      "primary_direction": "higher_is_better",
+      "champion": {
+        "exp_id": "qwen4-vs-muse__vllm-math26__2026-12",
+        "date": "2026-12",
+        "run_id": "r02_muse_bf16",
+        "runtime": "vllm",
+        "applied_layers": {
+          "L1": [
+            "rtx_pro_6000_sm120"
+          ],
+          "L2": [],
+          "L3": [],
+          "L4": [],
+          "L5": [],
+          "L6": []
+        },
+        "status": "ok",
+        "outcome": "baseline",
+        "metrics": {
+          "conc8_tok_per_s": 177.3,
+          "tok_per_s": 25.0,
+          "peak_vram_gib": 77.96,
+          "kv_cache_gib": 20.79
+        },
+        "quality_verdict": "pass",
+        "quality_tags": [],
+        "recipe_file": null,
+        "note": "conc=8 177.3 tok/s; math26 167/182 (91.76%)"
+      },
+      "history": [
+        {
+          "exp_id": "qwen4-vs-muse__vllm-math26__2026-12",
+          "date": "2026-12",
+          "run_id": "r02_muse_bf16",
+          "runtime": "vllm",
+          "applied_layers": {
+            "L1": [
+              "rtx_pro_6000_sm120"
+            ],
+            "L2": [],
+            "L3": [],
+            "L4": [],
+            "L5": [],
+            "L6": []
+          },
+          "status": "ok",
+          "outcome": "baseline",
+          "metrics": {
+            "conc8_tok_per_s": 177.3,
+            "tok_per_s": 25.0,
+            "peak_vram_gib": 77.96,
+            "kv_cache_gib": 20.79
+          },
+          "quality_verdict": "pass",
+          "quality_tags": [],
+          "recipe_file": null,
+          "note": "conc=8 177.3 tok/s; math26 167/182 (91.76%)"
+        }
+      ],
+      "envelope": [],
+      "conditional": [],
+      "avoid": []
+    }
+  ],
+  "issues": []
+}

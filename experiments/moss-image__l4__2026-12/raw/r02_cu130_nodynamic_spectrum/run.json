@@ -1,0 +1,50 @@
+{
+  "run_id": "r02_cu130_nodynamic_spectrum",
+  "model_key": "moss_image",
+  "gpu": "NVIDIA L4 24GB",
+  "benchmark_id": "t2i_default",
+  "runtime": {
+    "name": "comfyui",
+    "version": "0.47+/cu130",
+    "commit": null,
+    "repo": null
+  },
+  "applied_layers": {
+    "L1": [
+      "l4_sm89"
+    ],
+    "L2": [
+      "int8_convrot",
+      "disable_dynamic_vram"
+    ],
+    "L3": [
+      "dit_linear_int8"
+    ],
+    "L4": [
+      "spectrum"
+    ],
+    "L5": [
+      "te_dit_vae_pipeline"
+    ],
+    "L6": []
+  },
+  "status": "ok",
+  "outcome": "conditional",
+  "metrics": {
+    "s_per_img": 31.0
+  },
+  "stages": {},
+  "quality": {
+    "verdict": "unverified",
+    "tags": [],
+    "metrics": {}
+  },
+  "baseline_run_id": "r03_cu126_eager",
+  "recipe_file": null,
+  "options": {
+    "argv_flag": "--disable-dynamic-vram",
+    "torch_cuda": "cu130"
+  },
+  "artifacts": [],
+  "note": "cu130 + Spectrum KSampler wrapper (~31s)"
+}

@@ -1,0 +1,57 @@
+{
+  "run_id": "r03_combo_ck_fast_all_degraded",
+  "model_key": "krea2",
+  "gpu": "NVIDIA L4 24GB",
+  "benchmark_id": "t2i_default",
+  "runtime": {
+    "name": "comfyui",
+    "version": null,
+    "commit": null,
+    "repo": null
+  },
+  "applied_layers": {
+    "L1": [
+      "l4_sm89"
+    ],
+    "L2": [
+      "ck_int8_attention",
+      "fp16_accumulation"
+    ],
+    "L3": [
+      "dit_linear_fp8"
+    ],
+    "L4": [],
+    "L5": [
+      "te_dit_vae_pipeline"
+    ],
+    "L6": []
+  },
+  "status": "ok",
+  "outcome": "avoid",
+  "metrics": {
+    "s_per_img": 142.71,
+    "s_per_fwd": 2.138,
+    "peak_vram_gib": 13.43
+  },
+  "stages": {},
+  "quality": {
+    "verdict": "broken",
+    "tags": [
+      "grain",
+      "artifact_edge"
+    ],
+    "metrics": {
+      "psnr_db": 23.01,
+      "hf_ratio": 1.068
+    }
+  },
+  "baseline_run_id": "r01_baseline_sdpa",
+  "recipe_file": null,
+  "options": {
+    "preset": "combo_ck_fast_all",
+    "seed": 42,
+    "steps": 32
+  },
+  "artifacts": [],
+  "note": "Stock --fast fp16_accumulation causes grain + right-edge hallucination"
+}

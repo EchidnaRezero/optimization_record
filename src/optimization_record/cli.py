@@ -1,254 +1,183 @@
-"""Command-line interface for optimization_record (`optrec`)."""
+"""Minimal CLI for optimization_record (`optrec`)."""
 
 from __future__ import annotations
 
 import argparse
 import json
 from pathlib import Path
+from typing import Any
 
 from .audit import audit_hf_repo, audit_local_dir
-from .env import resolve_setting
+from .drift import check_experiment_drift
+from .hub import build_repository, load_benchmarks, load_techniques, query_catalog, query_techniques
 from .path_check import check_repository_paths
-from .report import render_report_html
-from .scaffold import ISSUE_CATEGORIES, add_issue, check_repo, init_experiment, init_model
-from .schema import RunRecord
-from .store import (
-    export_catalog_json,
-    generate_models_index_md,
-    query_models,
-    query_runs,
-    sync_models,
-    sync_runs,
-)
+from .scaffold import start_experiment
+from .schema import ExperimentSpec, IssueRecord, RunRecord
 
 
-def _cmd_validate(args: argparse.Namespace) -> int:
-    target = Path(args.path)
-    files = [target] if target.is_file() else sorted(target.rglob("run_record.json"))
-    if not files:
-        print(f"No run_record.json found under {target}")
-        return 1
-    for path in files:
-        RunRecord.load(path)
-    print(f"OK: validated {len(files)} run_record.json file(s)")
+def _cmd_start(args: argparse.Namespace) -> int:
+    result = start_experiment(
+        args.root,
+        args.exp_id,
+        model_key=args.model,
+        gpu=args.gpu,
+        benchmark_id=args.bench,
+        kind=args.kind,
+        model_id=args.model_id,
+        max_vram_gib=args.max_vram_gib,
+        target_primary=args.target_primary,
+        note=args.note,
+        date_str=args.date,
+    )
+    print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0
 
 
-def _cmd_sync(args: argparse.Namespace) -> int:
-    run_count = sync_runs(args.db, args.runs_root)
-    print(f"Synced {run_count} run(s) into {args.db}")
-    models_root = Path(args.models_root)
-    if models_root.is_dir():
-        model_count = sync_models(args.db, models_root)
-        print(f"Synced {model_count} model(s) into {args.db}")
-        if args.index_out:
-            idx = generate_models_index_md(args.db, args.index_out)
-            print(f"Generated model index -> {idx}")
-    if args.catalog_out:
-        out = export_catalog_json(args.db, args.catalog_out)
-        print(f"Exported catalog JSON -> {out}")
+def _cmd_check(args: argparse.Namespace) -> int:
+    root = Path(args.root).resolve()
+    errors: list[str] = []
+    unplanned: dict[str, list[str]] = {}
+
+    # 1. Validate techniques & benchmarks
+    try:
+        load_techniques(root)
+    except Exception as exc:
+        errors.append(f"techniques: {exc}")
+    try:
+        load_benchmarks(root)
+    except Exception as exc:
+        errors.append(f"benchmarks: {exc}")
+
+    # 2. Check experiments (schema + expected_files drift)
+    exp_root = root / "experiments"
+    if exp_root.is_dir():
+        targets = (
+            [exp_root / args.exp_id]
+            if args.exp_id
+            else sorted(p for p in exp_root.iterdir() if p.is_dir())
+        )
+        for exp_dir in targets:
+            if not exp_dir.is_dir():
+                errors.append(f"experiment not found: {exp_dir.name}")
+                continue
+            spec_p = exp_dir / "spec.json"
+            if not spec_p.is_file():
+                errors.append(f"{exp_dir.name}: missing spec.json")
+                continue
+            try:
+                ExperimentSpec.load(spec_p)
+            except Exception as exc:
+                errors.append(f"{exp_dir.name}/spec.json: {exc}")
+            drift = check_experiment_drift(exp_dir)
+            if not drift.passed:
+                unplanned[drift.exp_id] = drift.unplanned_files
+            if (exp_dir / "raw").is_dir():
+                for rp in sorted((exp_dir / "raw").glob("*/run.json")):
+                    try:
+                        RunRecord.load(rp)
+                    except Exception as exc:
+                        errors.append(f"{rp.relative_to(root).as_posix()}: {exc}")
+
+    # 3. Validate issues
+    issues_root = root / "issues"
+    if issues_root.is_dir():
+        for ip in sorted(issues_root.glob("*/issue.json")):
+            try:
+                IssueRecord.load(ip)
+            except Exception as exc:
+                errors.append(f"{ip.relative_to(root).as_posix()}: {exc}")
+
+    # 4. Path check (skip when repo has no git dir, e.g. tmp test)
+    path_res: dict[str, Any] = {"passed": True, "violation_count": 0, "violations": []}
+    if (root / ".git").exists():
+        path_res = check_repository_paths(root, staged_only=args.staged)
+        if not path_res["passed"]:
+            errors.append(f"hardcoded local paths detected: {path_res['violation_count']}")
+
+    passed = (len(errors) == 0) and (len(unplanned) == 0)
+    payload = {
+        "passed": passed,
+        "unplanned_files": unplanned,
+        "schema_and_repo_errors": errors,
+        "path_check": path_res,
+    }
+    if unplanned:
+        print("[UNPLANNED_FILES] Move unexpected files to issues/<exp_id>/ and delegate to issue-worker.")
+    print(json.dumps(payload, ensure_ascii=False, indent=2))
+    return 0 if passed else 2
+
+
+def _cmd_build(args: argparse.Namespace) -> int:
+    result = build_repository(args.root, only_exp_id=args.exp_id)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0
 
 
 def _cmd_query(args: argparse.Namespace) -> int:
-    if args.target == "models":
-        rows = query_models(
-            args.db,
-            primary_family=args.arch,
-            status=args.status,
-        )
+    if args.target == "techniques":
+        rows = query_techniques(args.root, layer=args.layer, runtime=args.runtime)
     else:
-        rows = query_runs(
-            args.db,
-            model_id=args.model,
-            architecture_family=args.arch,
-            mode=args.mode,
-            execution_scope=args.scope,
+        rows = query_catalog(
+            args.root,
+            model_key=args.model,
             gpu=args.gpu,
-            engine_name=args.engine,
-            record_level=args.record_level,
-            status=args.status,
+            benchmark_id=args.bench,
+            layer=args.layer,
         )
     print(json.dumps(rows, ensure_ascii=False, indent=2))
     return 0
 
 
-def _cmd_report(args: argparse.Namespace) -> int:
-    config_path, html_path = render_report_html(
-        args.exp_dir,
-        design_template_dir=args.design_template_dir,
-        out_path=args.out,
-        config_only=args.config_only,
-        title=args.title,
-        purpose_text=args.purpose,
-        date_str=args.date,
-    )
-    print(f"Config -> {config_path}")
-    if html_path is not None:
-        print(f"HTML   -> {html_path}")
-    return 0
-
-
 def _cmd_audit(args: argparse.Namespace) -> int:
-    if args.hf:
-        report = audit_hf_repo(args.target, revision=args.revision)
-    else:
-        report = audit_local_dir(args.target)
+    report = audit_hf_repo(args.target, revision=args.revision) if args.hf else audit_local_dir(args.target)
     print(json.dumps(report.to_dict(), ensure_ascii=False, indent=2))
     return 0 if report.passed else 2
-
-
-def _cmd_check_paths(args: argparse.Namespace) -> int:
-    result = check_repository_paths(args.root, staged_only=args.staged)
-    print(json.dumps(result, ensure_ascii=False, indent=2))
-    return 0 if result["passed"] else 2
-
-
-def _cmd_init_model(args: argparse.Namespace) -> int:
-    tags = [t.strip() for t in args.tags.split(",") if t.strip()] if args.tags else None
-    modes = [m.strip() for m in args.modes.split(",") if m.strip()] if args.modes else None
-    path = init_model(
-        args.model_key,
-        model_id=args.model_id,
-        display_name=args.display_name,
-        primary_family=args.arch,
-        tags=tags,
-        modes=modes,
-        models_root=args.models_root,
-    )
-    print(f"Initialized model -> {path}")
-    return 0
-
-
-def _cmd_add_issue(args: argparse.Namespace) -> int:
-    path = add_issue(
-        args.model_key,
-        category=args.category,
-        title=args.title,
-        symptom=args.symptom,
-        cause=args.cause,
-        fix=args.fix,
-        environment=args.env or "",
-        evidence=args.evidence or "",
-        status=args.status,
-        models_root=args.models_root,
-        date_str=args.date,
-    )
-    print(f"Appended issue -> {path}")
-    return 0
-
-
-def _cmd_init_exp(args: argparse.Namespace) -> int:
-    path = init_experiment(
-        args.exp_id,
-        model_id=args.model_id,
-        gpu=args.gpu,
-        mode=args.mode,
-        max_rounds=args.max_rounds,
-        goal=args.goal,
-        experiments_root=args.experiments_root,
-        date_str=args.date,
-    )
-    print(f"Initialized experiment -> {path}")
-    return 0
-
-
-def _cmd_check_repo(args: argparse.Namespace) -> int:
-    result = check_repo(args.root, staged_only=args.staged)
-    print(json.dumps(result, ensure_ascii=False, indent=2))
-    return 0 if result["passed"] else 2
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="optrec", description="optimization_record CLI")
     sub = parser.add_subparsers(dest="command", required=True)
-    default_db = resolve_setting("RUNS_DB_PATH") or "local/runs.sqlite"
 
-    p_val = sub.add_parser("validate", help="Validate run_record.json file(s)")
-    p_val.add_argument("path", help="File or directory to validate")
-    p_val.set_defaults(func=_cmd_validate)
+    p_start = sub.add_parser("start", help="Create experiments/<exp_id>/ and issues/<exp_id>/")
+    p_start.add_argument("exp_id", help="Experiment ID (e.g. 20270101_krea2_l4_ec)")
+    p_start.add_argument("--model", required=True, help="Model key under models/ (e.g. krea2)")
+    p_start.add_argument("--gpu", required=True, help="Target GPU label (e.g. 'NVIDIA L4 24GB')")
+    p_start.add_argument("--bench", required=True, help="Benchmark ID under benchmarks/")
+    p_start.add_argument("--kind", choices=["baseline", "challenger"], default="challenger")
+    p_start.add_argument("--model-id", default=None, help="Canonical HF/model ID")
+    p_start.add_argument("--max-vram-gib", type=float, default=None)
+    p_start.add_argument("--target-primary", type=float, default=None)
+    p_start.add_argument("--note", default="")
+    p_start.add_argument("--date", default=None)
+    p_start.add_argument("--root", default=".")
+    p_start.set_defaults(func=_cmd_start)
 
-    p_sync = sub.add_parser("sync", help="Sync raw runs and model meta.json into SQLite")
-    p_sync.add_argument("--runs-root", default="experiments", help="Root directory containing raw runs")
-    p_sync.add_argument("--models-root", default="models", help="Root directory containing models/*/meta.json")
-    p_sync.add_argument("--db", default=default_db, help="SQLite DB path")
-    p_sync.add_argument("--index-out", default="models/index.md", help="Output path for generated models/index.md")
-    p_sync.add_argument("--catalog-out", default=None, help="Optional catalog JSON output path")
-    p_sync.set_defaults(func=_cmd_sync)
+    p_check = sub.add_parser("check", help="Check unplanned file drift, JSON schemas, and local paths")
+    p_check.add_argument("exp_id", nargs="?", default=None, help="Optional single experiment ID")
+    p_check.add_argument("--staged", action="store_true", help="Check staged git files only")
+    p_check.add_argument("--root", default=".")
+    p_check.set_defaults(func=_cmd_check)
 
-    p_q = sub.add_parser("query", help="Query indexed runs or models from SQLite")
-    p_q.add_argument("--target", choices=["runs", "models"], default="runs")
-    p_q.add_argument("--db", default=default_db)
-    p_q.add_argument("--model", default=None)
-    p_q.add_argument("--arch", default=None)
-    p_q.add_argument("--mode", default=None)
-    p_q.add_argument("--scope", default=None)
-    p_q.add_argument("--gpu", default=None)
-    p_q.add_argument("--engine", default=None)
-    p_q.add_argument("--record-level", default=None)
-    p_q.add_argument("--status", default=None)
-    p_q.set_defaults(func=_cmd_query)
+    p_build = sub.add_parser("build", help="Build report.md, issue.md, and models/ hub catalog")
+    p_build.add_argument("exp_id", nargs="?", default=None, help="Optional single experiment ID for report.md")
+    p_build.add_argument("--root", default=".")
+    p_build.set_defaults(func=_cmd_build)
 
-    p_rep = sub.add_parser("report", help="Generate design_template config and standalone report.html")
-    p_rep.add_argument("exp_dir", help="Experiment directory containing raw/")
-    p_rep.add_argument("--out", default=None, help="Output HTML path (default: <exp_dir>/report.html)")
-    p_rep.add_argument("--design-template-dir", default=None, help="Path to design_template repo")
-    p_rep.add_argument("--config-only", action="store_true", help="Write report_config.json without invoking Node")
-    p_rep.add_argument("--title", default=None)
-    p_rep.add_argument("--purpose", default=None)
-    p_rep.add_argument("--date", default=None)
-    p_rep.set_defaults(func=_cmd_report)
+    p_query = sub.add_parser("query", help="Query models/catalog.json or techniques/")
+    p_query.add_argument("--target", choices=["hub", "techniques"], default="hub")
+    p_query.add_argument("--model", default=None)
+    p_query.add_argument("--gpu", default=None)
+    p_query.add_argument("--bench", default=None)
+    p_query.add_argument("--layer", default=None)
+    p_query.add_argument("--runtime", default=None)
+    p_query.add_argument("--root", default=".")
+    p_query.set_defaults(func=_cmd_query)
 
-    p_aud = sub.add_parser("audit", help="Static security & supply-chain scan for local dirs or HF repos")
-    p_aud.add_argument("target", help="Local directory path or Hugging Face repo_id (with --hf)")
-    p_aud.add_argument("--hf", action="store_true", help="Treat target as a Hugging Face model repo_id")
-    p_aud.add_argument("--revision", default=None, help="Optional HF commit SHA or branch")
+    p_aud = sub.add_parser("audit", help="Static security scan for local dirs or Hugging Face repos")
+    p_aud.add_argument("target", help="Local path or HF repo_id (with --hf)")
+    p_aud.add_argument("--hf", action="store_true")
+    p_aud.add_argument("--revision", default=None)
     p_aud.set_defaults(func=_cmd_audit)
-
-    p_chk = sub.add_parser("check-paths", help="Fail if tracked/staged files contain hardcoded local paths")
-    p_chk.add_argument("--root", default=".", help="Repository root directory")
-    p_chk.add_argument("--staged", action="store_true", help="Inspect only git-staged files (for pre-commit)")
-    p_chk.set_defaults(func=_cmd_check_paths)
-
-    p_im = sub.add_parser("init-model", help="Scaffold a standardized models/<model_key>/ directory")
-    p_im.add_argument("model_key", help="Folder slug under models/ (e.g. flux_dev)")
-    p_im.add_argument("--model-id", required=True, help="Canonical model ID (e.g. black-forest-labs/FLUX.1-dev)")
-    p_im.add_argument("--display-name", default=None)
-    p_im.add_argument("--arch", default="slm", help="Primary architecture family (slm, vlm, vla, dit, custom)")
-    p_im.add_argument("--tags", default=None, help="Comma-separated tags")
-    p_im.add_argument("--modes", default="inference", help="Comma-separated modes (inference,train)")
-    p_im.add_argument("--models-root", default="models")
-    p_im.set_defaults(func=_cmd_init_model)
-
-    p_ai = sub.add_parser("add-issue", help="Append a standardized issue entry to models/<model_key>/issues.md")
-    p_ai.add_argument("model_key", help="Folder slug under models/")
-    p_ai.add_argument("--category", required=True, choices=ISSUE_CATEGORIES)
-    p_ai.add_argument("--title", required=True)
-    p_ai.add_argument("--symptom", required=True)
-    p_ai.add_argument("--cause", required=True)
-    p_ai.add_argument("--fix", required=True)
-    p_ai.add_argument("--env", default=None, help="GPU, CUDA, engine version, commit SHA")
-    p_ai.add_argument("--evidence", default=None, help="Log/experiment link or safe alternative repo")
-    p_ai.add_argument("--status", default="resolved")
-    p_ai.add_argument("--date", default=None)
-    p_ai.add_argument("--models-root", default="models")
-    p_ai.set_defaults(func=_cmd_add_issue)
-
-    p_ie = sub.add_parser("init-exp", help="Scaffold experiments/<exp_id>/ with design.md, loop_state.json, raw/")
-    p_ie.add_argument("exp_id", help="Experiment ID (e.g. flux-dev__l4__2026-12)")
-    p_ie.add_argument("--model-id", required=True)
-    p_ie.add_argument("--gpu", required=True)
-    p_ie.add_argument("--mode", default="inference", choices=["inference", "train"])
-    p_ie.add_argument("--max-rounds", type=int, default=3)
-    p_ie.add_argument("--goal", default="목표 VRAM·속도·품질 기준을 기입하세요.")
-    p_ie.add_argument("--date", default=None)
-    p_ie.add_argument("--experiments-root", default="experiments")
-    p_ie.set_defaults(func=_cmd_init_exp)
-
-    p_cr = sub.add_parser("check-repo", help="Run full repo integrity check (paths + runs + models)")
-    p_cr.add_argument("--root", default=".")
-    p_cr.add_argument("--staged", action="store_true")
-    p_cr.set_defaults(func=_cmd_check_repo)
 
     return parser
 

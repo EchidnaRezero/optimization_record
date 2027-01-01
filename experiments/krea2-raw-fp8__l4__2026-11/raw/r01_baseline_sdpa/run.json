@@ -1,0 +1,49 @@
+{
+  "run_id": "r01_baseline_sdpa",
+  "model_key": "krea2",
+  "gpu": "NVIDIA L4 24GB",
+  "benchmark_id": "t2i_default",
+  "runtime": {
+    "name": "comfyui",
+    "version": null,
+    "commit": null,
+    "repo": null
+  },
+  "applied_layers": {
+    "L1": [
+      "l4_sm89"
+    ],
+    "L2": [],
+    "L3": [
+      "dit_linear_fp8"
+    ],
+    "L4": [],
+    "L5": [
+      "te_dit_vae_pipeline"
+    ],
+    "L6": []
+  },
+  "status": "ok",
+  "outcome": "baseline",
+  "metrics": {
+    "s_per_img": 176.57,
+    "s_per_fwd": 2.104,
+    "peak_vram_gib": 13.43
+  },
+  "stages": {},
+  "quality": {
+    "verdict": "pass",
+    "tags": [],
+    "metrics": {}
+  },
+  "baseline_run_id": null,
+  "recipe_file": null,
+  "options": {
+    "preset": "baseline",
+    "seed": 42,
+    "steps": 32,
+    "sampler": "euler/simple"
+  },
+  "artifacts": [],
+  "note": "SDPA FP8 baseline reference"
+}

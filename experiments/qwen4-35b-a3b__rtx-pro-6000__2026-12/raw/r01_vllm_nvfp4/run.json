@@ -1,0 +1,51 @@
+{
+  "run_id": "r01_vllm_nvfp4",
+  "model_key": "qwen4_35b_a3b",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell 96GB",
+  "benchmark_id": "llm_caption_json",
+  "runtime": {
+    "name": "vllm",
+    "version": "0.36.0rc1.dev154+gd85892a64",
+    "commit": "d85892a64",
+    "repo": null
+  },
+  "applied_layers": {
+    "L1": [
+      "rtx_pro_6000_sm120"
+    ],
+    "L2": [
+      "fp8_weights_nvfp4_kv",
+      "ple_cpu_offload"
+    ],
+    "L3": [],
+    "L4": [],
+    "L5": [],
+    "L6": []
+  },
+  "status": "ok",
+  "outcome": "promoted",
+  "metrics": {
+    "tok_per_s": 171.3,
+    "mean_request_s": 28.81,
+    "peak_vram_gib": 82.9,
+    "kv_cache_gib": 46.39
+  },
+  "stages": {},
+  "quality": {
+    "verdict": "pass",
+    "tags": [],
+    "metrics": {
+      "caption_json_rate": 1.0,
+      "caption_mean_score": 92.0
+    }
+  },
+  "baseline_run_id": null,
+  "recipe_file": "models/qwen4_35b_a3b/recipes/rtx_pro_6000_vllm_nvfp4.sh",
+  "options": {
+    "max_model_len": 65536,
+    "max_num_seqs": 1,
+    "gpu_memory_utilization": 0.9
+  },
+  "artifacts": [],
+  "note": "FP8 weights + nvfp4 KV + PLE CPU offload; 11 caption samples"
+}

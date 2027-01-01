@@ -1,0 +1,48 @@
+{
+  "run_id": "r01_comfyui_int8_convrot",
+  "model_key": "moss_image",
+  "gpu": "NVIDIA L4 24GB",
+  "benchmark_id": "t2i_default",
+  "runtime": {
+    "name": "comfyui",
+    "version": "cu130",
+    "commit": null,
+    "repo": null
+  },
+  "applied_layers": {
+    "L1": [
+      "l4_sm89"
+    ],
+    "L2": [
+      "int8_convrot",
+      "disable_dynamic_vram"
+    ],
+    "L3": [
+      "dit_linear_int8"
+    ],
+    "L4": [],
+    "L5": [
+      "te_dit_vae_pipeline"
+    ],
+    "L6": []
+  },
+  "status": "ok",
+  "outcome": "promoted",
+  "metrics": {
+    "s_per_img": 28.5,
+    "peak_vram_gib": 5.86
+  },
+  "stages": {},
+  "quality": {
+    "verdict": "pass",
+    "tags": [],
+    "metrics": {}
+  },
+  "baseline_run_id": null,
+  "recipe_file": "models/moss_image/recipes/l4_comfyui_t2i_official.json",
+  "options": {
+    "torch": "2.14.1+cu130"
+  },
+  "artifacts": [],
+  "note": "INT8 ConvRot + cu130 + no-dynamic-vram; 5-scene visual pass"
+}
