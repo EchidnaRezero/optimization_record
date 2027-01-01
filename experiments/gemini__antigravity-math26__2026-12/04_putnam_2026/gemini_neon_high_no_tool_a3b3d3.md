@@ -4,7 +4,7 @@ Here are complete, rigorous proofs for all three problems (A3, B3, D3).
 
 ## Problem A3
 
-*(Problem statement omitted; see `bench_templates/lm/llm_math26/items.json`.)*
+*(Problem statement omitted; see `experiments/math26-rollup__2026-12/items_2026.json`.)*
 
 ### Proof
 
@@ -77,7 +77,7 @@ whence $\displaystyle \int_0^\infty f(x) e^{-x}\,dx \leq \frac{1}{3}$. $\blacksq
 
 ## Problem B3
 
-*(Problem statement omitted; see `bench_templates/lm/llm_math26/items.json`.)*
+*(Problem statement omitted; see `experiments/math26-rollup__2026-12/items_2026.json`.)*
 
 ### Proof
 
@@ -116,7 +116,7 @@ Therefore, at least one set $S \in F$ must have $|S| \leq 3$. $\blacksquare$
 
 ## Problem D3
 
-*(Problem statement omitted; see `bench_templates/lm/llm_math26/items.json`.)*
+*(Problem statement omitted; see `experiments/math26-rollup__2026-12/items_2026.json`.)*
 
 ### Proof
 

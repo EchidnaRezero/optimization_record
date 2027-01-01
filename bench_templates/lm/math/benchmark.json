@@ -1,24 +1,31 @@
 {
-  "id": "llm_math26",
+  "id": "math",
   "task_kind": "selected",
   "exec_pattern": "repeat",
   "scope": "workflow",
   "level": "D6",
   "modality": "lm",
   "mode": "inference",
+  "extends": "d4_ar_step",
+  "script_ref": "scripts/q1_math_3stage.py",
   "stages": [
     "load",
     "prefill",
     "decode"
   ],
   "primary_metric": {
-    "key": "conc8_tok_per_s",
+    "key": "score_pct",
     "direction": "higher_is_better"
   },
   "quant_metrics": [
+    "score_pct",
+    "perfect_count",
+    "completion_tokens",
+    "elapsed_s",
     "conc8_tok_per_s",
     "tok_per_s",
     "peak_vram_gib",
+    "peak_ram_gib",
     "kv_cache_gib"
   ],
   "qual_check": {
@@ -32,11 +39,15 @@
     ]
   },
   "inputs": {
-    "eval_set": "Q0 gate + math26 (no_tool / calc / numerical) + Putnam 2026",
-    "items_manifest": "items.json",
-    "concurrency": 8
+    "protocol": "protocol.md",
+    "gate_script": "scripts/q0_gate.py",
+    "tool_stages": [
+      "no_tool",
+      "calc",
+      "numerical"
+    ],
+    "language": "en",
+    "item_manifest_note": "Supply per-experiment competition/year manifest externally (no problem text committed)"
   },
-  "note": "LM D6 composite preset template for 26-item math reasoning at conc=8",
-  "dataset_ref": "items.json",
-  "script_ref": "scripts/q1_math_3stage.py"
+  "note": "LM D6 reusable math proof benchmark (0-7 rubric, 3-stage tools, optional Q0/GPU metrics)"
 }

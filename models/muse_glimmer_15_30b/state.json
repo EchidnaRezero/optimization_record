@@ -4,14 +4,16 @@
   "model_ids": [
     "meta-models/Muse-Glimmer-1.5-30B"
   ],
-  "recipes": [],
+  "recipes": [
+    "models/muse_glimmer_15_30b/recipes/rtx_pro_6000_vllm_bf16.sh"
+  ],
   "slots": [
     {
       "gpu": "NVIDIA RTX PRO 6000 Blackwell 96GB",
-      "benchmark_id": "llm_math26",
+      "benchmark_id": "math",
       "level": "D6",
       "mode": "inference",
-      "primary_metric": "conc8_tok_per_s",
+      "primary_metric": "score_pct",
       "primary_direction": "higher_is_better",
       "champion": {
         "exp_id": "muse-glimmer-15-30b__vllm-math26__2026-12",
@@ -35,6 +37,8 @@
         "status": "ok",
         "outcome": "baseline",
         "metrics": {
+          "score_pct": 91.76,
+          "perfect_count": 23,
           "conc8_tok_per_s": 177.3,
           "tok_per_s": 25.0,
           "peak_vram_gib": 77.96,
@@ -45,7 +49,7 @@
         "quality_tags": [
           "length_cutoff"
         ],
-        "recipe_file": null,
+        "recipe_file": "models/muse_glimmer_15_30b/recipes/rtx_pro_6000_vllm_bf16.sh",
         "note": "conc=8 177.3 tok/s; math26 167/182 (91.76%, length_cutoff noted)"
       },
       "by_quant": {
@@ -71,6 +75,8 @@
           "status": "ok",
           "outcome": "baseline",
           "metrics": {
+            "score_pct": 91.76,
+            "perfect_count": 23,
             "conc8_tok_per_s": 177.3,
             "tok_per_s": 25.0,
             "peak_vram_gib": 77.96,
@@ -81,7 +87,7 @@
           "quality_tags": [
             "length_cutoff"
           ],
-          "recipe_file": null,
+          "recipe_file": "models/muse_glimmer_15_30b/recipes/rtx_pro_6000_vllm_bf16.sh",
           "note": "conc=8 177.3 tok/s; math26 167/182 (91.76%, length_cutoff noted)"
         }
       },
@@ -108,6 +114,8 @@
           "status": "ok",
           "outcome": "baseline",
           "metrics": {
+            "score_pct": 91.76,
+            "perfect_count": 23,
             "conc8_tok_per_s": 177.3,
             "tok_per_s": 25.0,
             "peak_vram_gib": 77.96,
@@ -118,7 +126,7 @@
           "quality_tags": [
             "length_cutoff"
           ],
-          "recipe_file": null,
+          "recipe_file": "models/muse_glimmer_15_30b/recipes/rtx_pro_6000_vllm_bf16.sh",
           "note": "conc=8 177.3 tok/s; math26 167/182 (91.76%, length_cutoff noted)"
         }
       ],

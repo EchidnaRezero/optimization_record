@@ -9,11 +9,22 @@
 | Kind | `baseline` |
 | Model | `gemini_ceiling` (`google/gemini-neon-and-helium`) · family `gemini` |
 | GPU | External API (Antigravity) |
-| Benchmark | `llm_math26` (`D6` · `inference`) (primary: `conc8_tok_per_s`, `higher_is_better`) |
+| Benchmark | `math` (`D6` · `inference`) (primary: `score_pct`, `higher_is_better`) |
 | Date | 2026-12 |
 | Note | Gemini (Antigravity) IMO 2026 and Putnam 2026 upper-bound reference runs |
 
-## Results
+## Included Records
 
-| Run | Weights | Runtime | Diagnostic View (`D1~D6`) | `conc8_tok_per_s` | Δ vs Ref | Peak VRAM (GiB) | Quality | Status / Outcome | Note |
-| --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | --- |
+| Path |
+| --- |
+| [`03_imo_2026/gemini_helium_no_tool_p236.md`](03_imo_2026/gemini_helium_no_tool_p236.md) |
+| [`03_imo_2026/gemini_helium_numerical_p236.md`](03_imo_2026/gemini_helium_numerical_p236.md) |
+| [`03_imo_2026/gemini_neon_low_no_tool_p145.md`](03_imo_2026/gemini_neon_low_no_tool_p145.md) |
+| [`03_imo_2026/gemini_neon_low_no_tool_p236.md`](03_imo_2026/gemini_neon_low_no_tool_p236.md) |
+| [`04_putnam_2026/gemini_neon_high_no_tool_a1a2b1b2c1.md`](04_putnam_2026/gemini_neon_high_no_tool_a1a2b1b2c1.md) |
+| [`04_putnam_2026/gemini_neon_high_no_tool_a3b3d3.md`](04_putnam_2026/gemini_neon_high_no_tool_a3b3d3.md) |
+| [`04_putnam_2026/gemini_neon_high_no_tool_c2c3d1d2.md`](04_putnam_2026/gemini_neon_high_no_tool_c2c3d1d2.md) |
+| [`04_putnam_2026/gemini_neon_low_no_tool_a1a2b1b2c1.md`](04_putnam_2026/gemini_neon_low_no_tool_a1a2b1b2c1.md) |
+| [`04_putnam_2026/gemini_neon_low_no_tool_a3b3d3.md`](04_putnam_2026/gemini_neon_low_no_tool_a3b3d3.md) |
+| [`04_putnam_2026/gemini_neon_low_no_tool_c2c3d1d2.md`](04_putnam_2026/gemini_neon_low_no_tool_c2c3d1d2.md) |
+| [`04_putnam_2026/grade_putnam2026_neon_high.md`](04_putnam_2026/grade_putnam2026_neon_high.md) |

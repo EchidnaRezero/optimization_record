@@ -10,6 +10,8 @@
 | Model | `krea2` (`Comfy-Org/Krea-2`) · family `krea` |
 | GPU | NVIDIA L4 24GB |
 | Benchmark | `t2i_default` (`D5` · `inference`) (primary: `s_per_img`, `lower_is_better`) |
+| Weights | `fp8_scaled / safetensors` |
+| Runtime | `comfyui` |
 | Date | 2026-11 |
 | Budget | `max_vram_gib=22.0`, `target_primary=120.0` |
 | Planned Changes | `on:D2:comfyui_fast_safe`, `swap:D2:ck_int8_attention`, `on:D4:easycache` |
@@ -17,13 +19,13 @@
 
 ## Results
 
-| Run | Weights | Runtime | Diagnostic View (`D1~D6`) | `s_per_img` | Δ vs Ref | Peak VRAM (GiB) | Quality | Status / Outcome | Note |
-| --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | --- |
-| [`r01_baseline_sdpa`](raw/r01_baseline_sdpa/run.json) | `fp8_scaled / safetensors` | `comfyui` | `D5:` te_dit_vae_pipeline | 176.57 | +0.0% (1.00x) | 13.43 | `pass` | `ok` / **`baseline`** | SDPA FP8 baseline reference (legacy: stages unmeasured) |
-| [`r02_fast_no_fp16acc`](raw/r02_fast_no_fp16acc/run.json) | `fp8_scaled / safetensors` | `comfyui` | `D2:` comfyui_fast_safe / `D5:` te_dit_vae_pipeline | 140.36 | -20.5% (1.26x) | 13.43 | `pass` · psnr_db=58.88, hf_ratio=0.98 | `ok` / **`conditional`** | Safe --fast without fp16_accumulation; near-lossless 58.88dB |
-| [`r03_combo_ck_fast_all_degraded`](raw/r03_combo_ck_fast_all_degraded/run.json) | `fp8_scaled / safetensors` | `comfyui` | `D2:` ck_int8_attention, fp16_accumulation / `D3:` ck_int8_attention / `D5:` te_dit_vae_pipeline | 142.71 | -19.2% (1.24x) | 13.43 | `broken` (grain, artifact_edge) · psnr_db=23.01, hf_ratio=1.07 | `ok` / **`avoid`** | Stock --fast fp16_accumulation causes grain + right-edge hallucination |
-| [`r04_fix_ck_fast_safe`](raw/r04_fix_ck_fast_safe/run.json) | `fp8_scaled / safetensors` | `comfyui` | `D2:` ck_int8_attention, comfyui_fast_safe / `D3:` ck_int8_attention / `D5:` te_dit_vae_pipeline | 135.93 | -23.0% (1.30x) | 13.43 | `pass` · psnr_db=29.9, hf_ratio=1 | `ok` / **`envelope`** | High-fidelity no-cache combo; clean output (PSNR 29.9dB) |
-| [`r05_fix_full_safe_ec25`](raw/r05_fix_full_safe_ec25/run.json) | `fp8_scaled / safetensors` | `comfyui` | `D2:` ck_int8_attention, comfyui_fast_safe / `D3:` ck_int8_attention / `D4:` easycache:0.20,0.25 / `D5:` te_dit_vae_pipeline | 61.6 | -65.1% (2.87x) | 13.43 | `pass` · psnr_db=27.16, hf_ratio=0.92 | `ok` / **`promoted`** | 2.87x speedup vs baseline; L4 practical champion |
+| Run | Diagnostic View (`D1~D6`) | `s_per_img` | Δ vs Ref | Peak VRAM (GiB) | Quality | Status / Outcome | Note |
+| --- | --- | ---: | ---: | ---: | --- | --- | --- |
+| [`r01_baseline_sdpa`](raw/r01_baseline_sdpa/run.json) | `D5:` te_dit_vae_pipeline | 176.57 | +0.0% (1.00x) | 13.43 | `pass` | `ok` / **`baseline`** | SDPA FP8 baseline reference (legacy: stages unmeasured) |
+| [`r02_fast_no_fp16acc`](raw/r02_fast_no_fp16acc/run.json) | `D2:` comfyui_fast_safe / `D5:` te_dit_vae_pipeline | 140.36 | -20.5% (1.26x) | 13.43 | `pass` · psnr_db=58.88, hf_ratio=0.98 | `ok` / **`conditional`** | Safe --fast without fp16_accumulation; near-lossless 58.88dB |
+| [`r03_combo_ck_fast_all_degraded`](raw/r03_combo_ck_fast_all_degraded/run.json) | `D2:` ck_int8_attention, fp16_accumulation / `D3:` ck_int8_attention / `D5:` te_dit_vae_pipeline | 142.71 | -19.2% (1.24x) | 13.43 | `broken` (grain, artifact_edge) · psnr_db=23.01, hf_ratio=1.07 | `ok` / **`avoid`** | Stock --fast fp16_accumulation causes grain + right-edge hallucination |
+| [`r04_fix_ck_fast_safe`](raw/r04_fix_ck_fast_safe/run.json) | `D2:` ck_int8_attention, comfyui_fast_safe / `D3:` ck_int8_attention / `D5:` te_dit_vae_pipeline | 135.93 | -23.0% (1.30x) | 13.43 | `pass` · psnr_db=29.9, hf_ratio=1 | `ok` / **`envelope`** | High-fidelity no-cache combo; clean output (PSNR 29.9dB) |
+| [`r05_fix_full_safe_ec25`](raw/r05_fix_full_safe_ec25/run.json) | `D2:` ck_int8_attention, comfyui_fast_safe / `D3:` ck_int8_attention / `D4:` easycache:0.20,0.25 / `D5:` te_dit_vae_pipeline | 61.6 | -65.1% (2.87x) | 13.43 | `pass` · psnr_db=27.16, hf_ratio=0.92 | `ok` / **`promoted`** | 2.87x speedup vs baseline; L4 practical champion |
 
 ### Additional Metrics
 

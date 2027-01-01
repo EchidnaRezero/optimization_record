@@ -9,22 +9,24 @@
 | Kind | `baseline` |
 | Model | `muse_glimmer_15_30b` (`meta-models/Muse-Glimmer-1.5-30B`) · family `muse` |
 | GPU | NVIDIA RTX PRO 6000 Blackwell 96GB |
-| Benchmark | `llm_math26` (`D6` · `inference`) (primary: `conc8_tok_per_s`, `higher_is_better`) |
+| Benchmark | `math` (`D6` · `inference`) (primary: `score_pct`, `higher_is_better`) |
+| Weights | `bf16 / safetensors` |
+| Runtime | `vllm` (0.36.0rc1.dev479+g25da15496) |
 | Date | 2026-12 |
 | Budget | `max_vram_gib=92.0` |
 | Note | G4 96GB conc=8 math26 D6 preset baseline for Muse-Glimmer-1.5-30B BF16 |
 
 ## Results
 
-| Run | Weights | Runtime | Diagnostic View (`D1~D6`) | `conc8_tok_per_s` | Δ vs Ref | Peak VRAM (GiB) | Quality | Status / Outcome | Note |
-| --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | --- |
-| [`r01_muse_bf16`](raw/r01_muse_bf16/run.json) | `bf16 / safetensors` | `vllm` (0.36.0rc1.dev479+g25da15496) | — | 177.3 | +0.0% (1.00x) | 77.96 | `pass` (length_cutoff) · score=167, max_score=182 | `ok` / **`baseline`** | conc=8 177.3 tok/s; math26 167/182 (91.76%, length_cutoff noted) |
+| Run | `score_pct` | Peak VRAM (GiB) | Quality | Status / Outcome | Note |
+| --- | ---: | ---: | --- | --- | --- |
+| [`r01_muse_bf16`](raw/r01_muse_bf16/run.json) | 91.76 | 77.96 | `pass` (length_cutoff) · score=167, max_score=182 | `ok` / **`baseline`** | conc=8 177.3 tok/s; math26 167/182 (91.76%, length_cutoff noted) |
 
 ### Additional Metrics
 
-| Run | `tok_per_s` | `kv_cache_gib` | `completion_tokens` |
-| --- | ---: | ---: | ---: |
-| `r01_muse_bf16` | 25 | 20.79 | 637290 |
+| Run | `perfect_count` | `completion_tokens` | `conc8_tok_per_s` | `tok_per_s` | `kv_cache_gib` |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `r01_muse_bf16` | 23 | 637290 | 177.3 | 25 | 20.79 |
 
 ## Qualitative Artifacts
 

@@ -8,10 +8,10 @@
 
 ## Current Champions (Baseline per GPU × Benchmark)
 
-| GPU | Benchmark | Champion Run | Weights | Runtime | Diagnostic View (`D1~D6`) | Primary Metric | Peak VRAM (GiB) | Quality | Recipe | Report |
-| --- | --- | --- | --- | --- | --- | ---: | ---: | --- | --- | --- |
-| NVIDIA RTX PRO 6000 Blackwell 96GB | `llm_caption_json` | `r01_vllm_nvfp4` | `fp8 / safetensors` | [`vllm`](../../runtimes/vllm/overview.md) | `D1:` kv_nvfp4 / `D2:` kv_nvfp4, ple_cpu_offload / `D3:` ple_cpu_offload / `D4:` kv_nvfp4 | `tok_per_s=171.3` | 82.9 | `pass` | [`rtx_pro_6000_vllm_nvfp4.sh`](../../models/qwen4_35b_a3b/recipes/rtx_pro_6000_vllm_nvfp4.sh) | [report](../../experiments/qwen4-35b-a3b__rtx-pro-6000__2026-12/report.md) |
-| NVIDIA RTX PRO 6000 Blackwell 96GB | `llm_math26` | `r01_qwen4_fp8` | `fp8 / safetensors` | [`vllm`](../../runtimes/vllm/overview.md) | `D1:` kv_nvfp4 / `D2:` kv_nvfp4, ple_cpu_offload / `D3:` ple_cpu_offload / `D4:` kv_nvfp4 | `conc8_tok_per_s=559.2` | 85.6 | `pass` | [`colab_vllm_nvfp4.sh`](../../models/qwen4_35b_a3b/recipes/colab_vllm_nvfp4.sh) | [report](../../experiments/qwen4-35b-a3b__vllm-math26__2026-12/report.md) |
+| GPU | Benchmark | Champion Run | Weights | Runtime | Diagnostic View (`D1~D6`) | Primary Metric | Template Metrics | Peak VRAM (GiB) | Quality | Recipe | Report |
+| --- | --- | --- | --- | --- | --- | ---: | --- | ---: | --- | --- | --- |
+| NVIDIA RTX PRO 6000 Blackwell 96GB | `llm_caption_json` | `r01_vllm_nvfp4` | `fp8 / safetensors` | [`vllm`](../../runtimes/vllm/overview.md) | `D1:` kv_nvfp4 / `D2:` kv_nvfp4, ple_cpu_offload / `D3:` ple_cpu_offload / `D4:` kv_nvfp4 | `tok_per_s=171.3` | `mean_request_s=28.81`, `kv_cache_gib=46.39`, `median_request_s=26.13` | 82.9 | `pass` | [`rtx_pro_6000_vllm_nvfp4.sh`](../../models/qwen4_35b_a3b/recipes/rtx_pro_6000_vllm_nvfp4.sh) | [report](../../experiments/qwen4-35b-a3b__rtx-pro-6000__2026-12/report.md) |
+| NVIDIA RTX PRO 6000 Blackwell 96GB | `math` | `r01_qwen4_fp8` | `fp8 / safetensors` | [`vllm`](../../runtimes/vllm/overview.md) | `D1:` kv_nvfp4 / `D2:` kv_nvfp4, ple_cpu_offload / `D3:` ple_cpu_offload / `D4:` kv_nvfp4 | `score_pct=85.71` | `perfect_count=19`, `completion_tokens=1212271`, `conc8_tok_per_s=559.2` | 85.6 | `pass` | [`colab_vllm_nvfp4.sh`](../../models/qwen4_35b_a3b/recipes/colab_vllm_nvfp4.sh) | [report](../../experiments/qwen4-35b-a3b__vllm-math26__2026-12/report.md) |
 
 ## By Quantization (`weights.quant`)
 
@@ -19,14 +19,14 @@
 | --- | --- | --- | --- | --- | --- | ---: | ---: | --- |
 | NVIDIA RTX PRO 6000 Blackwell 96GB | `llm_caption_json` | `bf16` | `safetensors` | `Qwen/Qwen4-35B-A3B` | `r02_vllm_bf16_g4` (`envelope`) | `tok_per_s=—` | 88.2 | [report](../../experiments/qwen4-35b-a3b__rtx-pro-6000__2026-12/report.md) |
 | NVIDIA RTX PRO 6000 Blackwell 96GB | `llm_caption_json` | `fp8` | `safetensors` | `Qwen/Qwen4-35B-A3B-FP8` | `r01_vllm_nvfp4` (`baseline`) | `tok_per_s=171.3` | 82.9 | [report](../../experiments/qwen4-35b-a3b__rtx-pro-6000__2026-12/report.md) |
-| NVIDIA RTX PRO 6000 Blackwell 96GB | `llm_math26` | `fp8` | `safetensors` | `Qwen/Qwen4-35B-A3B-FP8` | `r01_qwen4_fp8` (`baseline`) | `conc8_tok_per_s=559.2` | 85.6 | [report](../../experiments/qwen4-35b-a3b__vllm-math26__2026-12/report.md) |
+| NVIDIA RTX PRO 6000 Blackwell 96GB | `math` | `fp8` | `safetensors` | `Qwen/Qwen4-35B-A3B-FP8` | `r01_qwen4_fp8` (`baseline`) | `score_pct=85.71` | 85.6 | [report](../../experiments/qwen4-35b-a3b__vllm-math26__2026-12/report.md) |
 
 ## Baseline / Champion History
 
 | GPU | Benchmark | Event | Experiment / Run | Weights | Primary Metric | Peak VRAM (GiB) | Note | Report |
 | --- | --- | --- | --- | --- | ---: | ---: | --- | --- |
 | NVIDIA RTX PRO 6000 Blackwell 96GB | `llm_caption_json` | `baseline` | `qwen4-35b-a3b__rtx-pro-6000__2026-12` / `r01_vllm_nvfp4` | `fp8 / safetensors` | `tok_per_s=171.3` | 82.9 | FP8 weights + kv_nvfp4 + PLE CPU offload baseline (load stage restored) | [report](../../experiments/qwen4-35b-a3b__rtx-pro-6000__2026-12/report.md) |
-| NVIDIA RTX PRO 6000 Blackwell 96GB | `llm_math26` | `baseline` | `qwen4-35b-a3b__vllm-math26__2026-12` / `r01_qwen4_fp8` | `fp8 / safetensors` | `conc8_tok_per_s=559.2` | 85.6 | conc=8 559.2 tok/s; math26 156/182 (85.71%); legacy: stages unmeasured | [report](../../experiments/qwen4-35b-a3b__vllm-math26__2026-12/report.md) |
+| NVIDIA RTX PRO 6000 Blackwell 96GB | `math` | `baseline` | `qwen4-35b-a3b__vllm-math26__2026-12` / `r01_qwen4_fp8` | `fp8 / safetensors` | `score_pct=85.71` | 85.6 | conc=8 559.2 tok/s; math26 156/182 (85.71%); legacy: stages unmeasured | [report](../../experiments/qwen4-35b-a3b__vllm-math26__2026-12/report.md) |
 
 ## Envelope & Conditional
 

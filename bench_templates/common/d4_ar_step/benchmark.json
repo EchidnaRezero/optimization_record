@@ -6,7 +6,10 @@
   "level": "D4",
   "modality": "common",
   "mode": "inference",
-  "stages": ["prefill", "decode"],
+  "stages": [
+    "prefill",
+    "decode"
+  ],
   "primary_metric": {
     "key": "tok_per_s",
     "direction": "higher_is_better"
@@ -35,5 +38,6 @@
     "warmup_runs": 1,
     "repeat_runs": 3
   },
-  "note": "Common D4 autoregressive Prefill/Decode template (shared by LM/VLM/AR audio)"
+  "note": "Common D4 autoregressive Prefill/Decode template (shared by LM/VLM/AR audio)",
+  "script_ref": "../scripts/bench_runner.py"
 }

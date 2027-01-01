@@ -248,10 +248,10 @@
     },
     {
       "gpu": "NVIDIA RTX PRO 6000 Blackwell 96GB",
-      "benchmark_id": "llm_math26",
+      "benchmark_id": "math",
       "level": "D6",
       "mode": "inference",
-      "primary_metric": "conc8_tok_per_s",
+      "primary_metric": "score_pct",
       "primary_direction": "higher_is_better",
       "champion": {
         "exp_id": "qwen4-35b-a3b__vllm-math26__2026-12",
@@ -287,6 +287,8 @@
         "status": "ok",
         "outcome": "baseline",
         "metrics": {
+          "score_pct": 85.71,
+          "perfect_count": 19,
           "conc8_tok_per_s": 559.2,
           "tok_per_s": 155.9,
           "peak_vram_gib": 85.6,
@@ -333,6 +335,8 @@
           "status": "ok",
           "outcome": "baseline",
           "metrics": {
+            "score_pct": 85.71,
+            "perfect_count": 19,
             "conc8_tok_per_s": 559.2,
             "tok_per_s": 155.9,
             "peak_vram_gib": 85.6,
@@ -380,6 +384,8 @@
           "status": "ok",
           "outcome": "baseline",
           "metrics": {
+            "score_pct": 85.71,
+            "perfect_count": 19,
             "conc8_tok_per_s": 559.2,
             "tok_per_s": 155.9,
             "peak_vram_gib": 85.6,

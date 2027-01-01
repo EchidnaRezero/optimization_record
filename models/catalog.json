@@ -46,7 +46,7 @@
       "peak_vram_gib": 13.43,
       "quality_verdict": "pass",
       "avoid_count": 1,
-      "recipe_file": null
+      "recipe_file": "models/krea2/recipes/l4_comfyui_fp8_safe_ec25.sh"
     },
     {
       "model_key": "moss_image",
@@ -98,7 +98,7 @@
       "model_key": "muse_glimmer_15_30b",
       "family": "muse",
       "gpu": "NVIDIA RTX PRO 6000 Blackwell 96GB",
-      "benchmark_id": "llm_math26",
+      "benchmark_id": "math",
       "level": "D6",
       "mode": "inference",
       "champion_exp_id": "muse-glimmer-15-30b__vllm-math26__2026-12",
@@ -121,12 +121,12 @@
         "D5": [],
         "D6": []
       },
-      "primary_metric": "conc8_tok_per_s",
-      "primary_value": 177.3,
+      "primary_metric": "score_pct",
+      "primary_value": 91.76,
       "peak_vram_gib": 77.96,
       "quality_verdict": "pass",
       "avoid_count": 0,
-      "recipe_file": null
+      "recipe_file": "models/muse_glimmer_15_30b/recipes/rtx_pro_6000_vllm_bf16.sh"
     },
     {
       "model_key": "qwen4_35b_a3b",
@@ -179,7 +179,7 @@
       "model_key": "qwen4_35b_a3b",
       "family": "qwen",
       "gpu": "NVIDIA RTX PRO 6000 Blackwell 96GB",
-      "benchmark_id": "llm_math26",
+      "benchmark_id": "math",
       "level": "D6",
       "mode": "inference",
       "champion_exp_id": "qwen4-35b-a3b__vllm-math26__2026-12",
@@ -214,8 +214,8 @@
         "D5": [],
         "D6": []
       },
-      "primary_metric": "conc8_tok_per_s",
-      "primary_value": 559.2,
+      "primary_metric": "score_pct",
+      "primary_value": 85.71,
       "peak_vram_gib": 85.6,
       "quality_verdict": "pass",
       "avoid_count": 0,

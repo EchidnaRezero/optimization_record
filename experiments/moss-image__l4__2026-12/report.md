@@ -10,6 +10,7 @@
 | Model | `moss_image` (`Comfy-Org/MOSS-Image`) · family `moss` |
 | GPU | NVIDIA L4 24GB |
 | Benchmark | `t2i_default` (`D5` · `inference`) (primary: `s_per_img`, `lower_is_better`) |
+| Weights | `int8_convrot / safetensors` |
 | Date | 2026-12 |
 | Budget | `max_vram_gib=22.0`, `target_primary=60.0` |
 | Planned Changes | `swap:D2:comfy_kitchen_cuda_int8`, `on:D2:disable_dynamic_vram`, `on:D4:spectrum` |
@@ -17,9 +18,9 @@
 
 ## Results
 
-| Run | Weights | Runtime | Diagnostic View (`D1~D6`) | `s_per_img` | Δ vs Ref | Peak VRAM (GiB) | Quality | Status / Outcome | Note |
-| --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | --- |
-| [`r01_comfyui_int8_convrot`](raw/r01_comfyui_int8_convrot/run.json) | `int8_convrot / safetensors` | `comfyui` (0.47+/cu130) | `D1:` comfy_kitchen_cuda_int8 / `D2:` comfy_kitchen_cuda_int8, disable_dynamic_vram / `D5:` disable_dynamic_vram, te_dit_vae_pipeline | 28.5 | +0.0% (1.00x) | 5.86 | `pass` · visual_scenes_passed=5 | `ok` / **`promoted`** | INT8 ConvRot + cu130 CUDA + no-dynamic-vram; 5-scene pass (6.5x vs cu126) |
-| [`r02_cu130_nodynamic_spectrum`](raw/r02_cu130_nodynamic_spectrum/run.json) | `int8_convrot / safetensors` | `comfyui` (0.47+/cu130) | `D1:` comfy_kitchen_cuda_int8 / `D2:` comfy_kitchen_cuda_int8, disable_dynamic_vram / `D4:` spectrum / `D5:` disable_dynamic_vram, te_dit_vae_pipeline | 31 | +8.8% (0.92x) | — | `unverified` | `ok` / **`conditional`** | cu130 + Spectrum KSampler wrapper (~31s; legacy: stages unmeasured) |
-| [`r03_cu126_eager`](raw/r03_cu126_eager/run.json) | `int8_convrot / safetensors` | `comfyui` (0.47+/cu126) | `D2:` disable_dynamic_vram / `D5:` disable_dynamic_vram, te_dit_vae_pipeline | 186 | +552.6% (0.15x) | — | `unverified` | `ok` / **`avoid`** | cu126 disables comfy_kitchen INT8 on SM89 -> slow eager 186s |
-| [`r04_dynamic_vram_on`](raw/r04_dynamic_vram_on/run.json) | `int8_convrot / safetensors` | `comfyui` (0.47+/cu130) | `D1:` comfy_kitchen_cuda_int8 / `D2:` comfy_kitchen_cuda_int8 / `D5:` te_dit_vae_pipeline | 232 | +714.0% (0.12x) | — | `unverified` | `ok` / **`avoid`** | Default dynamic VRAM causes severe offload thrashing (232s) |
+| Run | Runtime | Diagnostic View (`D1~D6`) | `s_per_img` | Δ vs Ref | Peak VRAM (GiB) | Quality | Status / Outcome | Note |
+| --- | --- | --- | ---: | ---: | ---: | --- | --- | --- |
+| [`r01_comfyui_int8_convrot`](raw/r01_comfyui_int8_convrot/run.json) | `comfyui` (0.47+/cu130) | `D1:` comfy_kitchen_cuda_int8 / `D2:` comfy_kitchen_cuda_int8, disable_dynamic_vram / `D5:` disable_dynamic_vram, te_dit_vae_pipeline | 28.5 | +0.0% (1.00x) | 5.86 | `pass` · visual_scenes_passed=5 | `ok` / **`promoted`** | INT8 ConvRot + cu130 CUDA + no-dynamic-vram; 5-scene pass (6.5x vs cu126) |
+| [`r02_cu130_nodynamic_spectrum`](raw/r02_cu130_nodynamic_spectrum/run.json) | `comfyui` (0.47+/cu130) | `D1:` comfy_kitchen_cuda_int8 / `D2:` comfy_kitchen_cuda_int8, disable_dynamic_vram / `D4:` spectrum / `D5:` disable_dynamic_vram, te_dit_vae_pipeline | 31 | +8.8% (0.92x) | — | `unverified` | `ok` / **`conditional`** | cu130 + Spectrum KSampler wrapper (~31s; legacy: stages unmeasured) |
+| [`r03_cu126_eager`](raw/r03_cu126_eager/run.json) | `comfyui` (0.47+/cu126) | `D2:` disable_dynamic_vram / `D5:` disable_dynamic_vram, te_dit_vae_pipeline | 186 | +552.6% (0.15x) | — | `unverified` | `ok` / **`avoid`** | cu126 disables comfy_kitchen INT8 on SM89 -> slow eager 186s |
+| [`r04_dynamic_vram_on`](raw/r04_dynamic_vram_on/run.json) | `comfyui` (0.47+/cu130) | `D1:` comfy_kitchen_cuda_int8 / `D2:` comfy_kitchen_cuda_int8 / `D5:` te_dit_vae_pipeline | 232 | +714.0% (0.12x) | — | `unverified` | `ok` / **`avoid`** | Default dynamic VRAM causes severe offload thrashing (232s) |

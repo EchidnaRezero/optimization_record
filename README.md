@@ -31,7 +31,13 @@
 | **GPU** | `NVIDIA L4 24GB` (Colab L4, SM89) · `NVIDIA RTX PRO 6000 Blackwell 96GB` (Colab G4, SM120) | [models/index.md](models/index.md) |
 | **실행 환경 (`runtimes/`)** | [ComfyUI](runtimes/comfyui/overview.md) · [vLLM](runtimes/vllm/overview.md) | [runtimes/index.md](runtimes/index.md) |
 | **기법 풀 (`techniques/`)** | `D1~D6` 15개 기법 (`comfy_kitchen_cuda_int8`, `ck_int8_attention`, `kv_nvfp4`, `easycache`, `spectrum` 등) | [techniques/index.md](techniques/index.md) |
-| **벤치마크 템플릿** | `common` (`d2_kernel_micro`, `d4_diffusion_step`, `d4_ar_step`, `micro_train_lora`) · `image` (`t2i_default`) · `lm` (`lm_default`, `llm_caption_json`, `llm_math26`) · `audio` (`tts_default`) | [bench_templates/index.md](bench_templates/index.md) |
+| **벤치마크 템플릿** | `common` (`d2_kernel_micro`, `d4_diffusion_step`, `d4_ar_step`, `micro_train_lora`) · `image` (`t2i_default`) · `lm` (`lm_default`, `llm_caption_json`, `math`) · `audio` (`tts_default`) | [bench_templates/index.md](bench_templates/index.md) |
+
+## 추후 확장 (구현 예정)
+
+- **학습 (`D4 Training`) 실측 체계**: `micro_train_lora` 골격을 실제 학습 실험·허브 파이프라인으로 확장
+- **추가 모달리티 템플릿**: `video`, `3d`, `vla` 기본 파이프라인 및 공통 실행 러너 연동
+- **추가 실행 환경 (`runtimes/`)**: `SGLang`, `Strata`, `Unsloth` 등 모델 횡단 런타임 가이드 추가
 
 ## 빠른 실행 (로컬 CPU)
 

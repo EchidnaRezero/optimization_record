@@ -1,6 +1,6 @@
 # vLLM — Runtime Guide & Bottleneck Map
 
-> 관련 기법 풀: [techniques/catalog.json](../../techniques/catalog.json) · 주요 벤치마크 템플릿: [llm_caption_json](../../bench_templates/lm/llm_caption_json/benchmark.json) · [llm_math26](../../bench_templates/lm/llm_math26/benchmark.json)
+> 관련 기법 풀: [techniques/catalog.json](../../techniques/catalog.json) · 주요 벤치마크 템플릿: [llm_caption_json](../../bench_templates/lm/llm_caption_json/benchmark.json) · [math](../../bench_templates/lm/math/benchmark.json)
 
 ## 0. `D1~D6` 구조 · 병목 · 커스텀 포인트
 

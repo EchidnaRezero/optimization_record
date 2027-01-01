@@ -9,11 +9,24 @@
 | Kind | `baseline` |
 | Model | `math26_rollup` (`multi-family/math26-summary`) · family `multi` |
 | GPU | Multi-Family Summary (Reference) |
-| Benchmark | `llm_math26` (`D6` · `inference`) (primary: `conc8_tok_per_s`, `higher_is_better`) |
+| Benchmark | `math` (`D6` · `inference`) (primary: `score_pct`, `higher_is_better`) |
 | Date | 2026-12 |
 | Note | 2026-12-21 cross-family math26/IMO/Putnam summary reports and external deedy IMO grades |
 
-## Results
+## Included Records
 
-| Run | Weights | Runtime | Diagnostic View (`D1~D6`) | `conc8_tok_per_s` | Δ vs Ref | Peak VRAM (GiB) | Quality | Status / Outcome | Note |
-| --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | --- |
+| Path |
+| --- |
+| [`deedy_imo2026/REPORT.md`](deedy_imo2026/REPORT.md) |
+| [`deedy_imo2026/grades/problem-01.json`](deedy_imo2026/grades/problem-01.json) |
+| [`deedy_imo2026/grades/problem-02.json`](deedy_imo2026/grades/problem-02.json) |
+| [`deedy_imo2026/grades/problem-03.json`](deedy_imo2026/grades/problem-03.json) |
+| [`deedy_imo2026/grades/problem-04.json`](deedy_imo2026/grades/problem-04.json) |
+| [`deedy_imo2026/grades/problem-05.json`](deedy_imo2026/grades/problem-05.json) |
+| [`deedy_imo2026/grades/problem-06.json`](deedy_imo2026/grades/problem-06.json) |
+| [`docs/BENCHMARK_MASTER_2026-12-21.md`](docs/BENCHMARK_MASTER_2026-12-21.md) |
+| [`docs/DETAILS_2026-12-21.md`](docs/DETAILS_2026-12-21.md) |
+| [`docs/plan_2026-12-21.json`](docs/plan_2026-12-21.json) |
+| [`imo_2026_benchmark.md`](imo_2026_benchmark.md) |
+| [`items_2026.json`](items_2026.json) |
+| [`upper_bound_summary.md`](upper_bound_summary.md) |

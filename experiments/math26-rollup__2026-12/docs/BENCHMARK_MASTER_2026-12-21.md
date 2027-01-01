@@ -481,7 +481,7 @@ Astra와 Neon에서 확인된 최저 추론 수준은 각각 `low`와 `Low`다. 
 | 자료 | 파일 |
 |---|---|
 | 실험 세부 조건 | [DETAILS_2026-12-21.md](DETAILS_2026-12-21.md) |
-| 수학 26문항 원문 | [math_26_manifest.json](../../../bench_templates/lm/llm_math26/items.json) |
+| 수학 26문항 원문 | [math_26_manifest.json](../items_2026.json) |
 | IMO 종합 벤치마크 | [imo_2026_benchmark.md](../imo_2026_benchmark.md) |
 | 프론티어 A/B 종합 기록 | [frontier_ab_control_summary.md](../upper_bound_summary.md) |
 | Astra 독립 감사 및 Session ID | [audit_astra_offline_logs.md](../../gpt__codex-math26__2026-12/audit_astra_offline_logs.md) |

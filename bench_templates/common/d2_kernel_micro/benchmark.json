@@ -6,7 +6,10 @@
   "level": "D2",
   "modality": "common",
   "mode": "inference",
-  "stages": ["warmup", "kernel"],
+  "stages": [
+    "warmup",
+    "kernel"
+  ],
   "primary_metric": {
     "key": "repeat_ms",
     "direction": "lower_is_better"
@@ -34,5 +37,6 @@
     "warmup_runs": 1,
     "repeat_runs": 3
   },
-  "note": "Common D2 kernel microbenchmark template (time, VRAM/RAM, NVML probes, rel_l2)"
+  "note": "Common D2 kernel microbenchmark template (time, VRAM/RAM, NVML probes, rel_l2)",
+  "script_ref": "../scripts/bench_runner.py"
 }

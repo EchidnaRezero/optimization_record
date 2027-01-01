@@ -4,22 +4,22 @@
 
 - **Family**: `muse`
 - **Model IDs**: `meta-models/Muse-Glimmer-1.5-30B`
-- **Recipes**: —
+- **Recipes**: [`rtx_pro_6000_vllm_bf16.sh`](recipes/rtx_pro_6000_vllm_bf16.sh)
 
 ## Current Champions (Baseline per GPU × Benchmark)
 
-| GPU | Benchmark | Champion Run | Weights | Runtime | Diagnostic View (`D1~D6`) | Primary Metric | Peak VRAM (GiB) | Quality | Recipe | Report |
-| --- | --- | --- | --- | --- | --- | ---: | ---: | --- | --- | --- |
-| NVIDIA RTX PRO 6000 Blackwell 96GB | `llm_math26` | `r01_muse_bf16` | `bf16 / safetensors` | [`vllm`](../../runtimes/vllm/overview.md) | — | `conc8_tok_per_s=177.3` | 77.96 | `pass` | — | [report](../../experiments/muse-glimmer-15-30b__vllm-math26__2026-12/report.md) |
+| GPU | Benchmark | Champion Run | Weights | Runtime | Primary Metric | Template Metrics | Peak VRAM (GiB) | Quality | Recipe | Report |
+| --- | --- | --- | --- | --- | ---: | --- | ---: | --- | --- | --- |
+| NVIDIA RTX PRO 6000 Blackwell 96GB | `math` | `r01_muse_bf16` | `bf16 / safetensors` | [`vllm`](../../runtimes/vllm/overview.md) | `score_pct=91.76` | `perfect_count=23`, `completion_tokens=637290`, `conc8_tok_per_s=177.3` | 77.96 | `pass` | [`rtx_pro_6000_vllm_bf16.sh`](../../models/muse_glimmer_15_30b/recipes/rtx_pro_6000_vllm_bf16.sh) | [report](../../experiments/muse-glimmer-15-30b__vllm-math26__2026-12/report.md) |
 
 ## By Quantization (`weights.quant`)
 
 | GPU | Benchmark | Quant | Format | Checkpoint | Best Run | Primary Metric | Peak VRAM (GiB) | Report |
 | --- | --- | --- | --- | --- | --- | ---: | ---: | --- |
-| NVIDIA RTX PRO 6000 Blackwell 96GB | `llm_math26` | `bf16` | `safetensors` | `meta-models/Muse-Glimmer-1.5-30B` | `r01_muse_bf16` (`baseline`) | `conc8_tok_per_s=177.3` | 77.96 | [report](../../experiments/muse-glimmer-15-30b__vllm-math26__2026-12/report.md) |
+| NVIDIA RTX PRO 6000 Blackwell 96GB | `math` | `bf16` | `safetensors` | `meta-models/Muse-Glimmer-1.5-30B` | `r01_muse_bf16` (`baseline`) | `score_pct=91.76` | 77.96 | [report](../../experiments/muse-glimmer-15-30b__vllm-math26__2026-12/report.md) |
 
 ## Baseline / Champion History
 
 | GPU | Benchmark | Event | Experiment / Run | Weights | Primary Metric | Peak VRAM (GiB) | Note | Report |
 | --- | --- | --- | --- | --- | ---: | ---: | --- | --- |
-| NVIDIA RTX PRO 6000 Blackwell 96GB | `llm_math26` | `baseline` | `muse-glimmer-15-30b__vllm-math26__2026-12` / `r01_muse_bf16` | `bf16 / safetensors` | `conc8_tok_per_s=177.3` | 77.96 | conc=8 177.3 tok/s; math26 167/182 (91.76%, length_cutoff noted) | [report](../../experiments/muse-glimmer-15-30b__vllm-math26__2026-12/report.md) |
+| NVIDIA RTX PRO 6000 Blackwell 96GB | `math` | `baseline` | `muse-glimmer-15-30b__vllm-math26__2026-12` / `r01_muse_bf16` | `bf16 / safetensors` | `score_pct=91.76` | 77.96 | conc=8 177.3 tok/s; math26 167/182 (91.76%, length_cutoff noted) | [report](../../experiments/muse-glimmer-15-30b__vllm-math26__2026-12/report.md) |

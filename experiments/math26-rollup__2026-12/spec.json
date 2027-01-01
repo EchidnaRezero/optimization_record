@@ -4,7 +4,7 @@
   "model_key": "math26_rollup",
   "model_id": "multi-family/math26-summary",
   "gpu": "Multi-Family Summary (Reference)",
-  "benchmark_id": "llm_math26",
+  "benchmark_id": "math",
   "family": "multi",
   "date": "2026-12",
   "champion_ref": null,
@@ -17,7 +17,8 @@
     "upper_bound_summary.md",
     "docs/*",
     "deedy_imo2026/*",
-    "deedy_imo2026/grades/*"
+    "deedy_imo2026/grades/*",
+    "items_2026.json"
   ],
   "note": "2026-12-21 cross-family math26/IMO/Putnam summary reports and external deedy IMO grades"
 }

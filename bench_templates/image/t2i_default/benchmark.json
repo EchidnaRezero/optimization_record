@@ -7,7 +7,12 @@
   "modality": "image",
   "mode": "inference",
   "extends": "d4_diffusion_step",
-  "stages": ["load", "encode", "denoise", "decode"],
+  "stages": [
+    "load",
+    "encode",
+    "denoise",
+    "decode"
+  ],
   "primary_metric": {
     "key": "s_per_img",
     "direction": "lower_is_better"
@@ -31,7 +36,13 @@
     "required": true,
     "artifact_kind": "image",
     "compare_against": "baseline",
-    "tags": ["grain", "artifact_edge", "text_garbled", "color_shift", "collapse"]
+    "tags": [
+      "grain",
+      "artifact_edge",
+      "text_garbled",
+      "color_shift",
+      "collapse"
+    ]
   },
   "inputs": {
     "seed": 42,
@@ -39,5 +50,6 @@
     "warmup_runs": 1,
     "repeat_runs": 3
   },
-  "note": "Image D5 single-task T2I baseline template (TE -> DiT -> VAE)"
+  "note": "Image D5 single-task T2I baseline template (TE -> DiT -> VAE)",
+  "script_ref": "../../common/scripts/bench_runner.py"
 }

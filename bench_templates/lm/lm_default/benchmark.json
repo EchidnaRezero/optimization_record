@@ -7,7 +7,11 @@
   "modality": "lm",
   "mode": "inference",
   "extends": "d4_ar_step",
-  "stages": ["load", "prefill", "decode"],
+  "stages": [
+    "load",
+    "prefill",
+    "decode"
+  ],
   "primary_metric": {
     "key": "tok_per_s",
     "direction": "higher_is_better"
@@ -37,5 +41,6 @@
     "warmup_runs": 1,
     "repeat_runs": 3
   },
-  "note": "LM D5 single-request baseline template (load -> prefill -> decode)"
+  "note": "LM D5 single-request baseline template (load -> prefill -> decode)",
+  "script_ref": "../../common/scripts/bench_runner.py"
 }

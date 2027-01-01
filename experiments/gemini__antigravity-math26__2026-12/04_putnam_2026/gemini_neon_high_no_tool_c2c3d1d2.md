@@ -4,7 +4,7 @@ Here are complete and rigorous proofs for all four problems (C2, C3, D1, D2).
 
 ## Problem C2
 
-*(Problem statement omitted; see `bench_templates/lm/llm_math26/items.json`.)*
+*(Problem statement omitted; see `experiments/math26-rollup__2026-12/items_2026.json`.)*
 
 ### Proof
 
@@ -51,7 +51,7 @@ $$\sin(e^{r_1 x}) < \sin(e^{r_2 x}) < \cdots < \sin(e^{r_n x}). \qquad \blacksqu
 
 ## Problem C3
 
-*(Problem statement omitted; see `bench_templates/lm/llm_math26/items.json`.)*
+*(Problem statement omitted; see `experiments/math26-rollup__2026-12/items_2026.json`.)*
 
 ### Proof
 
@@ -119,7 +119,7 @@ Therefore at least one of these three integers is at least $2n/3$, and hence at 
 
 ## Problem D1
 
-*(Problem statement omitted; see `bench_templates/lm/llm_math26/items.json`.)*
+*(Problem statement omitted; see `experiments/math26-rollup__2026-12/items_2026.json`.)*
 
 **Answer.** The series converges and its sum is $1$.
 
@@ -152,7 +152,7 @@ $$\sum_{i=1}^\infty s_i s_{i+1}^2 = \lim_{N \to \infty} (1 - s_{N+1}) = 1. \qqua
 
 ## Problem D2
 
-*(Problem statement omitted; see `bench_templates/lm/llm_math26/items.json`.)*
+*(Problem statement omitted; see `experiments/math26-rollup__2026-12/items_2026.json`.)*
 
 ### Proof
 

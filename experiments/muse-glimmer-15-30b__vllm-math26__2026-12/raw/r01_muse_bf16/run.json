@@ -2,7 +2,7 @@
   "run_id": "r01_muse_bf16",
   "model_key": "muse_glimmer_15_30b",
   "gpu": "NVIDIA RTX PRO 6000 Blackwell 96GB",
-  "benchmark_id": "llm_math26",
+  "benchmark_id": "math",
   "runtime": {
     "name": "vllm",
     "version": "0.36.0rc1.dev479+g25da15496",
@@ -19,6 +19,8 @@
   "techniques": [],
   "applied_depths": {},
   "metrics": {
+    "score_pct": 91.76,
+    "perfect_count": 23,
     "conc8_tok_per_s": 177.3,
     "tok_per_s": 25.0,
     "peak_vram_gib": 77.96,
@@ -41,7 +43,7 @@
     }
   },
   "baseline_run_id": null,
-  "recipe_file": null,
+  "recipe_file": "models/muse_glimmer_15_30b/recipes/rtx_pro_6000_vllm_bf16.sh",
   "options": {
     "max_model_len": 131072,
     "max_num_seqs": 8,

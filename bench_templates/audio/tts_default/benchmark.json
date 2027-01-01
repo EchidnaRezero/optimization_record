@@ -6,7 +6,11 @@
   "level": "D5",
   "modality": "audio",
   "mode": "inference",
-  "stages": ["load", "generate", "codec_decode"],
+  "stages": [
+    "load",
+    "generate",
+    "codec_decode"
+  ],
   "primary_metric": {
     "key": "rtf",
     "direction": "lower_is_better"
@@ -34,5 +38,6 @@
     "warmup_runs": 1,
     "repeat_runs": 3
   },
-  "note": "Audio D5 single-utterance TTS baseline template (load -> generate -> codec)"
+  "note": "Audio D5 single-utterance TTS baseline template (load -> generate -> codec)",
+  "script_ref": "../../common/scripts/bench_runner.py"
 }

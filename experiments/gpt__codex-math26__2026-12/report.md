@@ -9,11 +9,39 @@
 | Kind | `baseline` |
 | Model | `gpt_ceiling` (`openai/gpt-astra-terra-luna`) · family `gpt` |
 | GPU | External API (Codex CLI) |
-| Benchmark | `llm_math26` (`D6` · `inference`) (primary: `conc8_tok_per_s`, `higher_is_better`) |
+| Benchmark | `math` (`D6` · `inference`) (primary: `score_pct`, `higher_is_better`) |
 | Date | 2026-12 |
 | Note | GPT (Codex CLI) IMO/Putnam upper-bound runs, Astra grading reports, and offline audit |
 
-## Results
+## Included Records
 
-| Run | Weights | Runtime | Diagnostic View (`D1~D6`) | `conc8_tok_per_s` | Δ vs Ref | Peak VRAM (GiB) | Quality | Status / Outcome | Note |
-| --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | --- |
+| Path |
+| --- |
+| [`03_imo_2026/codex_astra_high_single_imo6.md`](03_imo_2026/codex_astra_high_single_imo6.md) |
+| [`03_imo_2026/codex_astra_low_no_tool_p145.md`](03_imo_2026/codex_astra_low_no_tool_p145.md) |
+| [`03_imo_2026/codex_astra_low_no_tool_p236.md`](03_imo_2026/codex_astra_low_no_tool_p236.md) |
+| [`03_imo_2026/codex_astra_low_single_imo6.md`](03_imo_2026/codex_astra_low_single_imo6.md) |
+| [`03_imo_2026/codex_astra_no_tool_p236.md`](03_imo_2026/codex_astra_no_tool_p236.md) |
+| [`03_imo_2026/codex_astra_numerical_p236.md`](03_imo_2026/codex_astra_numerical_p236.md) |
+| [`03_imo_2026/codex_luna_max_numerical_p236.md`](03_imo_2026/codex_luna_max_numerical_p236.md) |
+| [`03_imo_2026/codex_luna_no_tool_p236.md`](03_imo_2026/codex_luna_no_tool_p236.md) |
+| [`03_imo_2026/codex_luna_numerical_p236.md`](03_imo_2026/codex_luna_numerical_p236.md) |
+| [`03_imo_2026/codex_terra_no_tool_p236.md`](03_imo_2026/codex_terra_no_tool_p236.md) |
+| [`03_imo_2026/codex_terra_numerical_p236.md`](03_imo_2026/codex_terra_numerical_p236.md) |
+| [`03_imo_2026/codex_terra_ultra_no_tool_p236.md`](03_imo_2026/codex_terra_ultra_no_tool_p236.md) |
+| [`03_imo_2026/codex_terra_ultra_numerical_p236.md`](03_imo_2026/codex_terra_ultra_numerical_p236.md) |
+| [`03_imo_2026/grade_codex_astra_ab_p236.md`](03_imo_2026/grade_codex_astra_ab_p236.md) |
+| [`03_imo_2026/grade_imo2026_astra_vs_neon_low.md`](03_imo_2026/grade_imo2026_astra_vs_neon_low.md) |
+| [`03_imo_2026/grade_imo2026_helium_terra_luna.md`](03_imo_2026/grade_imo2026_helium_terra_luna.md) |
+| [`04_putnam_2026/codex_astra_high_no_tool_b2.md`](04_putnam_2026/codex_astra_high_no_tool_b2.md) |
+| [`04_putnam_2026/codex_astra_low_no_tool_a1a2b1b2c1.md`](04_putnam_2026/codex_astra_low_no_tool_a1a2b1b2c1.md) |
+| [`04_putnam_2026/codex_astra_low_no_tool_a3b3d3.md`](04_putnam_2026/codex_astra_low_no_tool_a3b3d3.md) |
+| [`04_putnam_2026/codex_astra_low_no_tool_c2c3d1d2.md`](04_putnam_2026/codex_astra_low_no_tool_c2c3d1d2.md) |
+| [`04_putnam_2026/codex_astra_low_single_putnam12.md`](04_putnam_2026/codex_astra_low_single_putnam12.md) |
+| [`04_putnam_2026/codex_astra_no_tool_a1a2b1b2c1.md`](04_putnam_2026/codex_astra_no_tool_a1a2b1b2c1.md) |
+| [`04_putnam_2026/codex_astra_no_tool_a3b3d3.md`](04_putnam_2026/codex_astra_no_tool_a3b3d3.md) |
+| [`04_putnam_2026/codex_astra_no_tool_c2c3d1d2.md`](04_putnam_2026/codex_astra_no_tool_c2c3d1d2.md) |
+| [`04_putnam_2026/grade_putnam2026_astra_vs_neon.md`](04_putnam_2026/grade_putnam2026_astra_vs_neon.md) |
+| [`04_putnam_2026/grade_putnam2026_astra_vs_neon_low.md`](04_putnam_2026/grade_putnam2026_astra_vs_neon_low.md) |
+| [`audit_astra_offline_logs.md`](audit_astra_offline_logs.md) |
+| [`kmo_2025_2nd_high_p5_p8_gpt63astra_en.md`](kmo_2025_2nd_high_p5_p8_gpt63astra_en.md) |

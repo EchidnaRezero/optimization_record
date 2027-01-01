@@ -23,10 +23,10 @@
 
 ### Additional Metrics
 
-| Run | `mean_request_s` | `median_request_s` | `model_weights_gib` | `kv_cache_gib` | `sample_count` | `kv_cache_tokens` | `max_concurrency_1m` |
+| Run | `mean_request_s` | `kv_cache_gib` | `median_request_s` | `model_weights_gib` | `sample_count` | `kv_cache_tokens` | `max_concurrency_1m` |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `r01_vllm_nvfp4` | 28.81 | 26.13 | 36.51 | 46.39 | 11 | — | — |
-| `r02_vllm_bf16_g4` | — | — | — | 18.61 | — | 3143707 | 3 |
+| `r01_vllm_nvfp4` | 28.81 | 46.39 | 26.13 | 36.51 | 11 | — | — |
+| `r02_vllm_bf16_g4` | — | 18.61 | — | — | — | 3143707 | 3 |
 
 ## Stage Checkpoints (ms / Peak VRAM GiB)
 

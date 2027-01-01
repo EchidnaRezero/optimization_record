@@ -6,7 +6,10 @@
   "level": "D4",
   "modality": "common",
   "mode": "inference",
-  "stages": ["encode", "denoise_step"],
+  "stages": [
+    "encode",
+    "denoise_step"
+  ],
   "primary_metric": {
     "key": "s_per_fwd",
     "direction": "lower_is_better"
@@ -34,5 +37,6 @@
     "warmup_runs": 1,
     "repeat_runs": 3
   },
-  "note": "Common D4 Diffusion/Flow Matching single-step template (shared by image/video/3D)"
+  "note": "Common D4 Diffusion/Flow Matching single-step template (shared by image/video/3D)",
+  "script_ref": "../scripts/bench_runner.py"
 }

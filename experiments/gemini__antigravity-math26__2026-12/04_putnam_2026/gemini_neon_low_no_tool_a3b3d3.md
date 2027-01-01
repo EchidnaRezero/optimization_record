@@ -4,7 +4,7 @@ Here are complete, rigorous proofs for all three problems (A3, B3, and D3).
 
 ### Problem A3
 
-*(Problem statement omitted; see `bench_templates/lm/llm_math26/items.json`.)*
+*(Problem statement omitted; see `experiments/math26-rollup__2026-12/items_2026.json`.)*
 
 **Proof.**
 We construct a probability density $p\colon [0, \infty) \to (0, \infty)$ such that
@@ -47,7 +47,7 @@ Dividing by $3$ gives $\int_0^\infty f(x)e^{-x}\,dx \leq \frac{1}{3}$. $\blacksq
 
 ### Problem B3
 
-*(Problem statement omitted; see `bench_templates/lm/llm_math26/items.json`.)*
+*(Problem statement omitted; see `experiments/math26-rollup__2026-12/items_2026.json`.)*
 
 **Proof.**
 Suppose for the sake of contradiction that $|S| \geq 4$ for every $S \in F$.
@@ -80,7 +80,7 @@ a contradiction since $n > 0$ and $\frac{1}{4} < \frac{4}{9}$. Therefore, some s
 
 ### Problem D3
 
-*(Problem statement omitted; see `bench_templates/lm/llm_math26/items.json`.)*
+*(Problem statement omitted; see `experiments/math26-rollup__2026-12/items_2026.json`.)*
 
 **Proof.**
 Since every arrow goes from a larger label to a smaller label, the game is finite and acyclic, so every space $k \in \{1, \dots, n\}$ is uniquely classified as either a $P$-position (the player to move loses, i.e., the second player has a winning strategy from $k$) or an $N$-position (the first player has a winning strategy from $k$). Specifically:

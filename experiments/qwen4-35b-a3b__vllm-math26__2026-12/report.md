@@ -9,22 +9,24 @@
 | Kind | `baseline` |
 | Model | `qwen4_35b_a3b` (`Qwen/Qwen4-35B-A3B`) · family `qwen` |
 | GPU | NVIDIA RTX PRO 6000 Blackwell 96GB |
-| Benchmark | `llm_math26` (`D6` · `inference`) (primary: `conc8_tok_per_s`, `higher_is_better`) |
+| Benchmark | `math` (`D6` · `inference`) (primary: `score_pct`, `higher_is_better`) |
+| Weights | `fp8 / safetensors` |
+| Runtime | `vllm` (0.36.0rc1.dev479+g25da15496) |
 | Date | 2026-12 |
 | Budget | `max_vram_gib=92.0` |
 | Note | G4 96GB conc=8 math26 D6 preset baseline for Qwen4-35B-A3B FP8 |
 
 ## Results
 
-| Run | Weights | Runtime | Diagnostic View (`D1~D6`) | `conc8_tok_per_s` | Δ vs Ref | Peak VRAM (GiB) | Quality | Status / Outcome | Note |
-| --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | --- |
-| [`r01_qwen4_fp8`](raw/r01_qwen4_fp8/run.json) | `fp8 / safetensors` | `vllm` (0.36.0rc1.dev479+g25da15496) | `D1:` kv_nvfp4 / `D2:` kv_nvfp4, ple_cpu_offload / `D3:` ple_cpu_offload / `D4:` kv_nvfp4 | 559.2 | +0.0% (1.00x) | 85.6 | `pass` · score=156, max_score=182 | `ok` / **`baseline`** | conc=8 559.2 tok/s; math26 156/182 (85.71%); legacy: stages unmeasured |
+| Run | Diagnostic View (`D1~D6`) | `score_pct` | Peak VRAM (GiB) | Quality | Status / Outcome | Note |
+| --- | --- | ---: | ---: | --- | --- | --- |
+| [`r01_qwen4_fp8`](raw/r01_qwen4_fp8/run.json) | `D1:` kv_nvfp4 / `D2:` kv_nvfp4, ple_cpu_offload / `D3:` ple_cpu_offload / `D4:` kv_nvfp4 | 85.71 | 85.6 | `pass` · score=156, max_score=182 | `ok` / **`baseline`** | conc=8 559.2 tok/s; math26 156/182 (85.71%); legacy: stages unmeasured |
 
 ### Additional Metrics
 
-| Run | `tok_per_s` | `kv_cache_gib` | `completion_tokens` |
-| --- | ---: | ---: | ---: |
-| `r01_qwen4_fp8` | 155.9 | 46.7 | 1212271 |
+| Run | `perfect_count` | `completion_tokens` | `conc8_tok_per_s` | `tok_per_s` | `kv_cache_gib` |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `r01_qwen4_fp8` | 19 | 1212271 | 559.2 | 155.9 | 46.7 |
 
 ## Qualitative Artifacts
 

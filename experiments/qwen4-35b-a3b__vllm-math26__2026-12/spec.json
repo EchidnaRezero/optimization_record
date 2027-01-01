@@ -4,7 +4,7 @@
   "model_key": "qwen4_35b_a3b",
   "model_id": "Qwen/Qwen4-35B-A3B",
   "gpu": "NVIDIA RTX PRO 6000 Blackwell 96GB",
-  "benchmark_id": "llm_math26",
+  "benchmark_id": "math",
   "family": "qwen",
   "date": "2026-12",
   "champion_ref": null,

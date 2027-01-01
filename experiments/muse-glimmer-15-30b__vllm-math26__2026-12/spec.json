@@ -4,7 +4,7 @@
   "model_key": "muse_glimmer_15_30b",
   "model_id": "meta-models/Muse-Glimmer-1.5-30B",
   "gpu": "NVIDIA RTX PRO 6000 Blackwell 96GB",
-  "benchmark_id": "llm_math26",
+  "benchmark_id": "math",
   "family": "muse",
   "date": "2026-12",
   "champion_ref": null,

@@ -110,6 +110,17 @@ def render_experiment_report_md(
     if spec.family:
         model_cell += f" · family `{spec.family}`"
 
+    # Hoist constant Weights / Runtime to Setup when identical across all runs
+    weight_cells = [_fmt_weights(r.weights) for _, r in runs]
+    rt_cells = [
+        f"`{r.runtime.name}`" + (f" ({r.runtime.version})" if r.runtime.version else "")
+        for _, r in runs
+    ]
+    non_empty_weights = {w for w in weight_cells if w != "—"}
+    non_empty_rts = {rt for rt in rt_cells if rt != "—"}
+    hoist_weights = len(runs) > 0 and len(non_empty_weights) == 1 and all(w != "—" for w in weight_cells)
+    hoist_rt = len(runs) > 0 and len(non_empty_rts) == 1 and all(rt != "—" for rt in rt_cells)
+
     lines: list[str] = [
         f"# Experiment Report — `{spec.exp_id}`",
         "",
@@ -124,6 +135,10 @@ def render_experiment_report_md(
         f"| GPU | {spec.gpu} |",
         f"| Benchmark | `{spec.benchmark_id}`{bench_meta} (primary: `{pm_key}`, `{pm_dir}`) |",
     ]
+    if hoist_weights:
+        lines.append(f"| Weights | {next(iter(non_empty_weights))} |")
+    if hoist_rt:
+        lines.append(f"| Runtime | {next(iter(non_empty_rts))} |")
     if spec.date:
         lines.append(f"| Date | {spec.date} |")
     if spec.champion_ref:
@@ -141,48 +156,114 @@ def render_experiment_report_md(
     if spec.note:
         lines.append(f"| Note | {spec.note} |")
 
-    lines.extend([
-        "",
-        "## Results",
-        "",
-        f"| Run | Weights | Runtime | Diagnostic View (`D1~D6`) | `{pm_key}` | Δ vs Ref | Peak VRAM (GiB) | Quality | Status / Outcome | Note |",
-        "| --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | --- |",
-    ])
-    for run_path, r in runs:
-        rel_run = run_path.relative_to(exp_path).as_posix()
-        cur_val = r.metrics.get(pm_key)
-        cur_f = float(cur_val) if isinstance(cur_val, (int, float)) else None
-        delta_str = _fmt_delta(cur_f, ref_primary, pm_dir) if r.model_key == spec.model_key else "—"
-        vram_val = r.metrics.get("peak_vram_gib")
-        q_tags = f" ({', '.join(r.quality.tags)})" if r.quality.tags else ""
-        q_extra = ""
-        if r.quality.metrics:
-            q_pairs = [f"{k}={_fmt_num(v)}" for k, v in list(r.quality.metrics.items())[:2]]
-            q_extra = " · " + ", ".join(q_pairs)
-        q_cell = f"`{r.quality.verdict}`{q_tags}{q_extra}"
-        status_cell = f"`{r.status}` / **`{r.outcome}`**"
-        rt_cell = f"`{r.runtime.name}`" + (f" ({r.runtime.version})" if r.runtime.version else "")
-        depths = project_run_depths(r, technique_index)
-        lines.append(
-            f"| [`{r.run_id}`]({rel_run}) | {_fmt_weights(r.weights)} | {rt_cell} | {_fmt_depths(depths)} | "
-            f"{_fmt_num(cur_val)} | {delta_str} | {_fmt_num(vram_val)} | {q_cell} | {status_cell} | {r.note or '—'} |"
+    if not runs:
+        # Document / reference-ceiling experiment without raw/*/run.json telemetry
+        included = sorted(
+            p.relative_to(exp_path).as_posix()
+            for p in exp_path.rglob("*")
+            if p.is_file() and p.name not in {"spec.json", "report.md"}
+        )
+        if included:
+            lines.extend(["", "## Included Records", "", "| Path |", "| --- |"])
+            for rel_f in included:
+                lines.append(f"| [`{rel_f}`]({rel_f}) |")
+    else:
+        projected_list = [project_run_depths(r, technique_index) for _, r in runs]
+        show_weights = bool(non_empty_weights) and not hoist_weights
+        show_rt = bool(non_empty_rts) and not hoist_rt
+        show_depths = any(_fmt_depths(d) != "—" for d in projected_list)
+        show_primary = any(r.metrics.get(pm_key) is not None for _, r in runs)
+        show_delta = show_primary and ref_primary is not None and (len(runs) > 1 or spec.champion_ref is not None)
+        show_vram = any(r.metrics.get("peak_vram_gib") is not None for _, r in runs)
+        show_ram = any(r.metrics.get("peak_ram_gib") is not None for _, r in runs)
+        show_quality = any(
+            r.quality.verdict != "unverified" or bool(r.quality.tags) or bool(r.quality.metrics)
+            for _, r in runs
         )
 
-    extra_keys: list[str] = []
-    seen_k = {pm_key, "peak_vram_gib"}
-    for _, r in runs:
-        for k in r.metrics:
-            if k not in seen_k:
-                seen_k.add(k)
-                extra_keys.append(k)
-    if extra_keys:
-        lines.extend(["", "### Additional Metrics", ""])
-        header = "| Run | " + " | ".join(f"`{k}`" for k in extra_keys) + " |"
-        sep = "| --- | " + " | ".join("---:" for _ in extra_keys) + " |"
-        lines.extend([header, sep])
+        # Build dynamic Results columns (cherry-picked to measured/varying fields only)
+        col_specs: list[tuple[str, str]] = [("Run", "---")]
+        if show_weights:
+            col_specs.append(("Weights", "---"))
+        if show_rt:
+            col_specs.append(("Runtime", "---"))
+        if show_depths:
+            col_specs.append(("Diagnostic View (`D1~D6`)", "---"))
+        if show_primary:
+            col_specs.append((f"`{pm_key}`", "---:"))
+        if show_delta:
+            col_specs.append(("Δ vs Ref", "---:"))
+        if show_vram:
+            col_specs.append(("Peak VRAM (GiB)", "---:"))
+        if show_ram:
+            col_specs.append(("Peak RAM (GiB)", "---:"))
+        if show_quality:
+            col_specs.append(("Quality", "---"))
+        col_specs.append(("Status / Outcome", "---"))
+        col_specs.append(("Note", "---"))
+
+        lines.extend([
+            "",
+            "## Results",
+            "",
+            "| " + " | ".join(h for h, _ in col_specs) + " |",
+            "| " + " | ".join(a for _, a in col_specs) + " |",
+        ])
+
+        for idx, (run_path, r) in enumerate(runs):
+            rel_run = run_path.relative_to(exp_path).as_posix()
+            row: list[str] = [f"[`{r.run_id}`]({rel_run})"]
+            if show_weights:
+                row.append(weight_cells[idx])
+            if show_rt:
+                row.append(rt_cells[idx])
+            if show_depths:
+                row.append(_fmt_depths(projected_list[idx]))
+            if show_primary:
+                cur_val = r.metrics.get(pm_key)
+                row.append(_fmt_num(cur_val))
+                if show_delta:
+                    cur_f = float(cur_val) if isinstance(cur_val, (int, float)) else None
+                    delta_str = _fmt_delta(cur_f, ref_primary, pm_dir) if r.model_key == spec.model_key else "—"
+                    row.append(delta_str)
+            if show_vram:
+                row.append(_fmt_num(r.metrics.get("peak_vram_gib")))
+            if show_ram:
+                row.append(_fmt_num(r.metrics.get("peak_ram_gib")))
+            if show_quality:
+                q_tags = f" ({', '.join(r.quality.tags)})" if r.quality.tags else ""
+                q_extra = ""
+                if r.quality.metrics:
+                    q_pairs = [f"{k}={_fmt_num(v)}" for k, v in list(r.quality.metrics.items())[:2]]
+                    q_extra = " · " + ", ".join(q_pairs)
+                row.append(f"`{r.quality.verdict}`{q_tags}{q_extra}")
+            row.append(f"`{r.status}` / **`{r.outcome}`**")
+            row.append(r.note or "—")
+            lines.append("| " + " | ".join(row) + " |")
+
+        # Additional Metrics ordered by benchmark.quant_metrics first, then remaining measured keys
+        shown_in_main = {pm_key, "peak_vram_gib", "peak_ram_gib"}
+        ordered_candidates: list[str] = []
+        if benchmark:
+            for k in benchmark.quant_metrics:
+                if k not in shown_in_main and k not in ordered_candidates:
+                    ordered_candidates.append(k)
         for _, r in runs:
-            vals = " | ".join(_fmt_num(r.metrics.get(k)) for k in extra_keys)
-            lines.append(f"| `{r.run_id}` | {vals} |")
+            for k in r.metrics:
+                if k not in shown_in_main and k not in ordered_candidates:
+                    ordered_candidates.append(k)
+        extra_keys = [
+            k for k in ordered_candidates
+            if any(r.metrics.get(k) is not None for _, r in runs)
+        ]
+        if extra_keys:
+            lines.extend(["", "### Additional Metrics", ""])
+            header = "| Run | " + " | ".join(f"`{k}`" for k in extra_keys) + " |"
+            sep = "| --- | " + " | ".join("---:" for _ in extra_keys) + " |"
+            lines.extend([header, sep])
+            for _, r in runs:
+                vals = " | ".join(_fmt_num(r.metrics.get(k)) for k in extra_keys)
+                lines.append(f"| `{r.run_id}` | {vals} |")
 
     stage_names: list[str] = []
     if benchmark:

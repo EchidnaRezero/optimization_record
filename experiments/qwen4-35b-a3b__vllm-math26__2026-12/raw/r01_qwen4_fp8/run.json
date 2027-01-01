@@ -2,7 +2,7 @@
   "run_id": "r01_qwen4_fp8",
   "model_key": "qwen4_35b_a3b",
   "gpu": "NVIDIA RTX PRO 6000 Blackwell 96GB",
-  "benchmark_id": "llm_math26",
+  "benchmark_id": "math",
   "runtime": {
     "name": "vllm",
     "version": "0.36.0rc1.dev479+g25da15496",
@@ -22,6 +22,8 @@
   ],
   "applied_depths": {},
   "metrics": {
+    "score_pct": 85.71,
+    "perfect_count": 19,
     "conc8_tok_per_s": 559.2,
     "tok_per_s": 155.9,
     "peak_vram_gib": 85.6,

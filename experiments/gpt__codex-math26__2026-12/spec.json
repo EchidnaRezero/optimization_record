@@ -4,7 +4,7 @@
   "model_key": "gpt_ceiling",
   "model_id": "openai/gpt-astra-terra-luna",
   "gpu": "External API (Codex CLI)",
-  "benchmark_id": "llm_math26",
+  "benchmark_id": "math",
   "family": "gpt",
   "date": "2026-12",
   "champion_ref": null,

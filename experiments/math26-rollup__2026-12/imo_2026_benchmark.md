@@ -565,7 +565,7 @@ P3에서는 수치 탐색 이후 일반적인 증명으로 연결된 사례가 �
 
 | 자료 | 파일 |
 |---|---|
-| IMO 2026 문제 원문 포함 Manifest | [math_26_manifest.json](../../bench_templates/lm/llm_math26/items.json) |
+| IMO 2026 문제 원문 포함 Manifest | [math_26_manifest.json](items_2026.json) |
 | 실험 세부 조건 | [DETAILS_2026-12-21.md](docs/DETAILS_2026-12-21.md) |
 | Frontier A/B 실행 및 채점 종합 기록 | [frontier_ab_control_summary.md](upper_bound_summary.md) |
 

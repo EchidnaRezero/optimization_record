@@ -84,13 +84,34 @@ def _fmt_runtime_link(runtime_name: str, available_runtimes: set[str], *, prefix
     return f"`{runtime_name}`"
 
 
+def _fmt_secondary_metrics(
+    metrics: dict[str, Any],
+    *,
+    primary_key: str,
+    template_keys: list[str] | None = None,
+    limit: int = 3,
+) -> str:
+    skip = {primary_key, "peak_vram_gib", "peak_ram_gib"}
+    ordered: list[str] = []
+    for k in template_keys or []:
+        if k not in skip and k not in ordered:
+            ordered.append(k)
+    for k in metrics:
+        if k not in skip and k not in ordered:
+            ordered.append(k)
+    pairs = [f"`{k}={_fmt_num(metrics[k])}`" for k in ordered if metrics.get(k) is not None][:limit]
+    return ", ".join(pairs) if pairs else "—"
+
+
 def _render_model_summary_md(
     model_key: str,
     state: dict[str, Any],
     *,
     available_runtimes: set[str] | None = None,
+    benchmarks: dict[str, BenchmarkSpec] | None = None,
 ) -> str:
     rt_set = available_runtimes or set()
+    bm_map = benchmarks or {}
     family_line = f"- **Family**: `{state['family']}`" if state.get("family") else None
     lines = [
         f"# Model Hub — `{model_key}`",
@@ -106,28 +127,74 @@ def _render_model_summary_md(
         "",
         "## Current Champions (Baseline per GPU × Benchmark)",
         "",
-        "| GPU | Benchmark | Champion Run | Weights | Runtime | Diagnostic View (`D1~D6`) | Primary Metric | Peak VRAM (GiB) | Quality | Recipe | Report |",
-        "| --- | --- | --- | --- | --- | --- | ---: | ---: | --- | --- | --- |",
     ])
     slots: list[dict[str, Any]] = state.get("slots", [])
-    if not slots:
-        lines.append("| — | — | — | — | — | — | — | — | — | — | — |")
-    for slot in slots:
-        champ = slot.get("champion")
-        if not champ:
-            continue
+    champs = [(slot, slot.get("champion")) for slot in slots if slot.get("champion")]
+    show_depths = any(_fmt_depths(c.get("applied_depths", {})) != "—" for _, c in champs)
+    show_ram = any(c.get("metrics", {}).get("peak_ram_gib") is not None for _, c in champs)
+    show_secondary = any(
+        _fmt_secondary_metrics(
+            c.get("metrics", {}),
+            primary_key=s.get("primary_metric", "warm_s"),
+            template_keys=bm_map[s["benchmark_id"]].quant_metrics if s["benchmark_id"] in bm_map else None,
+        ) != "—"
+        for s, c in champs
+    )
+
+    col_specs: list[tuple[str, str]] = [
+        ("GPU", "---"),
+        ("Benchmark", "---"),
+        ("Champion Run", "---"),
+        ("Weights", "---"),
+        ("Runtime", "---"),
+    ]
+    if show_depths:
+        col_specs.append(("Diagnostic View (`D1~D6`)", "---"))
+    col_specs.append(("Primary Metric", "---:"))
+    if show_secondary:
+        col_specs.append(("Template Metrics", "---"))
+    col_specs.append(("Peak VRAM (GiB)", "---:"))
+    if show_ram:
+        col_specs.append(("Peak RAM (GiB)", "---:"))
+    col_specs.extend([("Quality", "---"), ("Recipe", "---"), ("Report", "---")])
+
+    lines.append("| " + " | ".join(h for h, _ in col_specs) + " |")
+    lines.append("| " + " | ".join(a for _, a in col_specs) + " |")
+
+    if not champs:
+        lines.append("| " + " | ".join("—" for _ in col_specs) + " |")
+    for slot, champ in champs:
         pm_key = slot.get("primary_metric", "warm_s")
         pm_val = champ.get("metrics", {}).get(pm_key)
         vram = champ.get("metrics", {}).get("peak_vram_gib")
+        ram = champ.get("metrics", {}).get("peak_ram_gib")
         recipe = champ.get("recipe_file")
         recipe_cell = f"[`{Path(recipe).name}`](../../{recipe})" if recipe else "—"
         rep_link = f"[report](../../experiments/{champ['exp_id']}/report.md)"
-        lines.append(
-            f"| {slot['gpu']} | `{slot['benchmark_id']}` | `{champ['run_id']}` | "
-            f"{_fmt_weights(champ.get('weights'))} | {_fmt_runtime_link(champ['runtime'], rt_set)} | "
-            f"{_fmt_depths(champ.get('applied_depths', {}))} | `{pm_key}={_fmt_num(pm_val)}` | {_fmt_num(vram)} | "
-            f"`{champ['quality_verdict']}` | {recipe_cell} | {rep_link} |"
-        )
+        bm = bm_map.get(slot["benchmark_id"])
+        row = [
+            slot["gpu"],
+            f"`{slot['benchmark_id']}`",
+            f"`{champ['run_id']}`",
+            _fmt_weights(champ.get("weights")),
+            _fmt_runtime_link(champ["runtime"], rt_set),
+        ]
+        if show_depths:
+            row.append(_fmt_depths(champ.get("applied_depths", {})))
+        row.append(f"`{pm_key}={_fmt_num(pm_val)}`")
+        if show_secondary:
+            row.append(
+                _fmt_secondary_metrics(
+                    champ.get("metrics", {}),
+                    primary_key=pm_key,
+                    template_keys=bm.quant_metrics if bm else None,
+                )
+            )
+        row.append(_fmt_num(vram))
+        if show_ram:
+            row.append(_fmt_num(ram))
+        row.extend([f"`{champ['quality_verdict']}`", recipe_cell, rep_link])
+        lines.append("| " + " | ".join(row) + " |")
 
     # By Quantization table
     quant_rows: list[str] = []
@@ -300,22 +367,33 @@ def _render_bench_templates_index_md(bench_root: Path, benchmarks: dict[str, Ben
         "",
         "> Auto-generated by `optrec build` from `bench_templates/**/benchmark.json`. Do not edit manually.",
         "",
-        "| Modality | ID | Level | Mode | Primary Metric | Stages | Template | Note |",
-        "| --- | --- | --- | --- | --- | --- | --- | --- |",
+        "| Modality | ID | Level | Mode | Primary Metric | Stages | Template | Runner / Protocol | Note |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
-    path_by_id: dict[str, str] = {}
+    path_by_id: dict[str, Path] = {}
     for p in sorted(bench_root.rglob("benchmark.json")):
         b = BenchmarkSpec.load(p)
-        path_by_id[b.id] = p.relative_to(bench_root).as_posix()
+        path_by_id[b.id] = p
     ordered = sorted(benchmarks.values(), key=lambda x: (x.modality != "common", x.modality, x.level, x.id))
     if not ordered:
-        lines.append("| — | — | — | — | — | — | — | — |")
+        lines.append("| — | — | — | — | — | — | — | — | — |")
     for b in ordered:
-        rel = path_by_id.get(b.id, f"{b.modality}/{b.id}/benchmark.json")
+        p = path_by_id.get(b.id)
+        rel = p.relative_to(bench_root).as_posix() if p else f"{b.modality}/{b.id}/benchmark.json"
         pm = f"`{b.primary_metric.key}` ({'↓' if b.primary_metric.direction == 'lower_is_better' else '↑'})"
         stages = ", ".join(f"`{s}`" for s in b.stages)
+        refs: list[str] = []
+        if p and b.script_ref:
+            script_target = (p.parent / b.script_ref).resolve()
+            if script_target.is_file():
+                s_rel = script_target.relative_to(bench_root.resolve()).as_posix()
+                refs.append(f"[`{Path(b.script_ref).name}`]({s_rel})")
+        if p and (p.parent / "protocol.md").is_file():
+            p_rel = (p.parent / "protocol.md").relative_to(bench_root).as_posix()
+            refs.append(f"[protocol]({p_rel})")
+        refs_cell = " · ".join(refs) if refs else "—"
         lines.append(
-            f"| `{b.modality}` | `{b.id}` | `{b.level}` | `{b.mode}` | {pm} | {stages} | [benchmark.json]({rel}) | {b.note or '—'} |"
+            f"| `{b.modality}` | `{b.id}` | `{b.level}` | `{b.mode}` | {pm} | {stages} | [benchmark.json]({rel}) | {refs_cell} | {b.note or '—'} |"
         )
     lines.append("")
     return "\n".join(lines)
@@ -523,7 +601,12 @@ def build_repository(repo_root: str | Path, *, only_exp_id: str | None = None) -
             json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
         (m_dir / "summary.md").write_text(
-            _render_model_summary_md(mk, state, available_runtimes=available_runtimes),
+            _render_model_summary_md(
+                mk,
+                state,
+                available_runtimes=available_runtimes,
+                benchmarks=benchmarks,
+            ),
             encoding="utf-8",
         )
 

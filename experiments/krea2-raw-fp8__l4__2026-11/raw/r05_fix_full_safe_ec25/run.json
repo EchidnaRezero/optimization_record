@@ -39,7 +39,7 @@
     }
   },
   "baseline_run_id": "r01_baseline_sdpa",
-  "recipe_file": null,
+  "recipe_file": "models/krea2/recipes/l4_comfyui_fp8_safe_ec25.sh",
   "options": {
     "preset": "fix_full_safe_ec25",
     "seed": 42,

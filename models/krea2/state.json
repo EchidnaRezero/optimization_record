@@ -4,7 +4,9 @@
   "model_ids": [
     "Comfy-Org/Krea-2"
   ],
-  "recipes": [],
+  "recipes": [
+    "models/krea2/recipes/l4_comfyui_fp8_safe_ec25.sh"
+  ],
   "slots": [
     {
       "gpu": "NVIDIA L4 24GB",
@@ -56,7 +58,7 @@
         },
         "quality_verdict": "pass",
         "quality_tags": [],
-        "recipe_file": null,
+        "recipe_file": "models/krea2/recipes/l4_comfyui_fp8_safe_ec25.sh",
         "note": "2.87x speedup vs baseline; L4 practical champion"
       },
       "by_quant": {
@@ -103,7 +105,7 @@
           },
           "quality_verdict": "pass",
           "quality_tags": [],
-          "recipe_file": null,
+          "recipe_file": "models/krea2/recipes/l4_comfyui_fp8_safe_ec25.sh",
           "note": "2.87x speedup vs baseline; L4 practical champion"
         }
       },
@@ -187,7 +189,7 @@
           },
           "quality_verdict": "pass",
           "quality_tags": [],
-          "recipe_file": null,
+          "recipe_file": "models/krea2/recipes/l4_comfyui_fp8_safe_ec25.sh",
           "note": "2.87x speedup vs baseline; L4 practical champion"
         }
       ],
