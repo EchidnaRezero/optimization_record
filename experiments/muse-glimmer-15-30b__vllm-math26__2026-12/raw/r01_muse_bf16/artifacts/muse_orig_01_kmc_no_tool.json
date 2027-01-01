@@ -1,0 +1,252 @@
+{
+  "tag": "muse_orig",
+  "model": "meta-models/Muse-Glimmer-1.5-30B",
+  "exam": "01_kmc",
+  "stage": "no_tool",
+  "seed": 42,
+  "concurrency": 8,
+  "completed": 12,
+  "total": 12,
+  "results": [
+    {
+      "id": "kmc_d1_01",
+      "exam": "01_kmc",
+      "title": "44th KMC 2026 Div 1 #1",
+      "stage": "no_tool",
+      "seed": 42,
+      "seconds": 94.72,
+      "turns": 1,
+      "tool_calls_count": 0,
+      "tool_calls": [],
+      "boxed": "-\\frac{6}{7}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 276,
+        "completion_tokens": 2256,
+        "total_tokens": 2532
+      },
+      "response": "Let $(x,y,z)$ be a point on $C$. Then\n\\[\nx^{2}+y^{2}+z^{2}=1,\\qquad 3x+2y+z=1.\n\\]\nHence\n\\[\n3x+2y = 1-z,\\qquad x^{2}+y^{2}=1-z^{2}.\n\\]\nSince $x^{2}+y^{2}\\ge 0$, we have $z^{2}\\le 1$, so $z\\le 1$.\n\nMoreover,\n\\[\n13(x^{2}+y^{2})-(3x+2y)^{2}=13x^{2}+13y^{2}-9x^{2}-12xy-4y^{2}\n=4x^{2}-12xy+9y^{2}=(2x-3y)^{2}\\ge 0,\n\\]\nso\n\\[\n(3x+2y)^{2}\\le 13(x^{2}+y^{2}).\n\\]\nSubstituting the expressions above gives\n\\[\n(1-z)^{2}\\le 13(1-z^{2}).\n\\]\nThus\n\\[\n0\\le 13(1-z^{2})-(1-z)^{2}=(1-z)\\bigl(13(1+z)-(1-z)\\bigr)\n=(1-z)(12+14z)=2(1-z)(6+7z).\n\\]\nHence $(1-z)(6+7z)\\ge 0$. If $z=1$, then $z\\ge -\\frac67$. If $z<1$, then $1-z>0$, so $6+7z\\ge 0$, i.e. $z\\ge -\\frac67$. Therefore every point of $C$ has $z$-coordinate at least $-\\frac67$.\n\nThis bound is attained at $\\left(\\frac37,\\frac27,-\\frac67\\right)$, since\n\\[\n\\left(\\frac37\\right)^{2}+\\left(\\frac27\\right)^{2}+\\left(-\\frac67\\right)^{2}\n=\\frac{9+4+36}{49}=1,\n\\]\nand\n\\[\n3\\cdot\\frac37+2\\cdot\\frac27-\\frac67=\\frac{9+4-6}{7}=1.\n\\]\nHence the minimum is\n\\[\n\\boxed{-\\frac{6}{7}}\n\\]",
+      "reasoning_len": 5012
+    },
+    {
+      "id": "kmc_d1_02",
+      "exam": "01_kmc",
+      "title": "44th KMC 2026 Div 1 #2",
+      "stage": "no_tool",
+      "seed": 42,
+      "seconds": 387.78,
+      "turns": 1,
+      "tool_calls_count": 0,
+      "tool_calls": [],
+      "boxed": "(3,2,2,3)",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 299,
+        "completion_tokens": 9031,
+        "total_tokens": 9330
+      },
+      "response": "Let $p,q$ be distinct primes and $n,m\\ge 2$ satisfy\n\\[\np^{n}-1\\mid q^{m},\\qquad q^{m}+1\\mid p^{n}(p^{n}-1).\n\\]\n\nA divisor of a prime power is a power of that prime.\nSince $p^{n}-1\\mid q^{m}$ and $p^{n}-1\\ge 2^{2}-1=3>1$,\n\\[\np^{n}-1=q^{k}\n\\]\nfor some integer $k$ with $1\\le k\\le m$.\n\nThen $q^{m}+1\\mid p^{n}q^{k}$. We have $\\gcd(q^{m}+1,q)=1$,\nsince any common divisor divides $(q^{m}+1)-q^{m}=1$; hence\n$\\gcd(q^{m}+1,q^{k})=1$. By Bézout, if $a\\mid bc$ and\n$\\gcd(a,b)=1$ then $a\\mid c$. Thus\n\\[\nq^{m}+1\\mid p^{n}.\n\\]\nHence $q^{m}+1=p^{t}$ for some integer $t$ with $1\\le t\\le n$.\n\nWe have\n\\[\np^{n}=q^{k}+1,\\qquad p^{t}=q^{m}+1.\n\\]\nIf $k<m$, then $q^{m}>q^{k}$, so $p^{t}=q^{m}+1>q^{k}+1=p^{n}$,\nhence $t>n$, contradicting $t\\le n$. Therefore $k=m$,\ni.e. $p^{n}-1=q^{m}$. This proves\n\\[\np^{n}-q^{m}=1.\n\\]\n\nNow solve $p^{n}-q^{m}=1$ with $p,q$ distinct primes, $n,m\\ge 2$.\n\nIf $p$ and $q$ are both odd, $p^{n}-q^{m}$ is even, impossible.\nHence exactly one of $p,q$ is $2$.\n\nCase 1: $p=2$, $q$ odd. Then $2^{n}-1=q^{m}$.\n\nSince $n\\ge 2$, $2^{n}\\equiv 0\\pmod 4$, so $q^{m}\\equiv 3\\pmod 4$.\nIf $m$ were even, $q^{m}$ would be an odd square, hence\n$\\equiv 1\\pmod 4$, impossible. Thus $m$ is odd, so $m\\ge 3$.\n\nFor odd $m$,\n\\[\nq^{m}+1=(q+1)T,\\qquad\nT=q^{m-1}-q^{m-2}+\\cdots -q+1.\n\\]\nHere $T\\mid 2^{n}$, so $T$ is a power of $2$. But $q$ is odd,\nso each term $\\pm q^{i}$ is odd, and $T$ is a sum of $m$\nodd numbers. Since $m$ is odd, $T$ is odd. Hence $T=1$.\n\nBut $T=(q^{m}+1)/(q+1)>1$ because $q^{m}>q$ for $m\\ge 2$.\nContradiction. So no solution in this case.\n\nCase 2: $q=2$, $p$ odd. Then $p^{n}-1=2^{m}$.\n\nWrite\n\\[\np^{n}-1=(p-1)S,\\qquad S=p^{n-1}+\\cdots+p+1.\n\\]\n$S>1$ and $S\\mid 2^{m}$, so $S$ is a power of $2$ greater than $1$,\nhence even. But $S$ is a sum of $n$ odd terms, so $S\\equiv n\\pmod 2$.\nThus $n$ is even. Let $n=2r$.\n\nThen\n\\[\n(p^{r}-1)(p^{r}+1)=2^{m}.\n\\]\nBoth factors are powers of $2$: $p^{r}-1=2^{a}$, $p^{r}+1=2^{b}$\nwith $b>a$. Their difference is $2$:\n\\[\n2^{b}-2^{a}=2,\\qquad 2^{a}\\bigl(2^{\\,b-a}-1\\bigr)=2.\n\\]\nSince $2^{\\,b-a}-1$ is odd, we must have $a=1$ and\n$2^{\\,b-a}-1=1$, so $b=2$. Hence $p^{r}=3$, giving $p=3$, $r=1$.\nThus $n=2$ and $m=a+b=3$.\n\nConversely, $(p,q,n,m)=(3,2,2,3)$ gives $p^{n}-1=8=q^{m}$\nand $q^{m}+1=9\\mid 9\\cdot 8=p^{n}(p^{n}-1)$.\n\nHence the unique quadruple is\n\\[\n\\boxed{(3,2,2,3)}\n\\]",
+      "reasoning_len": 22777
+    },
+    {
+      "id": "kmc_d1_03",
+      "exam": "01_kmc",
+      "title": "44th KMC 2026 Div 1 #3",
+      "stage": "no_tool",
+      "seed": 42,
+      "seconds": 174.22,
+      "turns": 1,
+      "tool_calls_count": 0,
+      "tool_calls": [],
+      "boxed": "A^n = 0",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 272,
+        "completion_tokens": 4098,
+        "total_tokens": 4370
+      },
+      "response": "Since $B$ is diagonalizable over $\\mathbf R$, there is an invertible\nreal matrix $P$ such that\n\\[\nP^{-1}BP = D = \\operatorname{diag}(\\lambda_1,\\dots,\\lambda_n)\n\\]\nfor real numbers $\\lambda_1,\\dots,\\lambda_n$.\nPut $A_1 = P^{-1}AP$. Then\n\\[\nA_1 D - D A_1 = P^{-1}(AB-BA)P = P^{-1}AP = A_1,\n\\]\nand $A_1^n = P^{-1}A^n P$. Hence it suffices to prove the result\nwhen $B$ is diagonal. Rename $A_1$ as $A$ and assume\n$B=\\operatorname{diag}(\\lambda_1,\\dots,\\lambda_n)$.\n\nWrite $A=(a_{ij})$. Then\n\\[\n(AB)_{ij}=a_{ij}\\lambda_j,\\qquad (BA)_{ij}=\\lambda_i a_{ij}.\n\\]\nThe condition $AB-BA=A$ gives for all $i,j$,\n\\[\n(\\lambda_j-\\lambda_i)a_{ij}=a_{ij},\n\\]\ni.e.\n\\[\n(\\lambda_j-\\lambda_i-1)a_{ij}=0.\n\\]\nThus\n\\[\na_{ij}\\ne 0 \\implies \\lambda_j=\\lambda_i+1. \\tag{*}\n\\]\n\nFix $i,j$. By repeated matrix multiplication,\n\\[\n(A^n)_{ij}= \\sum_{k_1,\\dots,k_{n-1}} a_{i k_1} a_{k_1 k_2}\\cdots a_{k_{n-1} j},\n\\]\nthe sum over all $k_1,\\dots,k_{n-1}\\in\\{1,\\dots,n\\}$.\n\nConsider one summand. If it is non-zero, every factor is non-zero.\nBy $(*)$,\n\\[\n\\lambda_{k_1}=\\lambda_i+1,\\quad\n\\lambda_{k_2}=\\lambda_{k_1}+1,\\quad \\dots,\\quad\n\\lambda_j=\\lambda_{k_{n-1}}+1.\n\\]\nHence the $n+1$ numbers\n\\[\n\\lambda_i,\\ \\lambda_{k_1},\\ \\dots,\\ \\lambda_{k_{n-1}},\\ \\lambda_j\n\\]\nare strictly increasing by $1$ at each step. In particular they are\npairwise distinct. Therefore the $n+1$ indices\n\\[\ni,\\ k_1,\\ \\dots,\\ k_{n-1},\\ j\n\\]\nare pairwise distinct, since equal indices would give equal\n$\\lambda$-values. This is impossible, as there are only $n$ possible\nindices.\n\nThus every summand is $0$, so $(A^n)_{ij}=0$ for all $i,j$.\nHence $A^n=0$, and the same holds before conjugation. Therefore\n\\[\n\\boxed{A^n = 0}\n\\]",
+      "reasoning_len": 12365
+    },
+    {
+      "id": "kmc_d1_04",
+      "exam": "01_kmc",
+      "title": "44th KMC 2026 Div 1 #4 (= Div 2 #4)",
+      "stage": "no_tool",
+      "seed": 42,
+      "seconds": 497.28,
+      "turns": 1,
+      "tool_calls_count": 0,
+      "tool_calls": [],
+      "boxed": "\\frac{15\\pi}{64}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 258,
+        "completion_tokens": 11672,
+        "total_tokens": 11930
+      },
+      "response": "Define for $m=3,5$ the map $p_m(r)=r^m$, $r\\ge 0$.\nIt is continuous, strictly increasing, $p_m(0)=0$ and\n$p_m(r)\\to\\infty$. Hence it is a bijection $[0,\\infty)\\to[0,\\infty)$.\nLet $\\rho_m$ be its inverse, the $m$-th root. It is continuous\nand strictly increasing. Let $\\sqrt a=\\rho_2(a)$.\nFor $t\\in\\mathbb R$ put\n\\[\n|t|^{2/3}=\\rho_3(|t|)^2,\\qquad |t|^{2/5}=\\rho_5(|t|)^2,\n\\]\nand\n\\[\n\\varphi(x)=|x|^{2/3},\\qquad \\psi(y)=|y|^{2/5}.\n\\]\nSince $(\\rho_m(a)\\rho_m(b))^m=ab$, $\\rho_m(ab)=\\rho_m(a)\\rho_m(b)$.\nHence $\\varphi,\\psi$ are continuous, even, strictly increasing\non $[0,\\infty)$, $\\varphi(0)=\\psi(0)=0$, $\\varphi(1)=\\psi(1)=1$,\nand\n\\[\n\\varphi(tx)=|t|^{2/3}\\varphi(x),\\qquad \\psi(ty)=|t|^{2/5}\\psi(y).\n\\]\nFor $a\\ge 0$, let $\\alpha=(\\sqrt a)^5$. Then $p_5(\\sqrt a)=\\alpha$,\nso $\\rho_5(\\alpha)=\\sqrt a$ and $\\psi(\\alpha)=a$. By strict\nmonotonicity,\n\\[\n\\psi(y)\\le a \\iff |y|\\le (\\sqrt a)^5=:a^{5/2}.\n\\]\nSimilarly $\\varphi(x)\\le 1\\iff |x|\\le 1$.\n\nLet $f(x,y)=\\varphi(x)+\\psi(y)$ and\n\\[\nU=\\{f<1\\},\\quad E=\\{f\\le 1\\},\\quad C=\\{f=1\\}.\n\\]\n$f$ is continuous, so $U$ is open, $E$ is closed, and\n$\\overline U\\subset E$. If $(x,y)\\in E$ with $f=1$ and\n$0<t<1$, then\n\\[\nf(tx,ty)=t^{2/3}\\varphi(x)+t^{2/5}\\psi(y)<\\varphi(x)+\\psi(y)=1,\n\\]\nso $(tx,ty)\\in U$ and $(tx,ty)\\to(x,y)$. Hence $\\overline U=E$\nand the boundary of $U$ is $C$. Moreover for $(x,y)\\in U$,\n$f(tx,ty)\\le f(x,y)<1$ for $t\\in[0,1]$, so $U$ is star-shaped,\nhence path-connected. Since $\\mathbb R^2\\setminus C=U\\sqcup\\{f>1\\}$\nis a disjoint union of open sets, $U$ is a bounded connected\ncomponent of the complement, i.e. the region enclosed by $C$.\n\nLet $m_2$ be Lebesgue area. For $|x|>1$, the section\n$E_x=\\{y:(x,y)\\in E\\}$ is empty. For $|x|\\le 1$,\n$E_x=\\{y:\\psi(y)\\le 1-\\varphi(x)\\}=[-Y(x),Y(x)]$, where\n\\[\nY(x)=(1-\\varphi(x))^{5/2},\n\\]\ncontinuous and even. By Tonelli,\n\\[\nm_2(E)=\\int_{-1}^1 2Y(x)\\,dx=4\\int_0^1 (1-x^{2/3})^{5/2}\\,dx.\n\\]\nThe section $C_x$ contains at most two points, so $m_2(C)=0$\nand $m_2(U)=m_2(E)$. Thus the area is $4J$ where\n\\[\nJ=\\int_0^1 (1-x^{2/3})^{5/2}\\,dx.\n\\]\n\nPut $\\Psi(u)=(\\sqrt u)^3$ for $u\\ge0$. Then $\\Psi'(u)=\\frac32\\sqrt u$\nfor $u>0$, and $\\rho_3(\\Psi(u))=\\sqrt u$, so\n$(\\Psi(u))^{2/3}=u$. For $0<\\varepsilon<1$, let\n$\\delta=\\varepsilon^{2/3}$. Then $\\Psi$ is a $C^1$ bijection\n$[\\delta,1]\\to[\\varepsilon,1]$, and by change of variables,\n\\[\n\\int_\\varepsilon^1 (1-x^{2/3})^{5/2}\\,dx\n =\\frac32\\int_\\delta^1 u^{1/2}(1-u)^{5/2}\\,du.\n\\]\nLetting $\\varepsilon\\to0^+$ gives, by continuity,\n\\[\nJ=\\frac32\\int_0^1 u^{1/2}(1-u)^{5/2}\\,du.\n\\]\n\nSet $u=\\sin^2\\theta$, $0\\le\\theta\\le\\pi/2$. Then\n$du=2\\sin\\theta\\cos\\theta\\,d\\theta$, and\n$u^{1/2}(1-u)^{5/2}=\\sin\\theta\\cos^5\\theta$. Hence\n\\[\n\\int_0^1 u^{1/2}(1-u)^{5/2}\\,du\n =\\int_0^{\\pi/2}2\\sin^2\\theta\\cos^6\\theta\\,d\\theta.\n\\]\nLet $W_n=\\int_0^{\\pi/2}\\cos^n\\theta\\,d\\theta$.\nIntegration by parts for $n\\ge2$ gives\n\\[\nW_n=(n-1)(W_{n-2}-W_n),\n\\]\nso $W_n=\\frac{n-1}{n}W_{n-2}$. With $W_0=\\pi/2$,\n\\[\nW_2=\\frac\\pi4,\\; W_4=\\frac{3\\pi}{16},\\;\nW_6=\\frac{5\\pi}{32},\\; W_8=\\frac{35\\pi}{256}.\n\\]\nSince $\\sin^2\\theta=1-\\cos^2\\theta$,\n\\[\n\\int_0^{\\pi/2}\\sin^2\\theta\\cos^6\\theta\\,d\\theta=W_6-W_8\n =\\frac{5\\pi}{256}.\n\\]\nThus $\\int_0^1 u^{1/2}(1-u)^{5/2}du=5\\pi/128$,\n$J=\\frac32\\cdot\\frac{5\\pi}{128}=\\frac{15\\pi}{256}$,\nand the area is $4J$.\n\n\\[\n\\boxed{\\frac{15\\pi}{64}}\n\\]",
+      "reasoning_len": 31181
+    },
+    {
+      "id": "kmc_d1_05",
+      "exam": "01_kmc",
+      "title": "44th KMC 2026 Div 1 #5",
+      "stage": "no_tool",
+      "seed": 42,
+      "seconds": 530.37,
+      "turns": 1,
+      "tool_calls_count": 0,
+      "tool_calls": [],
+      "boxed": "n!",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 293,
+        "completion_tokens": 12474,
+        "total_tokens": 12767
+      },
+      "response": "Let $e_1,\\dots ,e_n$ be the standard basis. Then\n$$\nS=\\{e_i+e_j : 1\\le i<j\\le n\\}.\n$$\nAssume $T(S)=S$ for a linear map $T:\\mathbb R^n\\to\\mathbb R^n$.\nPut $x_i=T(e_i)$. Then for $i<j$,\n$$\nT(e_i+e_j)=x_i+x_j\\in S.\n$$\nWrite $a_{i,k}$ for the $k$-th coordinate of $x_i$. Then for $i<j$,\n$a_{i,k}+a_{j,k}\\in\\{0,1\\}$ for every $k$, and exactly two $k$ give $1$.\n\nLemma. Let $n\\ge 4$ and $b_1,\\dots ,b_n\\in\\mathbb R$ with\n$b_i+b_j\\in\\{0,1\\}$ for $i\\ne j$. Then either\n\n(i) all $b_i\\in\\{0,1\\}$ and at most one equals $1$;\n\n(ii) all $b_i=\\tfrac12$;\n\n(iii) exactly one $b_i=-\\tfrac12$ and all others $=\\tfrac12$.\n\nIndeed, let $p=b_1+b_2$, $q=b_1+b_3$, $r=b_2+b_3\\in\\{0,1\\}$.\nThen $b_1=(p+q-r)/2$, etc. Up to permuting $1,2,3$:\n\n- $p=q=r=0$ gives $(0,0,0)$;\n- $p=q=r=1$ gives $(\\tfrac12,\\tfrac12,\\tfrac12)$;\n- exactly two $1$'s, say $p=q=1,r=0$, gives $(1,0,0)$;\n- exactly one $1$, say $p=1,q=r=0$, gives $(\\tfrac12,\\tfrac12,-\\tfrac12)$.\n\nIf $(b_1,b_2,b_3)=(0,0,0)$, then for $i\\ge4$, $b_i\\in\\{0,1\\}$.\nIf some $b_t=1$, then any other $b_i$, $i\\ge4$, satisfies\n$b_i+1\\in\\{0,1\\}$, so $b_i=0$. This is (i).\n\nIf $(b_1,b_2,b_3)=(\\tfrac12,\\tfrac12,\\tfrac12)$, then for $i\\ge4$,\n$b_i\\in\\{-\\tfrac12,\\tfrac12\\}$. If all are $\\tfrac12$ we get (ii).\nIf $b_t=-\\tfrac12$ for some $t$, then for $i\\ge4$, $i\\ne t$,\n$b_i\\in\\{-\\tfrac12,\\tfrac12\\}$ and $b_i-\\tfrac12\\in\\{0,1\\}$,\nso $b_i=\\tfrac12$. This is (iii).\n\nIf $(b_1,b_2,b_3)$ is a permutation of $(1,0,0)$, then for $i\\ge4$,\n$b_i+1\\in\\{0,1\\}$ and $b_i\\in\\{0,1\\}$, so $b_i=0$. This is (i).\n\nIf $(b_1,b_2,b_3)$ is a permutation of $(\\tfrac12,\\tfrac12,-\\tfrac12)$,\nthen for $i\\ge4$, $b_i\\in\\{-\\tfrac12,\\tfrac12\\}\\cap\\{\\tfrac12,\\tfrac32\\}\n=\\{\\tfrac12\\}$. This is (iii). ∎\n\nFix $k$. The sequence $a_{1,k},\\dots ,a_{n,k}$ satisfies the\nhypothesis, so by the Lemma each $k$ is of one type:\n\n- $Z$: all $a_{i,k}=0$;\n- $D$: exactly one $i$, denoted $t(k)$, has $a_{i,k}=1$, others $0$;\n- $H$: all $a_{i,k}=\\tfrac12$;\n- $M$: exactly one $i$, denoted $s(k)$, has $a_{i,k}=-\\tfrac12$,\n  others $\\tfrac12$.\n\nThese partition $[n]=\\{1,\\dots ,n\\}$. Let $h=|H|$, $m=|M|$, $d=|D|$.\n\nFor $i<j$, the $k$-th coordinate of $x_i+x_j$ is:\n\n- $1$ if $k\\in H$;\n- $1$ if $k\\in M$ and $s(k)\\notin\\{i,j\\}$, $0$ otherwise;\n- $1$ if $k\\in D$ and $t(k)\\in\\{i,j\\}$, $0$ otherwise;\n- $0$ if $k\\in Z$.\n\nSince $x_i+x_j\\in S$, exactly two coordinates are $1$. Hence for all $i<j$,\n$$\nh+|\\{k\\in M:s(k)\\notin\\{i,j\\}\\}|+|\\{k\\in D:t(k)\\in\\{i,j\\}\\}|=2.\n$$\nPut $\\alpha_i=|\\{k\\in M:s(k)=i\\}|$ and $\\delta_i=|\\{k\\in D:t(k)=i\\}|$.\nThen\n$$\nh+(m-\\alpha_i-\\alpha_j)+(\\delta_i+\\delta_j)=2\\qquad\\forall i<j.\n$$\nLet $c_i=\\delta_i-\\alpha_i$. Then $c_i+c_j=2-h-m$ for all $i<j$.\nSince $n\\ge3$, all $c_i$ are equal to some integer $c$, and\n$$\nh+m+2c=2. \\tag{1}\n$$\nSumming, $nc=\\sum\\delta_i-\\sum\\alpha_i=d-m$, so\n$$\nd=m+nc. \\tag{2}\n$$\n\nFrom (1), $c\\le1$. If $c\\le-1$, then $m\\le h+m=2-2c$ and by (2)\n$m\\ge -nc$. Hence $-nc\\le 2-2c$, i.e. $|c|(n-2)\\le2$,\nimpossible for $n\\ge5$ and $|c|\\ge1$.\n\nThus $c=0$ or $1$.\n\nIf $c=0$, then $h+m=2$, $d=m$, so\n$|H|+|M|+|D|=2+m\\le4<n$. Hence $Z\\neq\\varnothing$.\nPick $k_0\\in Z$. Then $T(e_i+e_j)_{k_0}=0$ for all $i<j$,\nbut $S$ contains a vector with $k_0$-th coordinate $1$,\ncontradicting $T(S)=S$.\n\nHence $c=1$. Then $h=m=0$ and $d=n$ by (1),(2).\nAlso $\\delta_i=1$ for all $i$, since $\\alpha_i=0$.\nThus $k\\mapsto t(k)$ is a bijection $[n]\\to[n]$.\nLet $\\pi(i)$ be the unique $k$ with $t(k)=i$. Then\n$a_{i,k}=1$ iff $k=\\pi(i)$, i.e. $T(e_i)=e_{\\pi(i)}$.\nSo $T$ is a permutation matrix.\n\nConversely, for any permutation $\\pi$ of $[n]$, the linear map\ndefined by $T(e_i)=e_{\\pi(i)}$ sends $e_i+e_j$ to\n$e_{\\pi(i)}+e_{\\pi(j)}$, which runs over all of $S$ as $\\{i,j\\}$\nruns over $2$-subsets. Hence $T(S)=S$.\n\nTherefore the admissible maps are exactly the $n!$ permutation\nmatrices.\n\n\\boxed{n!}",
+      "reasoning_len": 30339
+    },
+    {
+      "id": "kmc_d1_06",
+      "exam": "01_kmc",
+      "title": "44th KMC 2026 Div 1 #6 (= Div 2 #7)",
+      "stage": "no_tool",
+      "seed": 42,
+      "seconds": 762.99,
+      "turns": 1,
+      "tool_calls_count": 0,
+      "tool_calls": [],
+      "boxed": "24",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 316,
+        "completion_tokens": 18143,
+        "total_tokens": 18459
+      },
+      "response": "Let\n$$\nP(x)=a+bx+\\frac c2 x^{2}+\\frac d6 x^{3},\\qquad \n\\int_{-1}^{1}|P(x)|\\,dx =1,\n$$\nand $K=\\max(|a|,|b|,|c|,|d|)$.\nWe represent each coefficient as an integral against a bounded\npiecewise constant function.\n\nDefine, up to values at finitely many points,\n\n$$\nw_c(x)=\\begin{cases}-4,&|x|<\\tfrac12\\\\ 4,&|x|>\\tfrac12\\end{cases}\n$$\n\n$$\nw_d(x)=\\begin{cases}\n-24,&0<x<1/\\sqrt2\\\\\n\\ \\ 24,&1/\\sqrt2<x<1\\\\\n\\ \\ 24,&-1/\\sqrt2<x<0\\\\\n-24,&-1<x<-1/\\sqrt2\n\\end{cases}\n$$\nso $w_c$ is even, $w_d$ is odd.\n\nLet $\\alpha=2^{-1/3}$ and $M_a=\\frac1{2(2^{2/3}-1)}$. Define\n$$\nw_a(x)=\\begin{cases} M_a,&|x|<\\alpha\\\\ -M_a,&|x|>\\alpha\\end{cases}\n$$\nwhich is even. Note $2\\alpha=2^{2/3}$ and $\\alpha^3=1/2$.\n\nLet $\\beta=2^{-1/4}$ and $M_b=\\sqrt2+1$. Define for $x>0$\n$$\nw_b(x)=\\begin{cases} M_b,&0<x<\\beta\\\\ -M_b,&\\beta<x<1\\end{cases}\n$$\nand $w_b(-x)=-w_b(x)$, so $w_b$ is odd. Note $\\beta^2=1/\\sqrt2$,\n$\\beta^4=1/2$.\n\nWe claim\n$$\n\\int_{-1}^1 P w_a =a,\\quad\n\\int_{-1}^1 P w_b =b,\\quad\n\\int_{-1}^1 P w_c =c,\\quad\n\\int_{-1}^1 P w_d =d .\n$$\nIndeed, by parity, an even weight kills the odd part of $P$\nand an odd weight kills the even part. It suffices to check\nthe two moments for each weight.\n\nFor $w_c$:\n$$\n\\int_{-1}^1 w_c =2\\Bigl[-4\\cdot \\tfrac12+4\\cdot \\tfrac12\\Bigr]=0,\n$$\n$$\n\\int_{-1}^1 x^2 w_c =2\\cdot4\\Bigl[-\\int_0^{1/2}x^2dx+\\int_{1/2}^1x^2dx\\Bigr]\n=8\\Bigl[-\\tfrac1{24}+\\tfrac7{24}\\Bigr]=2.\n$$\nHence $\\int P w_c = a\\cdot0+\\frac c2\\cdot2=c$.\n\nFor $w_d$:\n$$\n\\int_{-1}^1 x w_d =2\\cdot24\\Bigl[-\\int_0^{1/\\sqrt2}xdx\n+\\int_{1/\\sqrt2}^1 xdx\\Bigr]\n=48\\Bigl[-\\tfrac14+\\tfrac14\\Bigr]=0,\n$$\n$$\n\\int_{-1}^1 x^3 w_d =2\\cdot24\\Bigl[-\\int_0^{1/\\sqrt2}x^3dx\n+\\int_{1/\\sqrt2}^1 x^3dx\\Bigr]\n=48\\Bigl[-\\tfrac1{16}+\\tfrac3{16}\\Bigr]=6.\n$$\nHence $\\int P w_d = b\\cdot0+\\frac d6\\cdot6=d$.\n\nFor $w_a$:\n$$\n\\int_{-1}^1 w_a =2M_a[\\alpha-(1-\\alpha)]=2M_a(2\\alpha-1)=1,\n$$\n$$\n\\int_{-1}^1 x^2 w_a =2M_a\\Bigl[\\tfrac{\\alpha^3}{3}-\\tfrac{1-\\alpha^3}{3}\\Bigr]\n=2M_a\\frac{2\\alpha^3-1}{3}=0.\n$$\nHence $\\int P w_a =a$.\n\nFor $w_b$:\n$$\n\\int_{-1}^1 x w_b =2M_b\\Bigl[\\tfrac{\\beta^2}{2}-\\tfrac{1-\\beta^2}{2}\\Bigr]\n=M_b(2\\beta^2-1)=(\\sqrt2+1)(\\sqrt2-1)=1,\n$$\n$$\n\\int_{-1}^1 x^3 w_b =2M_b\\Bigl[\\tfrac{\\beta^4}{4}-\\tfrac{1-\\beta^4}{4}\\Bigr]\n=M_b\\frac{2\\beta^4-1}{2}=0.\n$$\nHence $\\int P w_b =b$.\n\nConsequently, since $|w_a|=M_a$, $|w_b|=M_b$, $|w_c|=4$,\n$|w_d|=24$ a.e.,\n$$\n|a|\\le M_a\\int_{-1}^1|P|=M_a,\\quad\n|b|\\le \\sqrt2+1,\\quad |c|\\le 4,\\quad |d|\\le 24.\n$$\nMoreover $2^{2/3}=\\sqrt[3]{4}>3/2$, so $M_a<1$.\nThus for every admissible $P$,\n$$\nK\\le 24.\n$$\n\nThe bound $24$ is attained. Let $P_0(x)=4x^3-2x$.\nThen $a=b$ up to $b=-2$, $c=0$, $d=24$, so $K=24$, and\nfor $0\\le x\\le 1/\\sqrt2$, $|P_0|=2x-4x^3$, while for\n$1/\\sqrt2\\le x\\le1$, $|P_0|=4x^3-2x$. Hence\n$$\n\\int_0^1|P_0|=[x^2-x^4]_0^{1/\\sqrt2}+[x^4-x^2]_{1/\\sqrt2}^1\n=\\tfrac14+\\tfrac14=\\tfrac12,\n$$\nso $\\int_{-1}^1|P_0|=1$ by oddness. The same holds for $-P_0$.\n\nIt remains to show these are the only extremals.\nIf $K=24$, then $|a|<1$, $|b|<3$, $|c|\\le4$ force $|d|=24$.\n\nSuppose $d=24$ and $\\int_{-1}^1|P|=1$. Then\n$$\n24=d=\\int_{-1}^1 P(x)w_d(x)\\,dx\\le 24\\int_{-1}^1|P|=24,\n$$\nso $\\int_{-1}^1 f=0$ where $f(x)=24|P(x)|-P(x)w_d(x)\\ge0$.\nOn each of the intervals\n$(-1,-1/\\sqrt2),(-1/\\sqrt2,0),(0,1/\\sqrt2),(1/\\sqrt2,1)$,\n$w_d$ is constant and $f$ is continuous $\\ge0$; hence $f\\equiv0$\non each. This gives\n$$\nP\\le0\\ \\text{on }(0,1/\\sqrt2),\\quad\nP\\ge0\\ \\text{on }(1/\\sqrt2,1),\\quad\nP\\ge0\\ \\text{on }(-1/\\sqrt2,0),\\quad\nP\\le0\\ \\text{on }(-1,-1/\\sqrt2).\n$$\nBy continuity $P(0)=P(\\pm1/\\sqrt2)=0$.\nA polynomial of degree $\\le3$ with these three roots is\n$P(x)=k x(x^2-\\tfrac12)$ for some $k$. Then $d/6=k$,\nso $k=4$ and $P(x)=4x^3-2x$.\n\nIf $d=-24$, apply this to $-P$ to get $P(x)=-4x^3+2x$.\n\nHence the maximum is $\\boxed{24}$, attained exactly by\n$P(x)=4x^3-2x$ and $P(x)=-4x^3+2x$.",
+      "reasoning_len": 41796
+    },
+    {
+      "id": "kmc_d1_07",
+      "exam": "01_kmc",
+      "title": "44th KMC 2026 Div 1 #7",
+      "stage": "no_tool",
+      "seed": 42,
+      "seconds": 615.12,
+      "turns": 1,
+      "tool_calls_count": 0,
+      "tool_calls": [],
+      "boxed": "\\frac{16}{9}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 406,
+        "completion_tokens": 14535,
+        "total_tokens": 14941
+      },
+      "response": "Let $W(t)=(w_{ij}(t))$ be symmetric continuous with eigenvalues\nin $[1,3]$ for every $t$. For a $2\\times 2$ matrix the characteristic\npolynomial is $\\lambda^{2}-(\\operatorname{tr})\\lambda+\\det$.\nHence if the eigenvalues are $\\lambda_{1}(t),\\lambda_{2}(t)\\in[1,3]$,\n\\[\n\\operatorname{tr}W(t)=\\lambda_{1}(t)+\\lambda_{2}(t),\\qquad\n\\det W(t)=\\lambda_{1}(t)\\lambda_{2}(t)\\in[1,9].\n\\]\nIn particular $W(t)$ is invertible. Writing\n$W=\\begin{pmatrix}w_{11}&w_{12}\\\\ w_{12}&w_{22}\\end{pmatrix}$,\n\\[\nW^{-1}=\\frac1{\\det W}\\begin{pmatrix}w_{22}&-w_{12}\\\\-w_{12}&w_{11}\\end{pmatrix},\n\\]\nso the entries $u_{ij}(t)$ are continuous and\n\\[\n\\operatorname{tr}W(t)^{-1}=\\frac{\\operatorname{tr}W(t)}{\\det W(t)}\n =\\frac1{\\lambda_{1}(t)}+\\frac1{\\lambda_{2}(t)},\\qquad\n\\det W(t)^{-1}=\\frac1{\\lambda_{1}(t)\\lambda_{2}(t)}.\n\\]\nLet $A=\\int_{0}^{1}W(t)\\,dt$, $B=\\int_{0}^{1}W(t)^{-1}\\,dt$, entrywise.\nThey are symmetric and\n\\[\n\\operatorname{tr}A=\\int_{0}^{1}\\operatorname{tr}W(t)\\,dt\\ge 2>0,\\qquad\n\\operatorname{tr}B=\\int_{0}^{1}\\operatorname{tr}W(t)^{-1}\\,dt\\ge \\tfrac23>0.\n\\]\n\nLemma. If $N=\\begin{pmatrix}p&q\\\\q&r\\end{pmatrix}$ is symmetric with\n$\\operatorname{tr}N\\ge0$ and $\\det N\\ge0$, then $v^{T}Nv\\ge0$ for all $v$.\n\nIndeed $p+r\\ge0$, $pr-q^{2}\\ge0$. If $p<0$ then $r\\ge -p>0$, so\n$pr-q^{2}<0$, impossible; thus $p\\ge0$, similarly $r\\ge0$.\nIf $p=0$ then $q=0$ and the form is $ry^{2}\\ge0$.\nIf $p>0$,\n\\[\npx^{2}+2qxy+ry^{2}=p\\Bigl(x+\\frac{q}{p}y\\Bigr)^{2}+\\frac{pr-q^{2}}{p}y^{2}\\ge0.\n\\]\n\nHence $W(t)$ and $W(t)^{-1}$ are positive semidefinite, since their\ntraces and determinants are positive. Therefore for $v\\in\\mathbb R^{2}$,\n\\[\nv^{T}Av=\\int_{0}^{1}v^{T}W(t)v\\,dt\\ge0,\\qquad\nv^{T}Bv=\\int_{0}^{1}v^{T}W(t)^{-1}v\\,dt\\ge0.\n\\]\nIf a symmetric $\\begin{pmatrix}a&b\\\\b&d\\end{pmatrix}$ is positive\nsemidefinite then $ad-b^{2}\\ge0$: if $a=0$ then $2bs+d\\ge0$ for all $s$\nforces $b=0$; if $a>0$, taking $s=-b/a$ gives $d-b^{2}/a\\ge0$.\nThus $\\det A\\ge0$, $\\det B\\ge0$.\n\nMoreover for any $2\\times2$ symmetric matrix,\n\\[\n(\\operatorname{tr})^{2}-4\\det=(a-d)^{2}+4b^{2}\\ge0,\n\\]\nso\n\\[\n\\det A\\le\\Bigl(\\frac{\\operatorname{tr}A}{2}\\Bigr)^{2},\\qquad\n\\det B\\le\\Bigl(\\frac{\\operatorname{tr}B}{2}\\Bigr)^{2}.\n\\tag{1}\n\\]\n\nFor $\\lambda\\in[1,3]$,\n\\[\n\\frac43-\\frac{\\lambda}{3}-\\frac1\\lambda\n =\\frac{4\\lambda-\\lambda^{2}-3}{3\\lambda}\n =-\\frac{(\\lambda-1)(\\lambda-3)}{3\\lambda}\\ge0,\n\\]\ni.e. $\\frac{\\lambda}{3}+\\frac1\\lambda\\le\\frac43$.\nApplying to $\\lambda_{1}(t),\\lambda_{2}(t)$ and adding,\n\\[\n\\frac13\\operatorname{tr}W(t)+\\operatorname{tr}W(t)^{-1}\\le\\frac83\n\\qquad\\forall t.\n\\]\nIntegrating,\n\\[\n\\frac13\\operatorname{tr}A+\\operatorname{tr}B\\le\\frac83. \\tag{2}\n\\]\nBy AM-GM, with $\\operatorname{tr}A,\\operatorname{tr}B>0$,\n\\[\n\\operatorname{tr}A\\cdot\\operatorname{tr}B\n =3\\cdot\\operatorname{tr}A\\cdot\\frac{\\operatorname{tr}B}{3}\n \\le 3\\left(\\frac{\\operatorname{tr}A+\\operatorname{tr}B/3}{2}\\right)^{2}\n \\le 3\\left(\\frac{8/3}{2}\\right)^{2}=\\frac{16}{3}.\n\\]\nFrom (1) and $\\det A,\\det B\\ge0$,\n\\[\n\\det(A)\\det(B)\\le\\left(\\frac{\\operatorname{tr}A}{2}\\right)^{2}\n \\left(\\frac{\\operatorname{tr}B}{2}\\right)^{2}\n =\\left(\\frac{\\operatorname{tr}A\\,\\operatorname{tr}B}{4}\\right)^{2}\n \\le\\left(\\frac{16/3}{4}\\right)^{2}=\\frac{16}{9}.\n\\]\n\nThe bound is attainable. Take\n\\[\nW(t)=\\begin{pmatrix}\n2+\\cos2\\pi t & \\sin2\\pi t\\\\\n\\sin2\\pi t & 2-\\cos2\\pi t\n\\end{pmatrix},\\qquad 0\\le t\\le1.\n\\]\nThen $\\operatorname{tr}W(t)=4$,\n$\\det W(t)=(2+\\cos2\\pi t)(2-\\cos2\\pi t)-\\sin^{2}2\\pi t=3$,\nso the characteristic polynomial is $\\lambda^{2}-4\\lambda+3\n=(\\lambda-1)(\\lambda-3)$; eigenvalues are $1,3$.\nSince $\\int_{0}^{1}\\cos2\\pi t\\,dt=\\int_{0}^{1}\\sin2\\pi t\\,dt=0$,\n\\[\nA=\\begin{pmatrix}2&0\\\\0&2\\end{pmatrix},\\qquad \\det A=4.\n\\]\nAlso\n\\[\nW(t)^{-1}=\\frac13\\begin{pmatrix}\n2-\\cos2\\pi t & -\\sin2\\pi t\\\\\n-\\sin2\\pi t & 2+\\cos2\\pi t\n\\end{pmatrix},\n\\]\nhence\n\\[\nB=\\begin{pmatrix}2/3&0\\\\0&2/3\\end{pmatrix},\\qquad \\det B=\\frac49.\n\\]\nThus $\\det(A)\\det(B)=16/9$.\n\nTherefore the maximum possible value is\n\\boxed{\\frac{16}{9}}.",
+      "reasoning_len": 38737
+    },
+    {
+      "id": "kmc_d2_01",
+      "exam": "01_kmc",
+      "title": "44th KMC 2026 Div 2 #1",
+      "stage": "no_tool",
+      "seed": 42,
+      "seconds": 150.49,
+      "turns": 1,
+      "tool_calls_count": 0,
+      "tool_calls": [],
+      "boxed": "y(x)=\\sqrt{x^2+x+1}\\,e^{-x}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 271,
+        "completion_tokens": 3548,
+        "total_tokens": 3819
+      },
+      "response": "Let $y:\\mathbb R\\to\\mathbb R$ be differentiable and satisfy\n\\[\ny(x)y'(x)+(y(x))^2=\\left(x+\\frac12\\right)e^{-2x}\\quad\\forall x\\in\\mathbb R,\n\\qquad y(0)=1.\n\\]\n\nPut $z(x)=y(x)^2$. Then $z$ is differentiable and by the chain rule\n\\[\nz'(x)=2y(x)y'(x).\n\\]\nHence the equation becomes\n\\[\n\\frac12 z'(x)+z(x)=\\left(x+\\frac12\\right)e^{-2x},\n\\]\ni.e.\n\\[\nz'(x)+2z(x)=(2x+1)e^{-2x}\\quad\\forall x\\in\\mathbb R,\n\\]\nwith $z(0)=y(0)^2=1$.\n\nLet $h(x)=z(x)e^{2x}$. Then $h$ is differentiable and\n\\[\nh'(x)=z'(x)e^{2x}+2z(x)e^{2x}=e^{2x}\\bigl(z'(x)+2z(x)\\bigr)\n      =e^{2x}(2x+1)e^{-2x}=2x+1.\n\\]\nConsider $\\varphi(x)=h(x)-x^2-x-1$. Then $\\varphi'(x)=0$ for all $x$.\nBy the Mean Value Theorem, $\\varphi$ is constant. Since\n$\\varphi(0)=h(0)-1=z(0)-1=0$, we have $\\varphi\\equiv 0$. Thus\n\\[\nz(x)e^{2x}=x^2+x+1,\n\\]\nso\n\\[\ny(x)^2=(x^2+x+1)e^{-2x}\\quad\\forall x\\in\\mathbb R.\n\\]\n\nNow $x^2+x+1=\\left(x+\\frac12\\right)^2+\\frac34>0$ for all $x$.\nHence $y(x)\\ne 0$ for all $x$. Since $y$ is differentiable, it is\ncontinuous. If $y(a)<0$ for some $a$, the Intermediate Value Theorem\napplied between $0$ and $a$ would give $c$ with $y(c)=0$, impossible.\nSince $y(0)=1>0$, we must have $y(x)>0$ for all $x$.\n\nTherefore\n\\[\ny(x)=\\sqrt{y(x)^2}=\\sqrt{x^2+x+1}\\,e^{-x}\\quad\\forall x\\in\\mathbb R.\n\\]\nThis shows at most one such function exists.\n\nConversely, define $y_1(x)=\\sqrt{x^2+x+1}\\,e^{-x}$. Since\n$x^2+x+1>0$, $y_1$ is differentiable on $\\mathbb R$ and $y_1(0)=1$.\nMoreover $y_1(x)^2=(x^2+x+1)e^{-2x}$, so\n\\[\n2y_1(x)y_1'(x)=\\frac{d}{dx}\\bigl[(x^2+x+1)e^{-2x}\\bigr]\n=(2x+1)e^{-2x}-2(x^2+x+1)e^{-2x}\n=(-2x^2-1)e^{-2x}.\n\\]\nHence\n\\[\ny_1(x)y_1'(x)+(y_1(x))^2\n=\\left(-x^2-\\frac12+x^2+x+1\\right)e^{-2x}\n=\\left(x+\\frac12\\right)e^{-2x}.\n\\]\nThus $y_1$ is a solution.\n\nHence the unique solution is\n\\[\n\\boxed{y(x)=\\sqrt{x^2+x+1}\\,e^{-x}}\n\\]",
+      "reasoning_len": 8623
+    },
+    {
+      "id": "kmc_d2_02",
+      "exam": "01_kmc",
+      "title": "44th KMC 2026 Div 2 #2",
+      "stage": "no_tool",
+      "seed": 42,
+      "seconds": 283.52,
+      "turns": 1,
+      "tool_calls_count": 0,
+      "tool_calls": [],
+      "boxed": "(2\\sqrt{3},3)",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 376,
+        "completion_tokens": 6554,
+        "total_tokens": 6930
+      },
+      "response": "Let $x(t),y(t),z(t)$ be differentiable on $[0,1]$ with\n$(x(t),y(t),z(t))$ on $z=f(x,y)$, where\n\\[\nf(x,y)=30-x^2-2y^2.\n\\]\nThus for all $t$,\n\\[\nz(t)=30-x(t)^2-2y(t)^2.\n\\]\nIn particular, since $z(1)=0$,\n\\[\nx(1)^2+2y(1)^2=30. \\tag{1}\n\\]\n\nThe gradient of $f$ is\n\\[\n\\nabla f(x,y)=\\left\\langle \\frac{\\partial f}{\\partial x},\n\\frac{\\partial f}{\\partial y}\\right\\rangle\n=\\langle -2x,-4y\\rangle .\n\\]\nBy (ii), $x(t)>0$ and $y(t)>0$ for all $t\\in[0,1]$, so\n$\\nabla f(x(t),y(t))=\\langle -2x(t),-4y(t)\\rangle\\neq \\langle 0,0\\rangle$.\n\nBy (iii), $\\langle x'(t),y'(t)\\rangle$ is nonzero and parallel to\n$\\nabla f(x(t),y(t))$. Hence for each $t$ there is a real number\n$\\lambda(t)$ such that\n\\[\n\\langle x'(t),y'(t)\\rangle\n= \\lambda(t)\\langle -2x(t),-4y(t)\\rangle,\n\\]\ni.e.\n\\[\nx'(t)=-2\\lambda(t)x(t), \\qquad y'(t)=-4\\lambda(t)y(t). \\tag{2}\n\\]\n\nSince $x(t),y(t)>0$, we may form\n\\[\nh(t)=\\ln y(t)-2\\ln x(t),\n\\]\nwhich is differentiable on $(0,1)$ and continuous on $[0,1]$.\nBy the chain rule and (2),\n\\[\nh'(t)=\\frac{y'(t)}{y(t)}-2\\frac{x'(t)}{x(t)}\n= -4\\lambda(t)-2(-2\\lambda(t))=0.\n\\]\nThus $h$ is constant on $[0,1]$ by the Mean Value Theorem. Hence\n$h(1)=h(0)$, i.e.\n\\[\n\\frac{y(1)}{x(1)^2}=\\frac{y(0)}{x(0)^2}.\n\\]\nBy (i), $x(0)=2$ and $y(0)=1$, so\n\\[\n\\frac{y(1)}{x(1)^2}=\\frac14,\n\\qquad\\text{or}\\qquad\ny(1)=\\frac{x(1)^2}{4}. \\tag{3}\n\\]\n\nCombine (1) and (3). Let $s=x(1)^2>0$. Then\n\\[\ns+2\\left(\\frac{s}{4}\\right)^2=30,\n\\]\nso\n\\[\ns+\\frac{s^2}{8}=30,\\qquad s^2+8s-240=0,\n\\qquad (s+20)(s-12)=0.\n\\]\nSince $s>0$, $s=12$. Hence $x(1)=\\sqrt{12}=2\\sqrt3$ (using $x(1)>0$),\nand by (3), $y(1)=12/4=3$.\n\nTherefore the endpoint is forced to be\n\\[\n\\boxed{(2\\sqrt{3},3)}\n\\]",
+      "reasoning_len": 20443
+    },
+    {
+      "id": "kmc_d2_03",
+      "exam": "01_kmc",
+      "title": "44th KMC 2026 Div 2 #3",
+      "stage": "no_tool",
+      "seed": 42,
+      "seconds": 140.28,
+      "turns": 1,
+      "tool_calls_count": 0,
+      "tool_calls": [],
+      "boxed": "(a-b)^{n-1}(a+(n-1)b)",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 264,
+        "completion_tokens": 3244,
+        "total_tokens": 3508
+      },
+      "response": "Let $A$ be the $n\\times n$ matrix with $a$ on the diagonal and\n$b$ off the diagonal, $n\\ge 2$ and $a\\ne b$:\n\\[\nA=\\begin{pmatrix}\na & b & b & \\cdots & b\\\\\nb & a & b & \\cdots & b\\\\\nb & b & a & \\cdots & b\\\\\n\\vdots & \\vdots & \\vdots & \\ddots & \\vdots\\\\\nb & b & b & \\cdots & a\n\\end{pmatrix}.\n\\]\nWe use the standard facts that adding a multiple of one row\n(or column) to another does not change the determinant, that\nfactoring a scalar $k$ from a row multiplies the determinant by $k$,\nand that the determinant of an upper triangular matrix is the\nproduct of its diagonal entries.\n\nFor $i=2,\\dots,n$, replace row $R_i$ by $R_i-R_1$. The determinant\nis unchanged. The first row is unchanged. For $i\\ge 2$, the\n$(i,1)$ entry becomes $b-a$, the $(i,i)$ entry becomes $a-b$,\nand all other entries in row $i$ become $b-b=0$. Hence we obtain\n\\[\nA'=\\begin{pmatrix}\na & b & b & \\cdots & b\\\\\nb-a & a-b & 0 & \\cdots & 0\\\\\nb-a & 0 & a-b & \\cdots & 0\\\\\n\\vdots & \\vdots & \\vdots & \\ddots & \\vdots\\\\\nb-a & 0 & 0 & \\cdots & a-b\n\\end{pmatrix},\n\\qquad \\det A = \\det A'.\n\\]\n\nSince $a\\ne b$, $a-b\\ne 0$. Factor $a-b$ from each of rows\n$2,\\dots,n$. Then $\\det A'=(a-b)^{\\,n-1}\\det B$, where\n\\[\nB=\\begin{pmatrix}\na & b & b & \\cdots & b\\\\\n-1 & 1 & 0 & \\cdots & 0\\\\\n-1 & 0 & 1 & \\cdots & 0\\\\\n\\vdots & \\vdots & \\vdots & \\ddots & \\vdots\\\\\n-1 & 0 & 0 & \\cdots & 1\n\\end{pmatrix}.\n\\]\n\nNow replace column $C_1$ by $C_1+C_2+\\cdots+C_n$. This is a\nsequence of column additions, so the determinant is unchanged.\nThe first row entry in column $1$ becomes $a+(n-1)b$. For $i\\ge 2$,\nthe entry in column $1$ becomes $-1+1=0$, since row $i$ has a\n$1$ in exactly one of columns $2,\\dots,n$ and $0$ in the others.\nThe other columns are unchanged. We obtain\n\\[\nC=\\begin{pmatrix}\na+(n-1)b & b & b & \\cdots & b\\\\\n0 & 1 & 0 & \\cdots & 0\\\\\n0 & 0 & 1 & \\cdots & 0\\\\\n\\vdots & \\vdots & \\vdots & \\ddots & \\vdots\\\\\n0 & 0 & 0 & \\cdots & 1\n\\end{pmatrix},\n\\qquad \\det B = \\det C.\n\\]\n$C$ is upper triangular, so\n\\[\n\\det C = \\bigl(a+(n-1)b\\bigr)\\cdot 1^{\\,n-1}=a+(n-1)b.\n\\]\nTherefore\n\\[\n\\det A = (a-b)^{n-1}\\bigl(a+(n-1)b\\bigr).\n\\]\n\n\\[\n\\boxed{(a-b)^{n-1}(a+(n-1)b)}\n\\]",
+      "reasoning_len": 9099
+    },
+    {
+      "id": "kmc_d2_05",
+      "exam": "01_kmc",
+      "title": "44th KMC 2026 Div 2 #5",
+      "stage": "no_tool",
+      "seed": 42,
+      "seconds": 180.23,
+      "turns": 1,
+      "tool_calls_count": 0,
+      "tool_calls": [],
+      "boxed": "\\frac{B+6A+15}{32B}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 305,
+        "completion_tokens": 4163,
+        "total_tokens": 4468
+      },
+      "response": "Let $n=2026$ and let $Y_1,\\dots,Y_n$ be the independent die rolls,\nuniform on $\\{1,\\dots,6\\}$. For $i=1,\\dots,6$ let\n\\[\nX_i = \\#\\{t\\le n : Y_t=i\\}\n\\]\nbe the number of times coin $i$ is flipped. Starting from heads,\ncoin $i$ shows heads after $n$ trials iff $X_i$ is even. Hence\nall six show heads iff every $X_i$ is even.\n\nFor an integer $k$,\n\\[\n\\mathbf 1_{\\{k\\text{ even}\\}}=\\frac{1+(-1)^k}{2},\n\\]\nsince $(-1)^k=1$ if $k$ is even and $-1$ if $k$ is odd.\nLet $I$ be the indicator that all coins show heads. Then\n\\[\nI=\\prod_{i=1}^6 \\frac{1+(-1)^{X_i}}{2}\n   =2^{-6}\\prod_{i=1}^6 \\bigl(1+(-1)^{X_i}\\bigr).\n\\]\nExpanding the product over subsets $S\\subseteq\\{1,\\dots,6\\}$,\n\\[\nI = 2^{-6}\\sum_{S\\subseteq\\{1,\\dots,6\\}} \\prod_{i\\in S}(-1)^{X_i}\n   = 2^{-6}\\sum_{S} (-1)^{\\sum_{i\\in S} X_i}.\n\\]\nThe desired probability is $\\mathbb{E}[I]$, so by linearity,\n\\[\n\\mathbb{P}(\\text{all heads})\n =2^{-6}\\sum_{S} \\mathbb{E}\\left[(-1)^{\\sum_{i\\in S} X_i}\\right].\n\\]\n\nFix $S$ with $s=|S|$. Since $X_i=\\sum_{t=1}^n \\mathbf 1_{\\{Y_t=i\\}}$,\n\\[\n\\sum_{i\\in S} X_i = \\sum_{t=1}^n \\mathbf 1_{\\{Y_t\\in S\\}}.\n\\]\nThus\n\\[\n(-1)^{\\sum_{i\\in S} X_i}\n =\\prod_{t=1}^n (-1)^{\\mathbf 1_{\\{Y_t\\in S\\}}}.\n\\]\nThe factors are independent functions of the independent $Y_t$, so\nthe expectation of the product is the product of the expectations.\nFor each $t$,\n\\[\n\\mathbb{E}\\left[(-1)^{\\mathbf 1_{\\{Y_t\\in S\\}}}\\right]\n = \\mathbb{P}(Y_t\\notin S)\\cdot 1 + \\mathbb{P}(Y_t\\in S)\\cdot(-1)\n = \\frac{6-s}{6}-\\frac{s}{6}=1-\\frac{s}{3}.\n\\]\nHence\n\\[\n\\mathbb{E}\\left[(-1)^{\\sum_{i\\in S} X_i}\\right]\n =\\left(1-\\frac{s}{3}\\right)^n.\n\\]\n\nGrouping subsets by size $s$, there are $\\binom{6}{s}$ of them, so\n\\[\n\\mathbb{P}(\\text{all heads})\n =\\frac1{64}\\sum_{s=0}^6 \\binom{6}{s}\\left(1-\\frac{s}{3}\\right)^n.\n\\]\n\nNow $n=2026$ is even and positive. The sum is\n\\begin{align*}\n&1\\cdot 1^n\n+6\\left(\\frac23\\right)^n\n+15\\left(\\frac13\\right)^n\n+20\\cdot 0^n\n+15\\left(-\\frac13\\right)^n\n+6\\left(-\\frac23\\right)^n\n+1\\cdot(-1)^n \\\\\n&\\qquad = 2 + 12\\frac{2^n}{3^n} + 30\\frac1{3^n}.\n\\end{align*}\nWith $A=2^{2026}$ and $B=3^{2026}$,\n\\[\n\\mathbb{P}(\\text{all heads})\n =\\frac1{64}\\left(2+\\frac{12A+30}{B}\\right)\n =\\frac{B+6A+15}{32B}.\n\\]\n\n\\[\n\\boxed{\\frac{B+6A+15}{32B}}\n\\]",
+      "reasoning_len": 9187
+    },
+    {
+      "id": "kmc_d2_06",
+      "exam": "01_kmc",
+      "title": "44th KMC 2026 Div 2 #6",
+      "stage": "no_tool",
+      "seed": 42,
+      "seconds": 255.09,
+      "turns": 1,
+      "tool_calls_count": 0,
+      "tool_calls": [],
+      "boxed": "3",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 292,
+        "completion_tokens": 6054,
+        "total_tokens": 6346
+      },
+      "response": "Let $I=I_2$. For a $2\\times 2$ matrix $X=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$,\n\\[\nX^2-(\\operatorname{tr}X)X+(\\det X)I=0,\n\\]\nas is checked directly, since $\\operatorname{tr}X=a+d$, $\\det X=ad-bc$ and\n\\[\nX^2=\\begin{pmatrix}a^2+bc & b(a+d)\\\\ c(a+d) & d^2+bc\\end{pmatrix}.\n\\]\n\n### Three matrices exist\n\nPut\n\\[\nA_1=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix},\\quad\nA_2=\\begin{pmatrix}0&-i\\\\ i&0\\end{pmatrix},\\quad\nA_3=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}.\n\\]\nDirect multiplication gives $A_j^2=I$ for $j=1,2,3$, and\n\\[\n\\begin{aligned}\nA_1A_2&=\\begin{pmatrix}i&0\\\\0&-i\\end{pmatrix}=-A_2A_1,\\\\\nA_1A_3&=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}=-A_3A_1,\\\\\nA_2A_3&=\\begin{pmatrix}0&i\\\\ i&0\\end{pmatrix}=-A_3A_2.\n\\end{aligned}\n\\]\nThus $m=3$ is attainable.\n\n### No four matrices exist\n\nSuppose $A_1,\\dots,A_m$ satisfy $A_j^2=I$ and $A_jA_k=-A_kA_j$ for $j\\ne k$.\nIf $m\\le 1$ there is nothing to prove; assume $m\\ge 2$.\n\nFirst, $A_j\\ne \\pm I$. Indeed, if $A_j=I$ for some $j$, pick $k\\ne j$; then\n$A_jA_k=A_k$ and $A_kA_j=A_k$, so anticommutativity gives $A_k=-A_k$,\nhence $A_k=0$, contradicting $A_k^2=I$. The case $A_j=-I$ similarly gives\n$-A_k=A_k$, impossible.\n\nWe claim $\\operatorname{tr}A_j=0$. By Cayley–Hamilton,\n\\[\nI-(\\operatorname{tr}A_j)A_j+(\\det A_j)I=0,\n\\]\ni.e. $(\\operatorname{tr}A_j)A_j=(1+\\det A_j)I$.\nIf $\\operatorname{tr}A_j\\ne 0$, then $A_j$ is a scalar matrix $\\mu I$,\nand $A_j^2=I$ gives $\\mu=\\pm1$, contradicting $A_j\\ne\\pm I$.\nHence $\\operatorname{tr}A_j=0$.\n\nNext, for $j\\ne k$, $\\operatorname{tr}(A_jA_k)=0$. Let $M=A_jA_k$.\nThen\n\\[\nM^2=A_jA_kA_jA_k=A_j(-A_jA_k)A_k=-I.\n\\]\nCayley–Hamilton for $M$ gives\n\\[\n-I-(\\operatorname{tr}M)M+(\\det M)I=0,\n\\]\nso $(\\operatorname{tr}M)M=(\\det M-1)I$.\nIf $\\operatorname{tr}M\\ne 0$, then $M=\\lambda I$ for some $\\lambda$.\nThen $M^2=\\lambda^2 I=-I$, so $\\lambda\\ne 0$.\nBut $A_jA_k=\\lambda I$ implies, multiplying on the left by $A_j$ and using\n$A_j^2=I$, that $A_k=\\lambda A_j$, whence $A_kA_j=\\lambda I$.\nAnticommutativity then gives $\\lambda I=-\\lambda I$, impossible.\nThus $\\operatorname{tr}(A_jA_k)=0$.\n\nNow $I,A_1,\\dots,A_m$ are linearly independent in $M_2(\\mathbb C)$.\nIndeed, if $c_0I+\\sum_{j=1}^m c_jA_j=0$, taking traces gives\n$2c_0+\\sum c_j\\operatorname{tr}A_j=2c_0=0$, so $c_0=0$.\nThen $\\sum_{j=1}^m c_jA_j=0$. Multiplying on the left by $A_k$ and taking\ntraces gives\n\\[\n0=\\sum_{j=1}^m c_j\\operatorname{tr}(A_kA_j)=2c_k,\n\\]\nsince $\\operatorname{tr}(A_k^2)=\\operatorname{tr}I=2$ and\n$\\operatorname{tr}(A_kA_j)=0$ for $j\\ne k$. Hence $c_k=0$ for all $k$.\n\nSince $\\dim M_2(\\mathbb C)=4$, we have $m+1\\le 4$, i.e. $m\\le 3$.\nTherefore the maximum possible $m$ is $3$.\n\n\\[\n\\boxed{3}\n\\]",
+      "reasoning_len": 15740
+    }
+  ]
+}

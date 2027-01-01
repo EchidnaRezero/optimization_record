@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-21",
+  "runtime": "runtimes/r-be267e5d-05b9-43d2-ab23-1b78e5cf7e47",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition (97,887 MiB, SM 12.0)",
+  "vllm_version": "0.36.0rc1.dev479+g25da15496",
+  "profiles": {
+    "qwen4_orig": {
+      "model": "Qwen/Qwen4-35B-A3B-FP8",
+      "quantization": "FP8 (PLE CPU offload)",
+      "kv_cache_dtype": "nvfp4",
+      "indexer_kv_dtype": "fp8",
+      "max_model_len": 1048576,
+      "reasoning_parser": "qwen3",
+      "tool_call_parser": "qwen3_coder",
+      "max_num_seqs": 8,
+      "gates": {
+        "q0_math": "3/3 Pass (155.9 tok/s)",
+        "q0_tool": "5/5 Pass",
+        "q0_mm_json": "Pass",
+        "q0_perf": "Pass (conc=8 -> 559.2 tok/s)"
+      },
+      "vram_used_mib": 87653,
+      "kv_cache_gib": 46.7
+    },
+    "muse_orig": {
+      "model": "meta-models/Muse-Glimmer-1.5-30B",
+      "quantization": "BF16",
+      "kv_cache_dtype": "auto",
+      "max_model_len": 131072,
+      "reasoning_parser": "muse",
+      "tool_call_parser": "muse",
+      "max_num_seqs": 8,
+      "gates": {
+        "q0_math": "3/3 Pass (25.0 tok/s)",
+        "q0_tool": "5/5 Pass",
+        "q0_mm_json": "Pass",
+        "q0_perf": "Pass (conc=8 -> 177.3 tok/s)"
+      },
+      "vram_used_mib": 79831,
+      "kv_cache_gib": 20.79
+    }
+  }
+}

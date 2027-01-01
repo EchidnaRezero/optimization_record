@@ -57,3 +57,26 @@ def test_check_repository_paths_includes_untracked_and_reads_staged_blob():
         res_staged = check_repository_paths(root, staged_only=True)
         assert res_staged["passed"] is False
         assert res_staged["violations"][0]["file"] == "staged.md"
+
+
+def test_check_repository_paths_ignores_latex_and_json_escapes_but_catches_real_paths():
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        math_json = root / "math_answers.json"
+        math_json.write_text(
+            '{"response": "Let $T:\\\\mathbb{R}^n \\\\to \\\\mathbb{R}^n$ and $y:\\\\psi(y)\\\\le 1$ C:\\\\", '  # path-check: ignore
+            '"code": "for x in n:\\nfor j in b:\\n# comment\\n"}\n',  # path-check: ignore
+            encoding="utf-8",
+        )
+        res_math = check_repository_paths(root, explicit_files=[math_json])
+        assert res_math["passed"] is True
+        assert res_math["violation_count"] == 0
+
+        real_json = root / "real_path.json"
+        real_json.write_text(
+            '{"path": "C:' + '\\\\new_folder\\\\secret.txt"}\n',  # path-check: ignore
+            encoding="utf-8",
+        )
+        res_real = check_repository_paths(root, explicit_files=[real_json])
+        assert res_real["passed"] is False
+        assert res_real["violation_count"] == 1

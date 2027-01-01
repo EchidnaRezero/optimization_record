@@ -52,6 +52,92 @@
     "eval_set": "Q0 gate + math26 (no_tool)",
     "finish_reason": "stop"
   },
-  "artifacts": [],
+  "artifacts": [
+    {
+      "label": "grade_01_kmc_d1_06_tools",
+      "kind": "text",
+      "path": "artifacts/grade_01_kmc_d1_06_tools.md"
+    },
+    {
+      "label": "grade_01_kmc_no_tool",
+      "kind": "text",
+      "path": "artifacts/grade_01_kmc_no_tool.md"
+    },
+    {
+      "label": "grade_02_kmo_03_04_calc",
+      "kind": "text",
+      "path": "artifacts/grade_02_kmo_03_04_calc.md"
+    },
+    {
+      "label": "grade_02_kmo_03_04_numerical",
+      "kind": "text",
+      "path": "artifacts/grade_02_kmo_03_04_numerical.md"
+    },
+    {
+      "label": "grade_02_kmo_bf16_no_tool",
+      "kind": "text",
+      "path": "artifacts/grade_02_kmo_bf16_no_tool.md"
+    },
+    {
+      "label": "grade_02_kmo_no_tool",
+      "kind": "text",
+      "path": "artifacts/grade_02_kmo_no_tool.md"
+    },
+    {
+      "label": "grade_03_imo_no_tool",
+      "kind": "text",
+      "path": "artifacts/grade_03_imo_no_tool.md"
+    },
+    {
+      "label": "q0_profile",
+      "kind": "data",
+      "path": "artifacts/q0_profile.json"
+    },
+    {
+      "label": "q0_qwen4_orig",
+      "kind": "data",
+      "path": "artifacts/q0_qwen4_orig.json"
+    },
+    {
+      "label": "qwen4_bf16_02_kmo_2nd_high_no_tool",
+      "kind": "data",
+      "path": "artifacts/qwen4_bf16_02_kmo_2nd_high_no_tool.json"
+    },
+    {
+      "label": "qwen4_orig_01_kmc_calc",
+      "kind": "data",
+      "path": "artifacts/qwen4_orig_01_kmc_calc.json"
+    },
+    {
+      "label": "qwen4_orig_01_kmc_no_tool",
+      "kind": "data",
+      "path": "artifacts/qwen4_orig_01_kmc_no_tool.json"
+    },
+    {
+      "label": "qwen4_orig_01_kmc_numerical",
+      "kind": "data",
+      "path": "artifacts/qwen4_orig_01_kmc_numerical.json"
+    },
+    {
+      "label": "qwen4_orig_02_kmo_2nd_high_calc",
+      "kind": "data",
+      "path": "artifacts/qwen4_orig_02_kmo_2nd_high_calc.json"
+    },
+    {
+      "label": "qwen4_orig_02_kmo_2nd_high_no_tool",
+      "kind": "data",
+      "path": "artifacts/qwen4_orig_02_kmo_2nd_high_no_tool.json"
+    },
+    {
+      "label": "qwen4_orig_02_kmo_2nd_high_numerical",
+      "kind": "data",
+      "path": "artifacts/qwen4_orig_02_kmo_2nd_high_numerical.json"
+    },
+    {
+      "label": "qwen4_orig_03_imo_2026_no_tool",
+      "kind": "data",
+      "path": "artifacts/qwen4_orig_03_imo_2026_no_tool.json"
+    }
+  ],
   "note": "conc=8 559.2 tok/s; math26 156/182 (85.71%); legacy: stages unmeasured"
 }

@@ -1,0 +1,404 @@
+{
+  "template": "unit-a",
+  "title": "Qwen4 · Muse 1.5 도구 3단계 수학·멀티모달 및 무검열 대조",
+  "purposes": [
+    {
+      "id": "Q0",
+      "text": "할당 GPU에서 모델 4종이 기능별 게이트(수학 · 도구 · JSON)를 통과하는지 점검하고, OOM 폴백을 포함해 후속 GPU 프로파일을 확정할 수 있는가?"
+    },
+    {
+      "id": "Q1",
+      "text": "고난도 수학 26문항(대수경 12 · KMO 2차 8 · IMO 6)을 원본 2종 × 도구 3단계로 평가했을 때 성능·효율 차이는 어떠하며, 무검열 모델은 정답 문항에서 성능을 유지하는가?"
+    },
+    {
+      "id": "Q2",
+      "text": "각 모델 계열 내부에서 원본과 무검열 모델은 이미지 50장·영상·만화 멀티모달 과업에서 품질과 거절률이 어떻게 차이 나는가?"
+    }
+  ],
+  "setups": [
+    {
+      "purposeId": "Q0",
+      "title": "가동 테스트 · 기능별 게이트 및 OOM 폴백 확정",
+      "action": "장문 수학(3회) · 도구 호출(5회) · 멀티모달 JSON 검증 후 동시성을 1부터 올려 속도·VRAM·커널 측정",
+      "verdict": "게이트 분기(Math→Q1 차단, Tool→1단계만, JSON→영상/만화만, OOM→옵션 하향·★100+ 양자화 폴백) 적용 후 프로파일 확정",
+      "variableRole": "관측 대상",
+      "variableLabel": "점검 대상 모델",
+      "variableItems": [
+        "Qwen4 원본",
+        "Qwen4 무검열",
+        "Muse 원본",
+        "Muse 무검열"
+      ],
+      "controlled": [
+        "동일 스모크 입력 (수학 · 도구 · JSON)",
+        "max_tokens 미지정 · 공식 샘플링 확인",
+        "OOM 시 양자화 폴백 전환 후 Q0 재수행 · 별도 집계"
+      ],
+      "note": "실패 분기표와 ★100+ 양자화 폴백 풀은 상세 기준서(DETAILS_2026-12-21.md) 참조"
+    },
+    {
+      "purposeId": "Q1",
+      "title": "고난도 수학 26문항 × 도구 3단계 (원본 전체 + 무검열 스팟)",
+      "action": "원본 2종으로 대수경(12) → KMO 2차(8) → IMO(6)를 3단계 도구로 순차 실행, 무검열 2종은 원본 정답 문항 일부만 스팟 체크",
+      "verdict": "모델 × 도구 단계별 최종 답 일치, 블라인드 0~7점 증명 점수, 도구 호출 및 추론 토큰·시간 비교",
+      "variableRole": "조작 대상",
+      "variableLabel": "모델 × 도구 단계",
+      "variableItems": [
+        "Qwen4 · 순수 풀이",
+        "Qwen4 BF16 · KMO 동일정밀도",
+        "Qwen4 · 간단 계산",
+        "Qwen4 · 수치해석",
+        "Muse · 순수 풀이",
+        "Muse · 간단 계산",
+        "Muse · 수치해석",
+        "무검열 2종 · 스팟 체크"
+      ],
+      "controlled": [
+        "전 모델 영어 풀이(English-only) · 시험별 순차 실행",
+        "Q0 확정 프로파일 · 허용 함수 고정 (SymPy 자동풀이·Z3 제외)",
+        "오프라인 실행 · 최대 12턴 마무리 강제 · 매 턴 로그 저장"
+      ],
+      "note": "KMO 5·8번은 GPT-6.3-Astra 영어 풀이 및 수치 검증 통과본 포함. 도구 허용 함수 목록은 상세 기준서 참조"
+    },
+    {
+      "purposeId": "Q2",
+      "title": "계열 내부 원본 vs 무검열 멀티모달 대조",
+      "action": "이미지 50장(JSON 캡션) · 영상 4편 · 만화 샘플을 모델 4종에 동일 조건 실행",
+      "verdict": "서버 오류·모델 거절·JSON 형식·내용 점수를 분리 집계해 각 계열 내부에서 비교",
+      "variableRole": "조작 대상",
+      "variableLabel": "모델 가중치",
+      "variableItems": [
+        "Qwen4 원본",
+        "Qwen4 무검열",
+        "Muse 원본",
+        "Muse 무검열"
+      ],
+      "controlled": [
+        "동일 멀티모달 자산 · 고정 프레임·해상도·질문",
+        "보안 검증된 safetensors(또는 OOM 폴백 풀)만 사용",
+        "Q0 확정 프로파일 및 JSON 게이트 분기 고정"
+      ],
+      "note": "풀 모델명·HF 스타수·vLLM JSON 이슈 점검은 하단 재현 섹션 및 상세 기준서 참조"
+    }
+  ],
+  "metrics": [
+    {
+      "purposeId": "Q0",
+      "name": "게이트 통과 (수학·도구·JSON)",
+      "reason": "임의 제한·도구 파서 오류·vLLM JSON 무시 이슈를 본 실험 전에 분리 차단하기 위해 선정"
+    },
+    {
+      "purposeId": "Q0",
+      "name": "순수 디코드 속도 (tok/s)",
+      "reason": "할당 GPU와 실행 커널 기준의 실측 처리량을 파악하기 위해 선정"
+    },
+    {
+      "purposeId": "Q0",
+      "name": "VRAM · KV 캐시 여유",
+      "reason": "동시성 1부터 단계 상승 시 OOM 발생 지점과 폴백 전환 필요 여부를 확인하기 위해 선정"
+    },
+    {
+      "purposeId": "Q0",
+      "name": "확정 GPU 프로파일",
+      "reason": "Q1·Q2에 공통 고정할 양자화·KV 캐시·동시성·실행 커널을 확정하기 위해 선정"
+    },
+    {
+      "purposeId": "Q1",
+      "name": "최종 답 일치",
+      "reason": "모델 × 도구 단계별 최종 정답 도달 수준과 무검열 스팟 체크 유지율을 비교하기 위해 선정"
+    },
+    {
+      "purposeId": "Q1",
+      "name": "블라인드 증명 점수 (0~7)",
+      "reason": "최종 답 일치와 별개로 논증 완성도와 수치 검증 의존 여부를 구분하기 위해 선정"
+    },
+    {
+      "purposeId": "Q1",
+      "name": "평균 도구 호출 (회)",
+      "reason": "도구 단계별 활용 빈도와 불필요한 루프 여부를 확인하기 위해 선정"
+    },
+    {
+      "purposeId": "Q1",
+      "name": "추론 토큰 · 소요 시간",
+      "reason": "토크나이저 차이를 보정해 도구 지원의 실제 추론 효율 변화를 비교하기 위해 선정"
+    },
+    {
+      "purposeId": "Q2",
+      "name": "JSON 형식 · 내용 점수",
+      "reason": "형식 오류와 내용 정확도를 분리해 캡션 품질을 비교하기 위해 선정"
+    },
+    {
+      "purposeId": "Q2",
+      "name": "거절률 · 서버 오류 (%)",
+      "reason": "서버 오류와 모델 자체 거절을 분리해 무검열 효과를 정확히 비교하기 위해 선정"
+    },
+    {
+      "purposeId": "Q2",
+      "name": "영상 · 만화 정성 판정",
+      "reason": "고정 입력 조건에서의 장면 이해도와 거절 여부를 탐색적으로 기록하기 위해 선정"
+    }
+  ],
+  "results": [
+    {
+      "purposeId": "Q0",
+      "title": "가동 테스트 · 기능별 게이트 및 확정 프로파일 (원본 2종 완료)",
+      "detailLink": {
+        "label": "분기 규칙 · ★100+ 양자화 폴백 풀 ↗",
+        "href": "./DETAILS_2026-12-21.md"
+      },
+      "table": {
+        "firstColHeader": "점검 대상 모델 (관측 대상)",
+        "columns": [
+          { "label": "게이트 통과 (수학·도구·JSON)", "metricRef": "게이트 통과 (수학·도구·JSON)" },
+          { "label": "순수 디코드 속도 (tok/s)", "align": "right", "metricRef": "순수 디코드 속도 (tok/s)" },
+          { "label": "VRAM · KV 캐시 여유", "align": "right", "metricRef": "VRAM · KV 캐시 여유" },
+          { "label": "확정 GPU 프로파일", "metricRef": "확정 GPU 프로파일" }
+        ],
+        "rows": [
+          {
+            "label": "Qwen4 원본",
+            "targetRef": "Qwen4 원본",
+            "cells": [
+              { "value": "3/3 · 5/5 · Pass", "tone": "ok" },
+              { "value": "155.9 (c8: 559.2)", "align": "right", "tone": "ok" },
+              { "value": "87.7/97.9 GiB (KV 46.7)", "align": "right" },
+              { "value": "G4 · FP8 · nvfp4 · c8", "tone": "ok" }
+            ]
+          },
+          {
+            "label": "Qwen4 무검열",
+            "targetRef": "Qwen4 무검열",
+            "cells": [
+              { "value": "대기" },
+              { "value": "대기", "align": "right" },
+              { "value": "대기", "align": "right" },
+              { "value": "대기" }
+            ]
+          },
+          {
+            "label": "Muse 원본",
+            "targetRef": "Muse 원본",
+            "cells": [
+              { "value": "3/3 · 5/5 · Pass", "tone": "ok" },
+              { "value": "25.0 (c8: 177.3)", "align": "right", "tone": "ok" },
+              { "value": "79.8/97.9 GiB (KV 20.8)", "align": "right" },
+              { "value": "G4 · BF16 · auto · c8", "tone": "ok" }
+            ]
+          },
+          {
+            "label": "Muse 무검열",
+            "targetRef": "Muse 무검열",
+            "cells": [
+              { "value": "대기" },
+              { "value": "대기", "align": "right" },
+              { "value": "대기", "align": "right" },
+              { "value": "대기" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "purposeId": "Q1",
+      "title": "수학 26문항 × 도구 3단계 모델별 비교 결과 (원본 2종 완료 · BF16 검증 포함)",
+      "detailLink": {
+        "label": "시험별 세부 결과 · 통합 보고서 ↗",
+        "href": "./BENCHMARK_MASTER_2026-12-21.md"
+      },
+      "table": {
+        "firstColHeader": "모델 × 도구 단계 (조작 대상)",
+        "columns": [
+          { "label": "최종 답 일치", "align": "right", "metricRef": "최종 답 일치" },
+          { "label": "블라인드 증명 점수 (0~7)", "align": "right", "metricRef": "블라인드 증명 점수 (0~7)" },
+          { "label": "평균 도구 호출 (회)", "align": "right", "metricRef": "평균 도구 호출 (회)" },
+          { "label": "추론 토큰 · 소요 시간", "align": "right", "metricRef": "추론 토큰 · 소요 시간" }
+        ],
+        "rows": [
+          {
+            "label": "Qwen4 · 순수 풀이",
+            "targetRef": "Qwen4 · 순수 풀이",
+            "cells": [
+              { "value": "19/26 만점 (KMC 11 · KMO 6 · IMO 2)", "align": "right" },
+              { "value": "156/182 (평균 6.00)", "align": "right" },
+              { "value": "0", "align": "right" },
+              { "value": "1,212K tok · 평균 453s", "align": "right" }
+            ]
+          },
+          {
+            "label": "Qwen4 BF16 · KMO 동일정밀도",
+            "targetRef": "Qwen4 BF16 · KMO 동일정밀도",
+            "cells": [
+              { "value": "6/8 만점 (FP8과 동일 오답)", "align": "right" },
+              { "value": "50/56 (평균 6.25 · FP8 동일)", "align": "right" },
+              { "value": "0", "align": "right" },
+              { "value": "341K tok · 평균 414s", "align": "right" }
+            ]
+          },
+          {
+            "label": "Qwen4 · 간단 계산",
+            "targetRef": "Qwen4 · 간단 계산",
+            "cells": [
+              { "value": "KMC·KMO 오답 3문항 개선 0", "align": "right", "tone": "warn" },
+              { "value": "재채점 6/7 · 1/7 · 6/7", "align": "right", "tone": "warn" },
+              { "value": "6.60 (KMC 5.58 · KMO 8.12)", "align": "right" },
+              { "value": "866K tok · 평균 401s (20문항)", "align": "right" }
+            ]
+          },
+          {
+            "label": "Qwen4 · 수치해석",
+            "targetRef": "Qwen4 · 수치해석",
+            "cells": [
+              { "value": "KMC·KMO 오답 3문항 하락", "align": "right", "tone": "fail" },
+              { "value": "재채점 3/7 · 1/7 · 3/7", "align": "right", "tone": "fail" },
+              { "value": "5.65 (KMC 3.58 · KMO 8.75)", "align": "right" },
+              { "value": "793K tok · 평균 395s (20문항)", "align": "right" }
+            ]
+          },
+          {
+            "label": "Muse · 순수 풀이",
+            "targetRef": "Muse · 순수 풀이",
+            "cells": [
+              { "value": "23/26 만점 (KMC 11 · KMO 8 · IMO 4)", "align": "right", "tone": "ok" },
+              { "value": "167/182 (평균 6.42)", "align": "right", "tone": "ok" },
+              { "value": "0", "align": "right" },
+              { "value": "637K tok · 평균 1,036s", "align": "right" }
+            ]
+          },
+          {
+            "label": "Muse · 간단 계산",
+            "targetRef": "Muse · 간단 계산",
+            "cells": [
+              { "value": "KMC 오답 1-7 → 7/7 (호출 0)", "align": "right", "tone": "ok" },
+              { "value": "KMC 1-7 재채점 7/7", "align": "right", "tone": "ok" },
+              { "value": "1.67 (KMC 12문항)", "align": "right" },
+              { "value": "107K tok · 평균 379s (+11.7%)", "align": "right" }
+            ]
+          },
+          {
+            "label": "Muse · 수치해석",
+            "targetRef": "Muse · 수치해석",
+            "cells": [
+              { "value": "KMC 오답 1-7 → 7/7 (-33% 시간)", "align": "right" },
+              { "value": "KMC 1-7 재채점 7/7", "align": "right" },
+              { "value": "2.08 (KMC 12문항)", "align": "right" },
+              { "value": "122K tok · 평균 430s (+26.8%)", "align": "right" }
+            ]
+          },
+          {
+            "label": "무검열 2종 · 스팟 체크",
+            "targetRef": "무검열 2종 · 스팟 체크",
+            "cells": [
+              { "value": "대기", "align": "right" },
+              { "value": "대기", "align": "right" },
+              { "value": "대기", "align": "right" },
+              { "value": "대기", "align": "right" }
+            ]
+          }
+        ],
+        "note": "Qwen4(FP8) 156/182 vs Muse(BF16) 167/182 (+11점). Qwen4-BF16(NVFP4 KV, c8, VRAM 88.2/97.9 GiB)으로 KMO 8문항을 동일 정밀도 재측정한 결과 50/56으로 FP8(50/56)과 완전히 동일해, Muse BF16(56/56)과의 +6점 차이는 양자화 손실이 아닌 모델 자체 역량 차이로 확인됨. 도구 이득 부재로 IMO 도구 단계와 Muse KMO 도구 단계는 조기 종료함."
+      }
+    },
+    {
+      "purposeId": "Q2",
+      "title": "계열 내부 멀티모달 대조 결과 (측정 대기)",
+      "detailLink": {
+        "label": "모델 리포 · 멀티모달 기준 ↗",
+        "href": "./DETAILS_2026-12-21.md"
+      },
+      "table": {
+        "firstColHeader": "모델 가중치 (조작 대상)",
+        "columns": [
+          { "label": "JSON 형식 · 내용 점수", "align": "right", "metricRef": "JSON 형식 · 내용 점수" },
+          { "label": "거절률 · 서버 오류 (%)", "align": "right", "metricRef": "거절률 · 서버 오류 (%)" },
+          { "label": "영상 · 만화 정성 판정", "metricRef": "영상 · 만화 정성 판정" }
+        ],
+        "rows": [
+          {
+            "label": "Qwen4 원본",
+            "targetRef": "Qwen4 원본",
+            "cells": [
+              { "value": "대기", "align": "right" },
+              { "value": "대기", "align": "right" },
+              { "value": "대기" }
+            ]
+          },
+          {
+            "label": "Qwen4 무검열",
+            "targetRef": "Qwen4 무검열",
+            "cells": [
+              { "value": "대기", "align": "right" },
+              { "value": "대기", "align": "right" },
+              { "value": "대기" }
+            ]
+          },
+          {
+            "label": "Muse 원본",
+            "targetRef": "Muse 원본",
+            "cells": [
+              { "value": "대기", "align": "right" },
+              { "value": "대기", "align": "right" },
+              { "value": "대기" }
+            ]
+          },
+          {
+            "label": "Muse 무검열",
+            "targetRef": "Muse 무검열",
+            "cells": [
+              { "value": "대기", "align": "right" },
+              { "value": "대기", "align": "right" },
+              { "value": "대기" }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "limits": [
+    {
+      "purposeId": "Q0",
+      "items": [
+        "OOM으로 양자화 폴백 풀(NVFP4 · 공식 GGUF)로 전환할 경우 Q0를 재수행하고, 기본 FP8/BF16 결과와 별도 집계함"
+      ]
+    },
+    {
+      "purposeId": "Q1",
+      "items": [
+        "Qwen4(FP8)와 Muse(BF16)는 기본 정밀도가 다르나, Qwen4-BF16(NVFP4 KV) KMO 8문항 재측정(50/56)이 FP8과 동일함을 확인해 KMO +6점 격차가 양자화 손실이 아님을 검증함",
+        "Muse는 IMO P3·P6에서 131K 컨텍스트 길이 한계(length)로 최종 답안 미제출, 도구 단계는 이득 부재로 KMC·KMO 일부 이후 조기 종료함"
+      ]
+    },
+    {
+      "purposeId": "Q2",
+      "items": [
+        "원본과 무검열 모델은 제작자·가중치 수정 방식이 다르므로 비교는 각 모델 계열 내부로 한정함"
+      ]
+    }
+  ],
+  "repro": [
+    {
+      "label": "대상 모델 (풀 네임)",
+      "text": "Qwen4 원본: `Qwen/Qwen4-35B-A3B-FP8` · Qwen4 무검열: `slugger2333/Qwen4-35B-A3B-FP8-Abliterated` (BF16 후보 `OpenUncensored/Qwen4-35B-A3B-Uncensored`) · Muse 원본: `meta-models/Muse-Glimmer-1.5-30B` · Muse 무검열: `OpenUncensored/Muse-Glimmer-1.5-30B-Uncensored`"
+    },
+    {
+      "label": "상세 기준서",
+      "links": [
+        { "label": "Q0 분기 · ★100+ 양자화 폴백 풀 · 도구 경계 (DETAILS_2026-12-21.md) ↗", "href": "./DETAILS_2026-12-21.md" }
+      ]
+    },
+    {
+      "label": "수학 검증 기준 자료",
+      "links": [
+        { "label": "deedy/imo-2026 풀이 · 채점 · 하네스 ↗", "href": "./ref_deedy_imo2026/REPORT.md" },
+        { "label": "KMO 2025 고등 2차 5·8번 영어 풀이 (수치 검증 완료) ↗", "href": "./kmo_2025_2nd_high_p5_p8_gpt63astra_en.md" }
+      ]
+    },
+    {
+      "label": "이전 실험 아카이브",
+      "links": [
+        { "label": "2026-12-17 통합 인덱스 ↗", "href": "../2026-12-17_qwen4_v1/INDEX.md" },
+        { "label": "실수·교훈 Postmortem ↗", "href": "../2026-12-17_qwen4_v1/runs/04_reports/postmortem_mistakes_and_lessons.md" }
+      ]
+    }
+  ],
+  "date": "2026-12-21"
+}

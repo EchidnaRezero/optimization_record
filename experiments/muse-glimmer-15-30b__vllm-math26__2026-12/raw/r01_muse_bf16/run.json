@@ -51,6 +51,62 @@
     "eval_set": "Q0 gate + math26 (no_tool)",
     "finish_reason": "length"
   },
-  "artifacts": [],
+  "artifacts": [
+    {
+      "label": "grade_01_kmc_d1_07_tools",
+      "kind": "text",
+      "path": "artifacts/grade_01_kmc_d1_07_tools.md"
+    },
+    {
+      "label": "grade_01_kmc_no_tool",
+      "kind": "text",
+      "path": "artifacts/grade_01_kmc_no_tool.md"
+    },
+    {
+      "label": "grade_02_kmo_no_tool",
+      "kind": "text",
+      "path": "artifacts/grade_02_kmo_no_tool.md"
+    },
+    {
+      "label": "grade_03_imo_no_tool",
+      "kind": "text",
+      "path": "artifacts/grade_03_imo_no_tool.md"
+    },
+    {
+      "label": "muse_orig_01_kmc_calc",
+      "kind": "data",
+      "path": "artifacts/muse_orig_01_kmc_calc.json"
+    },
+    {
+      "label": "muse_orig_01_kmc_no_tool",
+      "kind": "data",
+      "path": "artifacts/muse_orig_01_kmc_no_tool.json"
+    },
+    {
+      "label": "muse_orig_01_kmc_numerical",
+      "kind": "data",
+      "path": "artifacts/muse_orig_01_kmc_numerical.json"
+    },
+    {
+      "label": "muse_orig_02_kmo_2nd_high_no_tool",
+      "kind": "data",
+      "path": "artifacts/muse_orig_02_kmo_2nd_high_no_tool.json"
+    },
+    {
+      "label": "muse_orig_03_imo_2026_no_tool",
+      "kind": "data",
+      "path": "artifacts/muse_orig_03_imo_2026_no_tool.json"
+    },
+    {
+      "label": "q0_muse_orig",
+      "kind": "data",
+      "path": "artifacts/q0_muse_orig.json"
+    },
+    {
+      "label": "q0_profile",
+      "kind": "data",
+      "path": "artifacts/q0_profile.json"
+    }
+  ],
   "note": "conc=8 177.3 tok/s; math26 167/182 (91.76%, length_cutoff noted)"
 }

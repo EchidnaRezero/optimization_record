@@ -23,6 +23,31 @@ ALLOWED_SUBSTRINGS = (
     "C:\\Windows\\System32\\OpenSSH\\ssh.exe",  # path-check: ignore
 )
 
+# Common LaTeX macros and JSON newline/tab escapes that follow a single-letter colon (e.g. `f:\\mathbb`, `n:\n`).
+_LATEX_AFTER_COLON_RE = re.compile(
+    r"^[A-Za-z]:\\{1,2}(?:[\{\[\(\}\]\)]|"
+    r"(?:mathbb|mathbf|mathcal|mathrm|mathsf|mathfrak|operatorname|text|textbf|textit|"
+    r"frac|sqrt|sum|prod|int|left|right|dots|ldots|cdots|cdot|boxed|begin|end|"
+    r"to|in|notin|le|ge|neq|approx|equiv|subset|supset|cup|cap|setminus|times|otimes|"
+    r"alpha|beta|gamma|delta|epsilon|varepsilon|zeta|eta|theta|iota|kappa|lambda|mu|nu|xi|pi|rho|sigma|tau|upsilon|phi|varphi|chi|psi|omega|"
+    r"Gamma|Delta|Theta|Lambda|Xi|Pi|Sigma|Phi|Psi|Omega|displaystyle|forall|exists)\b)"
+)
+_JSON_ESCAPE_AFTER_COLON_RE = re.compile(
+    r"^[A-Za-z]:\\[nrt](?:$|#|for\b|if\b|elif\b|else\b|def\b|class\b|return\b|import\b|from\b|while\b|try\b|except\b|with\b|pass\b|print\b)"
+)
+
+
+def _is_false_positive_windows_path(matched: str) -> bool:
+    """Filter non-path tokens (LaTeX math mappings/linebreaks and JSON escapes) without hiding real Windows paths."""
+    tail = matched[2:]
+    if not tail or set(tail) <= {"\\", "/"}:
+        return True
+    if _LATEX_AFTER_COLON_RE.match(matched):
+        return True
+    if _JSON_ESCAPE_AFTER_COLON_RE.match(matched) and "/" not in tail and "\\" not in tail[1:]:
+        return True
+    return False
+
 
 @dataclass(frozen=True)
 class PathViolation:
@@ -55,6 +80,8 @@ def scan_text_for_local_paths(text: str, *, rel_path: str) -> list[PathViolation
             for m in pattern.finditer(line):
                 matched = m.group(0)
                 if any(allowed in matched for allowed in ALLOWED_SUBSTRINGS):
+                    continue
+                if rule == "windows_drive_path" and _is_false_positive_windows_path(matched):
                     continue
                 violations.append(
                     PathViolation(

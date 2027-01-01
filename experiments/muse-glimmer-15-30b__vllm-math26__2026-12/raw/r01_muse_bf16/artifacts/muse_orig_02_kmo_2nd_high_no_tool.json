@@ -1,0 +1,172 @@
+{
+  "tag": "muse_orig",
+  "model": "meta-models/Muse-Glimmer-1.5-30B",
+  "exam": "02_kmo_2nd_high",
+  "stage": "no_tool",
+  "seed": 42,
+  "concurrency": 8,
+  "completed": 8,
+  "total": 8,
+  "results": [
+    {
+      "id": "kmo_2nd_01",
+      "exam": "02_kmo_2nd_high",
+      "title": "39th KMO 2025 2nd Round High #1",
+      "stage": "no_tool",
+      "seed": 42,
+      "seconds": 747.71,
+      "turns": 1,
+      "tool_calls_count": 0,
+      "tool_calls": [],
+      "boxed": "6\\mid n \\text{ or } 20\\mid n",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 258,
+        "completion_tokens": 17738,
+        "total_tokens": 17996
+      },
+      "response": "Let $d_1<d_2<d_3<d_4$ be four distinct positive divisors of $n$\nwith $d_1+d_2+d_3+d_4$ divisible by $n$.\nPut $c_i=n/d_i$. Then $c_1>c_2>c_3>c_4\\ge 1$ are integers,\nso $c_4\\ge 1,\\;c_3\\ge 2,\\;c_2\\ge 3,\\;c_1\\ge 4$. Hence\n\\[\nd_1+d_2+d_3+d_4=n\\Bigl(\\frac1{c_1}+\\frac1{c_2}+\\frac1{c_3}+\\frac1{c_4}\\Bigr)\n\\le n\\Bigl(\\frac14+\\frac13+\\frac12+1\\Bigr)=\\frac{25}{12}n<3n.\n\\]\nThus the sum is $n$ or $2n$.\n\nIf $d_4<n$ then $c_4\\ge 2$, $c_3\\ge 3$, $c_2\\ge 4$, $c_1\\ge 5$, so\nthe sum is at most $n(\\frac15+\\frac14+\\frac13+\\frac12)=\\frac{77}{60}n<2n$.\nHence if the sum is $2n$, then $d_4=n$ and $d_1+d_2+d_3=n$.\n\nIf the sum is $n$, then $d_4<n$, otherwise the sum exceeds $n$.\nThus we have two cases:\n\n(B) $d_1,d_2,d_3$ are distinct proper divisors with $d_1+d_2+d_3=n$;\n\n(A) $d_1,d_2,d_3,d_4$ are distinct proper divisors with\n$d_1+d_2+d_3+d_4=n$.\n\nCase (B). $n=d_1+d_2+d_3<3d_3$, so $d_3>n/3$. Also $d_3\\mid n$,\n$d_3<n$, so $n/d_3\\ge 2$ is an integer $<3$; hence $n/d_3=2$,\n$d_3=n/2$. Then $d_1+d_2=n/2$ with $d_1<d_2<n/2$, so $d_2>n/4$.\nThus $2<n/d_2<4$, so $n/d_2=3$. Hence $2\\mid n$ and $3\\mid n$,\ni.e. $6\\mid n$.\n\nCase (A). $n<4d_4$ and $d_4\\le n/2$, so $2\\le n/d_4<4$; thus\n$n/d_4=2$ or $3$.\n\nIf $n/d_4=3$, then $d_4=n/3$ and $d_1+d_2+d_3=2n/3<3d_3$,\nso $d_3>2n/9$. Since $d_3<d_4=n/3$, $3<n/d_3<9/2$, so $n/d_3=4$.\nThus $3\\mid n$ and $4\\mid n$, so $6\\mid n$.\n\nSuppose $n/d_4=2$, i.e. $d_4=n/2$. Then $d_1+d_2+d_3=n/2<3d_3$,\nso $d_3>n/6$ and $d_3<n/2$. Hence $2<n/d_3<6$, so $n/d_3\\in\\{3,4,5\\}$.\n\nIf $n/d_3=3$, then $3\\mid n$ and $2\\mid n$, so $6\\mid n$.\n\nIf $n/d_3=4$, then $d_3=n/4$ and $d_1+d_2=n/4$.\nThus $n/8<d_2<n/4$, so $4<n/d_2<8$, i.e. $n/d_2\\in\\{5,6,7\\}$.\nIf $n/d_2=5$, then $5\\mid n$ and $4\\mid n$, so $20\\mid n$.\nIf $n/d_2=6$, then $6\\mid n$.\nIf $n/d_2=7$, then $d_2=n/7$ and $d_1=n/4-n/7=3n/28$,\nso $n/d_1=28/3$ is not an integer, impossible.\n\nIf $n/d_3=5$, then $d_3=n/5$ and $d_1+d_2=3n/10$.\nThus $3n/20<d_2<n/5$, so $5<n/d_2<20/3$, hence $n/d_2=6$.\nThen $d_2=n/6$ and $d_1=3n/10-n/6=2n/15$,\nso $n/d_1=15/2$ is not an integer, impossible.\n\nHence (A) implies $6\\mid n$ or $20\\mid n$.\n\nConversely, if $6\\mid n$, then $n/6,n/3,n/2,n$ are distinct\ndivisors with sum $2n$. If $20\\mid n$, then $n/20,n/5,n/4,n/2$\nare distinct divisors with sum $n$.\n\nTherefore such $x,y,z,w$ exist iff\n\n\\[\n\\boxed{6\\mid n \\text{ or } 20\\mid n}\n\\]",
+      "reasoning_len": 39979
+    },
+    {
+      "id": "kmo_2nd_02",
+      "exam": "02_kmo_2nd_high",
+      "title": "39th KMO 2025 2nd Round High #2",
+      "stage": "no_tool",
+      "seed": 42,
+      "seconds": 3089.58,
+      "turns": 1,
+      "tool_calls_count": 0,
+      "tool_calls": [],
+      "boxed": null,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 358,
+        "completion_tokens": 74427,
+        "total_tokens": 74785
+      },
+      "response": "Put $E$ at the origin, $BE$ as the $x$-axis and $AC$ as the\n$y$-axis. Since $BE\\perp AC$ and the triangle is acute, $E$ is\ninterior to $AC$. Choose orientations so that\n\\[\nB=(p,0),\\qquad A=(0,u),\\qquad C=(0,-v),\n\\]\nwith $p,u,v>0$. Put\n\\[\nw=p^{2}-uv,\\qquad K_{0}=p^{2}+uv,\\qquad \nL_{u}=p^{2}+u^{2},\\qquad L_{v}=p^{2}+v^{2}.\n\\]\n$\\angle B$ acute gives\n$\\overrightarrow{BA}\\!\\cdot\\!\\overrightarrow{BC}=p^{2}-uv>0$,\nhence $w>0$.\n\nThe circle $\\Gamma$ through $A,B,C$ is\n\\[\nx^{2}+y^{2}+Ux+Vy+W=0 .\n\\]\nFrom $A$ and $C$, $V=v-u$ and $W=-uv$; from $B$, $U=-w/p$.\nHence\n\\[\n\\Gamma:\\quad x^{2}+y^{2}-\\frac{w}{p}x+(v-u)y-uv=0. \\tag{1}\n\\]\n\nFor $y=0$, (1) gives $x^{2}-\\frac{w}{p}x-uv=(x-p)(x+uv/p)=0$.\nThus the second intersection of $BE$ with $\\Gamma$ is\n\\[\nS=\\left(-\\frac{uv}{p},0\\right),\n\\]\nand the midpoint of $BE$ is $M=(p/2,0)$.\n\nThe projection of $C$ on $AB$ gives, with\n$(C-A)\\!\\cdot\\!(B-A)=u(u+v)$,\n\\[\nF=\\left(\\frac{pu(u+v)}{L_{u}},\\frac{uw}{L_{u}}\\right).\n\\]\nThe projection of $A$ on $BC$ gives\n$(A-B)\\!\\cdot\\!(C-B)=w$, whence\n\\[\nD=\\left(\\frac{pv(u+v)}{L_{v}},-\\frac{vw}{L_{v}}\\right).\n\\]\n\nThe line $AD$ is perpendicular to $BC$, so it is\n$A+t(v,-p)$. Substituting in (1) gives\n\\[\nt\\bigl[L_{v}t-p(u+v)-wv/p\\bigr]=0.\n\\]\nHence for $Q\\neq A$,\n\\[\nt_{Q}=\\frac{p^{2}(u+v)+vw}{pL_{v}},\\qquad\ny_{Q}=-\\frac{2vw}{L_{v}},\\qquad\nx_{Q}= \\frac{v\\bigl(p^{2}(u+v)+vw\\bigr)}{pL_{v}}. \\tag{2}\n\\]\n\nThe centre of $\\Gamma$ is $(w/2p,(u-v)/2)$; the tangent at $B$\nis\n\\[\n\\frac{K_{0}}{p}x+(v-u)y=K_{0}. \\tag{3}\n\\]\nMoreover\n\\[\nD-B=\\left(-\\frac{pw}{L_{v}},-\\frac{vw}{L_{v}}\\right)\n=-\\frac{w}{L_{v}}(p,v).\n\\]\n$X$ is on the perpendicular bisector of $BD$ iff\n$(X-B)\\!\\cdot\\!(D-B)=|D-B|^{2}/2$, i.e.\n\\[\npx+vy=\\frac{K_{0}}2. \\tag{4}\n\\]\nThe system (3)–(4) has determinant $-uL_{v}/p\\neq0$, and\n\\[\nP=\\left(\\frac{K_{0}p(u+v)}{2uL_{v}},-\\frac{K_{0}w}{2uL_{v}}\\right)\n\\]\nsatisfies both equations; hence it is the point $P$ in the\nstatement. $P\\neq Q$, since $Q\\in\\Gamma$, $Q\\neq B$, and the\ntangent meets $\\Gamma$ only at $B$.\n\nPut\n\\[\n\\alpha=p(3uv-p^{2}),\\quad \\beta=2uv^{2}-p^{2}(u+v),\\quad\n\\gamma=uvK_{0}.\n\\]\n$(\\alpha,\\beta)\\neq(0,0)$: if $\\alpha=0$ then $p^{2}=3uv$ and\n$\\beta=-uv(3u+v)\\neq0$. Direct substitution using the above\n$P$ and $Q$ gives $\\alpha x+\\beta y=\\gamma$ for both points.\nIndeed, for $P$,\n\\[\n\\alpha x_{P}+\\beta y_{P}\n =\\frac{K_{0}}{2uL_{v}}\\bigl[p(u+v)\\alpha-w\\beta\\bigr],\n\\]\nand $p(u+v)\\alpha-w\\beta=2u^{2}vL_{v}$; for $Q$, using (2),\n\\[\n\\alpha x_{Q}+\\beta y_{Q}\n =\\frac{v}{L_{v}}\\Bigl[(3uv-p^{2})\\bigl(p^{2}(u+v)+vw\\bigr)\n      -2w\\beta\\Bigr]=uvK_{0}.\n\\]\nThus line $PQ$ is\n\\[\n\\alpha x+\\beta y=\\gamma. \\tag{5}\n\\]\n\nWrite $f_{0}=(p(u+v),w)$. Then $F=\\frac{u}{L_{u}}f_{0}$ and\n$|f_{0}|^{2}=p^{2}(u+v)^{2}+w^{2}=L_{u}L_{v}$.\nThe line $FE$ is $\\{tf_{0}:t\\in\\mathbb R\\}$.\nPut\n\\[\n\\mu_{0}=-\\frac{v}{2L_{v}},\\qquad U'=\\mu_{0}f_{0}.\n\\]\n$U'$ lies on $FE$, $U'\\neq F,E$, and $S\\notin FE$.\n$F,S,M$ are non-collinear since $F_{y}>0$.\n$E$ lies between $S$ and $M$ on the $x$-axis, so $E$ is\ninterior to $(FSM)$. Let the second intersection of $FE$\nwith $(FSM)$ be $U''=t''f_{0}$. Power of $E$ gives\n\\[\nt_{F}t''|f_{0}|^{2}=ES\\cdot EM=-\\frac{uv}{2},\n\\]\nwhere $t_{F}=u/L_{u}$. Since\n$t_{F}\\mu_{0}|f_{0}|^{2}=-uv/2$, we get $t''=\\mu_{0}$.\nHence $U'$ lies on $(FSM)$.\n\nLet $s=-uv/p$, $d=U'-S=(\\mu_{0}p(u+v)-s,\\mu_{0}w)\\neq0$.\nPut $C(x,y)$ for the left side of (1). Then\n$C(S+td)=tN+t^{2}|d|^{2}$, where\n\\[\nN=\\Bigl(-\\frac{K_{0}}p\\Bigr)d_{x}+(v-u)d_{y}.\n\\]\nSince $-K_{0}(u+v)+w(v-u)=-2uL_{v}$,\n\\[\nN=-2uL_{v}\\mu_{0}-\\frac{uvK_{0}}{p^{2}},\\qquad\n-N=2uL_{v}\\mu_{0}+\\frac{uvK_{0}}{p^{2}}=\\frac{u^{2}v^{2}}{p^{2}}\\neq0.\n\\]\nHence $t_{T}=-N/|d|^{2}\\neq0$ gives a second point\n$T'=S+t_{T}d\\in\\Gamma$, $T'\\neq S$.\n\nLet $C_{2}=\\alpha p(u+v)+\\beta w$. Then\n$\\alpha d_{x}+\\beta d_{y}=\\mu_{0}C_{2}+uv(2uv-w)$ and\n$\\gamma-\\alpha s=4u^{2}v^{2}$. Also\n\\[\n|d|^{2}=L_{u}L_{v}\\mu_{0}^{2}+2uv(u+v)\\mu_{0}+\\frac{u^{2}v^{2}}{p^{2}}.\n\\]\nNow\n\\[\nC_{2}=2\\bigl[-p^{4}(u+v)+uv(2u+3v)p^{2}-u^{2}v^{3}\\bigr],\n\\]\nso\n\\[\n\\mu_{0}C_{2}+uv(2uv-w)\n =\\frac{v^{2}}{L_{v}}\\bigl[p^{4}+p^{2}u^{2}-4p^{2}uv+4u^{2}v^{2}\\bigr].\n\\]\nThe same expression equals $4p^{2}|d|^{2}$ upon inserting\n$\\mu_{0}$. Consequently\n\\[\n(-N)(\\alpha d_{x}+\\beta d_{y})=(\\gamma-\\alpha s)|d|^{2},\n\\]\nand $T'$ satisfies (5): $T'\\in PQ\\cap\\Gamma$.\n\nFrom (2),\n\\[\nQ-S=\\frac{2v}{L_{v}}\\bigl(p(u+v),-w\\bigr).\n\\]\nIf $T'=Q$ then $U'$ would lie on $SQ$, forcing\n$\\mu_{0}=-uv/(2p^{2}(u+v))$, i.e. $p^{2}=uv$, impossible.\nThus $T'\\neq Q$; $T'$ is the second intersection $T$ of $PQ$\nwith $\\Gamma$. Hence $U'$ lies on $ST$ and on $FE$.\nSince $S\\notin FE$, the intersection $U=FE\\cap ST$ is unique,\nso $U'=U$.\n\nTherefore $U$ lies on the circumcircle of $FSM$, i.e. the\ncircumcircle of $FUS$ passes through $M$, the midpoint of $BE$.\n∎",
+      "reasoning_len": 190818
+    },
+    {
+      "id": "kmo_2nd_03",
+      "exam": "02_kmo_2nd_high",
+      "title": "39th KMO 2025 2nd Round High #3",
+      "stage": "no_tool",
+      "seed": 42,
+      "seconds": 376.51,
+      "turns": 1,
+      "tool_calls_count": 0,
+      "tool_calls": [],
+      "boxed": "p_1 < \\frac{3k^2}{4}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 356,
+        "completion_tokens": 8770,
+        "total_tokens": 9126
+      },
+      "response": "Assume $p_1=\\cdots =p_n=p$. We prove $p<3k^2/4$.\n\nIf $n=1$, then $X_1=\\{1,\\dots,k\\}$ and $p_1$ is the number of\npairs $(i,j)$ in $X_1^2$ with $i<j$, i.e. $\\binom{k}{2}=k(k-1)/2\n\\le k^2/2 < 3k^2/4$. Henceforth assume $n\\ge 2$.\n\nThen $X_t$ and $X_{t+1}$ are distinct, hence disjoint, for every $t$,\nwith $X_{n+1}=X_1$. For $i\\in X_t$, $j\\in X_{t+1}$ we have either\n$i<j$ or $i>j$. Define\n$$\nq_t=\\#\\{(i,j): i\\in X_t,\\ j\\in X_{t+1},\\ i>j\\}.\n$$\nThen\n$$\np_t+q_t=k^2\\qquad\\text{for all }t.\n$$\n\nSuppose for contradiction that $p\\ge 3k^2/4$. Then for all $t$,\n$$\nq_t = k^2-p_t = k^2-p \\le \\frac{k^2}{4}. \\tag{1}\n$$\n\nWrite the elements of $X_t$ in increasing order as\n$$\nx_{t,1}<x_{t,2}<\\cdots <x_{t,k}.\n$$\nChoose\n$$\nm=\\left\\lfloor\\frac{k}{2}\\right\\rfloor+1.\n$$\nWe claim\n$$\nm(k-m+1)>\\frac{k^2}{4}. \\tag{2}\n$$\nIndeed, if $k=2r$ then $m=r+1$ and\n$m(k-m+1)=(r+1)r=r^2+r>r^2=k^2/4$.\nIf $k=2r+1$ then $m=r+1$ and\n$m(k-m+1)=(r+1)^2>(2r+1)^2/4=k^2/4$ since $2r+2>2r+1$.\n\nWe show that $x_{t,m}<x_{t+1,m}$ for every $t$.\nSince $X_t\\cap X_{t+1}=\\varnothing$, we have $x_{t,m}\\ne x_{t+1,m}$.\nSuppose instead $x_{t,m}>x_{t+1,m}$. Then for any $s\\ge m$ and\n$r\\le m$,\n$$\nx_{t,s}\\ge x_{t,m}>x_{t+1,m}\\ge x_{t+1,r}.\n$$\nThus all $(k-m+1)m$ pairs $(x_{t,s},x_{t+1,r})$ with $s\\ge m$,\n$r\\le m$ satisfy $x_{t,s}>x_{t+1,r}$ and are counted in $q_t$.\nHence $q_t\\ge m(k-m+1)$. By (2) this gives $q_t>k^2/4$,\ncontradicting (1). Therefore $x_{t,m}<x_{t+1,m}$.\n\nApplying this for $t=1,\\dots,n$ gives\n$$\nx_{1,m}<x_{2,m}<\\cdots <x_{n,m}<x_{1,m},\n$$\nwhich is impossible. Hence the assumption $p\\ge 3k^2/4$ is false.\n\nTherefore\n$$\n\\boxed{p_1 < \\frac{3k^2}{4}}\n$$\nas required. ∎",
+      "reasoning_len": 21944
+    },
+    {
+      "id": "kmo_2nd_04",
+      "exam": "02_kmo_2nd_high",
+      "title": "39th KMO 2025 2nd Round High #4",
+      "stage": "no_tool",
+      "seed": 42,
+      "seconds": 429.54,
+      "turns": 1,
+      "tool_calls_count": 0,
+      "tool_calls": [],
+      "boxed": "f(x)=x+c\\ \\text{for }c\\in\\mathbb{N}_0",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 315,
+        "completion_tokens": 10048,
+        "total_tokens": 10363
+      },
+      "response": "Let $P(a,b,c)$ be the assertion\n$$f^{(a)}(b)+f^{(b)}(c)+f^{(c)}(a)=f^{(a+b+c)}(a+b+c).$$\nPut $h(n)=f^{(n)}(0)$. Then $h(0)=0$ and $h(n)\\in\\mathbb N_0$.\n\n$P(a,0,0)$ gives\n$$f^{(a)}(0)+f^{(0)}(0)+f^{(0)}(a)=f^{(a)}(a),$$\ni.e.\n\\begin{equation}\nf^{(a)}(a)=a+h(a) \\tag{1}\n\\end{equation}\nfor all $a$.\n\n$P(a,b,0)$ gives\n$$f^{(a)}(b)+f^{(b)}(0)+f^{(0)}(a)=f^{(a+b)}(a+b).$$\nUsing (1),\n$$f^{(a)}(b)+h(b)+a=a+b+h(a+b),$$\nhence\n\\begin{equation}\nf^{(a)}(b)=b+h(a+b)-h(b) \\tag{2}\n\\end{equation}\nfor all $a,b\\in\\mathbb N_0$.\n\nIn particular with $a=1$, defining $d(n)=h(n+1)-h(n)$,\n\\begin{equation}\nf(x)=x+d(x)\\qquad x\\in\\mathbb N_0. \\tag{3}\n\\end{equation}\n\nNow use (2) in general $P(a,b,c)$. By (1) the right hand side is\n$a+b+c+h(a+b+c)$, while the left hand side is\n\\begin{align*}\n&[b+h(a+b)-h(b)]+[c+h(b+c)-h(c)]+[a+h(c+a)-h(a)]\\\\\n&\\qquad =a+b+c+h(a+b)-h(b)+h(b+c)-h(c)+h(c+a)-h(a).\n\\end{align*}\nHence $P(a,b,c)$ is equivalent to\n\\begin{equation}\nh(a+b)+h(b+c)+h(c+a)=h(a)+h(b)+h(c)+h(a+b+c) \\tag{4}\n\\end{equation}\nfor all $a,b,c$.\n\nDefine\n$$p(x,y)=h(x+y)-h(x)-h(y).$$\nThen $p$ is symmetric and $p(x,0)=0$.\nWrite $h(a+b)=h(a)+h(b)+p(a,b)$ etc., and\n$h(a+b+c)=h(a)+h(b)+h(c)+p(b,c)+p(a,b+c)$.\nSubstituting in (4) gives\n$$p(a,b)+p(c,a)=p(a,b+c).$$\nBy symmetry,\n\\begin{equation}\np(a,b+c)=p(a,b)+p(a,c)\\qquad\\forall a,b,c. \\tag{5}\n\\end{equation}\n\nFix $a$. Then $q(b)=p(a,b)$ satisfies $q(b+c)=q(b)+q(c)$ and\n$q(0)=0$. By induction $q(n)=nq(1)$, i.e.\n$$p(a,b)=b\\,p(a,1)\\qquad\\forall a,b.$$\nLet $t=p(1,1)=h(2)-2h(1)\\in\\mathbb Z$. Then\n$p(a,1)=p(1,a)=a\\,p(1,1)=at$, so\n\\begin{equation}\np(a,b)=tab\\qquad\\forall a,b. \\tag{6}\n\\end{equation}\n\nPut $c_0=h(1)$. From (6) with $b=1$,\n$$h(n+1)=h(n)+c_0+tn\\qquad n\\in\\mathbb N_0.$$\nInduction gives\n\\begin{equation}\nh(n)=c_0 n+t\\frac{n(n-1)}2\\qquad n\\in\\mathbb N_0, \\tag{7}\n\\end{equation}\nand hence\n\\begin{equation}\nd(n)=h(n+1)-h(n)=c_0+tn. \\tag{8}\n\\end{equation}\n\nWe also use iteration consistency. By (2) and (3),\nfor $a,b\\in\\mathbb N_0$,\n\\begin{align*}\nf^{(a+1)}(b)&=b+h(a+b+1)-h(b),\\\\\nf^{(a+1)}(b)&=f\\bigl(f^{(a)}(b)\\bigr)\n =f^{(a)}(b)+d\\bigl(f^{(a)}(b)\\bigr)\\\\\n&=b+h(a+b)-h(b)+d\\bigl(f^{(a)}(b)\\bigr).\n\\end{align*}\nThus $d(a+b)=d\\bigl(f^{(a)}(b)\\bigr)$. Taking $b=0$,\n\\begin{equation}\nd(n)=d(h(n))\\qquad\\forall n\\in\\mathbb N_0. \\tag{9}\n\\end{equation}\n\nBy (8), (9) becomes $c_0+tn=c_0+t h(n)$, i.e. $t\\,n=t\\,h(n)$\nfor all $n$. If $t\\neq0$, then $h(n)=n$ for all $n$.\nThen $c_0=h(1)=1$ and by (7) $h(2)=2c_0+t=2$, forcing $t=0$,\ncontradiction. Hence $t=0$.\n\nThen (7) gives $h(n)=c_0 n$ and by (3), $d(n)=c_0$, so\n$$f(x)=x+c_0\\qquad x\\in\\mathbb N_0,$$\nwhere $c_0=h(1)=f(0)\\in\\mathbb N_0$.\n\nConversely, for $f(x)=x+t$ with $t\\in\\mathbb N_0$,\n$f^{(k)}(x)=x+kt$ by induction, so\n$$f^{(a)}(b)+f^{(b)}(c)+f^{(c)}(a)\n =(a+b+c)+t(a+b+c)=f^{(a+b+c)}(a+b+c).$$\n\nThus the solutions are exactly the translations.\n\n\\boxed{f(x)=x+c\\ \\text{for }c\\in\\mathbb{N}_0}",
+      "reasoning_len": 24139
+    },
+    {
+      "id": "kmo_2nd_05",
+      "exam": "02_kmo_2nd_high",
+      "title": "39th KMO 2025 2nd Round High #5",
+      "stage": "no_tool",
+      "seed": 42,
+      "seconds": 762.8,
+      "turns": 1,
+      "tool_calls_count": 0,
+      "tool_calls": [],
+      "boxed": null,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 318,
+        "completion_tokens": 18102,
+        "total_tokens": 18420
+      },
+      "response": "Let $AD=BD=b>0$; then $CD=2b$.\n$P$ lies on the segment $AD$ and $P\\ne A,D$, so the order on\n$AD$ is $D\\!-\\!P\\!-\\!A$. Let $M$ be the midpoint of $PD$; then\nthe order is $D\\!-\\!M\\!-\\!P\\!-\\!A$, and\n\\[\nDM=\\frac{DP}{2}<\\frac{AD}{2}=\\frac{CD}{4}<CD,\\qquad DM>0.\n\\]\n\nThe line $AD$ meets $BC$ only at $D$, and $M\\ne D$ lies on $AD$,\nso $M\\notin BC$; hence $MDC$ is a non-degenerate triangle and\nits incenter $J$ is well defined. Also $A,B,P$ are non-collinear,\nsince the line $AP$ is $AD$ and $D\\notin AB$; thus both\ncircumcircles $(MJC)$ and $(ABP)$ are defined.\n\nDefine $E$ on the segment $DC$ by\n\\[\nDE=DM.\n\\]\nThis is possible since $0<DM<CD$, and $D\\!-\\!E\\!-\\!C$ in that\norder, with $E\\ne D,C$.\n\nPut $\\varphi=\\angle ADC$. Since $M$ lies on the segment $AD$,\nthe ray $DM$ is the ray $DA$, so\n\\[\n\\angle MDC=\\varphi.\n\\]\n\nWe show that $E$ lies on $(MJC)$.\n\nSince $J$ is the incenter of $MDC$, $MJ$ bisects $\\angle DMC$\nand $CJ$ bisects $\\angle DCM$. Hence in triangle $MJC$,\n\\[\n\\angle JMC=\\tfrac12\\angle DMC,\\qquad\n\\angle JCM=\\tfrac12\\angle DCM,\n\\]\nand $\\angle DMC+\\angle DCM=180^\\circ-\\varphi$. Therefore\n\\[\n\\angle MJC\n=180^\\circ-\\tfrac12\\bigl(\\angle DMC+\\angle DCM\\bigr)\n=90^\\circ+\\frac{\\varphi}{2}. \\tag{1}\n\\]\n\nTriangle $DME$ is isosceles with $DM=DE$ and vertex angle\n$\\angle MDE=\\varphi$. Hence\n\\[\n\\angle DEM=\\frac{180^\\circ-\\varphi}{2}=90^\\circ-\\frac{\\varphi}{2}.\n\\]\nSince $D,E,C$ are collinear with $E$ between $D$ and $C$,\n\\[\n\\angle MEC=180^\\circ-\\angle DEM=90^\\circ+\\frac{\\varphi}{2}. \\tag{2}\n\\]\nFrom (1) and (2), $\\angle MJC=\\angle MEC$.\n\nMoreover $J$ is interior to triangle $MDC$, so $J$ and $D$ lie\non the same open side of the line $MC$. The segment $DC$ meets\nthe line $MC$ only at $C$, so $E\\ne C$ on $DC$ also lies on the\nsame side as $D$. Thus $J$ and $E$ lie on the same side of $MC$\nand subtend equal angles over $MC$. By the converse of the\ninscribed-angle theorem, $M,J,C,E$ are concyclic; i.e. $E\\in (MJC)$.\n\nNow compute the powers of $D$. The line $AD$ meets $(ABP)$ at\nthe two distinct points $A$ and $P$, and $D\\!-\\!P\\!-\\!A$.\nHence, by the power of a point,\n\\[\n\\operatorname{Pow}_D(ABP)=DP\\cdot DA.\n\\]\nThe line $DC$ meets $(MJC)$ at the two distinct points $C$\nand $E$, and $D\\!-\\!E\\!-\\!C$. Hence\n\\[\n\\operatorname{Pow}_D(MJC)=DE\\cdot DC.\n\\]\nBut $DE=DM=DP/2$ and $DC=2AD$, so\n\\[\nDE\\cdot DC=\\frac{DP}{2}\\cdot 2AD=DP\\cdot DA.\n\\]\nThus\n\\[\n\\operatorname{Pow}_D(MJC)=\\operatorname{Pow}_D(ABP). \\tag{3}\n\\]\n\nThe two circles are distinct: $M\\in (MJC)$, but the line $AD$\nmeets $(ABP)$ only at $A$ and $P$, and $M$ is distinct from\nboth. Let $O_1,O_2$ be their centers and $r_1,r_2$ their radii.\nIf $O_1=O_2$, a common point $Q$ would give $r_1=r_2$ and the\ncircles would coincide, which they do not. Hence $O_1\\ne O_2$.\n\nFor a point $X$ with position vector $x$, its power with\nrespect to the $i$-th circle is $|x-o_i|^2-r_i^2$, where $o_i$\nis the position vector of $O_i$. Thus\n\\[\n\\operatorname{Pow}_1(X)-\\operatorname{Pow}_2(X)\n=2x\\cdot(o_2-o_1)+|o_1|^2-|o_2|^2-r_1^2+r_2^2,\n\\]\na non-constant affine function since $o_2\\ne o_1$. Its zero\nset is therefore a line. The points $Q$ and $R$ lie on both\ncircles, so they have power $0$ with respect to both and lie\non this zero set. Since $Q\\ne R$, the zero set is the line $QR$.\nBy (3), $D$ also lies on this zero set. Hence $D$ lies on the\nline $QR$, i.e. $D,Q,R$ are collinear. ∎",
+      "reasoning_len": 59200
+    },
+    {
+      "id": "kmo_2nd_06",
+      "exam": "02_kmo_2nd_high",
+      "title": "39th KMO 2025 2nd Round High #6",
+      "stage": "no_tool",
+      "seed": 42,
+      "seconds": 175.47,
+      "turns": 1,
+      "tool_calls_count": 0,
+      "tool_calls": [],
+      "boxed": "2",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 325,
+        "completion_tokens": 4127,
+        "total_tokens": 4452
+      },
+      "response": "Let $a_i=\\sqrt{x_i}$ for $i=1,\\dots,99$. Then\n$0<a_1<a_2<\\cdots<a_{99}$ and $\\sqrt{x_i-x_{i-1}}=\\sqrt{a_i^2-a_{i-1}^2}$.\nThe inequality becomes\n\\[\n3a_1+4\\sum_{i=2}^{99}\\sqrt{a_i^2-a_{i-1}^2}\n\\le c\\sum_{i=2}^{98} a_i +5a_{99}.\n\\]\n\nFor $0<u<v$ we claim\n\\[\n4\\sqrt{v^2-u^2}\\le 5v-3u,\n\\]\nwith equality iff $3v=5u$. Indeed $5v-3u>2v>0$, so both sides are\nnonnegative and\n\\[\n(5v-3u)^2-16(v^2-u^2)=9v^2-30vu+25u^2=(3v-5u)^2\\ge 0.\n\\]\n\nApply this to $u=a_{i-1}$, $v=a_i$ and sum for $i=2,\\dots,99$:\n\\[\n4\\sum_{i=2}^{99}\\sqrt{a_i^2-a_{i-1}^2}\n\\le \\sum_{i=2}^{99}(5a_i-3a_{i-1})\n=5a_{99}+2\\sum_{i=2}^{98}a_i-3a_1.\n\\]\nHence\n\\[\n3a_1+4\\sum_{i=2}^{99}\\sqrt{a_i^2-a_{i-1}^2}\n\\le 5a_{99}+2\\sum_{i=2}^{98}a_i,\n\\]\nso $c=2$ works.\n\nTo see optimality, take $a_i=\\left(\\frac53\\right)^{i-1}$, i.e.\n$x_i=\\left(\\frac{25}{9}\\right)^{i-1}$. Then $3a_i-5a_{i-1}=0$ for\n$i\\ge 2$, so equality holds in the estimate above, giving\n\\[\n3a_1+4\\sum_{i=2}^{99}\\sqrt{a_i^2-a_{i-1}^2}\n=5a_{99}+2\\sum_{i=2}^{98}a_i.\n\\]\nIf $c<2$, the right-hand side with $c$ is strictly smaller, since\n$\\sum_{i=2}^{98}a_i>0$. Thus no $c<2$ works.\n\nTherefore the smallest such $c$ is $\\boxed{2}$.",
+      "reasoning_len": 9999
+    },
+    {
+      "id": "kmo_2nd_07",
+      "exam": "02_kmo_2nd_high",
+      "title": "39th KMO 2025 2nd Round High #7",
+      "stage": "no_tool",
+      "seed": 42,
+      "seconds": 179.28,
+      "turns": 1,
+      "tool_calls_count": 0,
+      "tool_calls": [],
+      "boxed": null,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 325,
+        "completion_tokens": 4215,
+        "total_tokens": 4540
+      },
+      "response": "Label the clubs $1,\\dots ,6n$. A student's choice is a subset\n$A\\subseteq \\{1,\\dots ,6n\\}$. For $A,B$ subsets, let\n$$\nd(A,B)=|A\\triangle B|\n$$\nbe the number of clubs belonging to exactly one of $A,B$.\nWe need subsets $A_1,\\dots ,A_M$ such that\n$$\nd(A_p,A_q)\\ge n\\qquad\\text{for }p\\ne q.\n$$\n\nPut\n$$\nS=\\sum_{i=0}^{n-1}\\binom{6n}{i}.\n$$\nThe total number of subsets is $2^{6n}$.\n\nFix $A$. The map $B\\mapsto A\\triangle B$ is a bijection between\nsubsets $B$ and subsets $D\\subseteq\\{1,\\dots ,6n\\}$, with inverse\n$D\\mapsto A\\triangle D$, and $d(A,B)=|D|$.\nHence the number of $B$ with $d(A,B)=i$ is $\\binom{6n}{i}$,\nand the number of $B$ with $d(A,B)\\le n-1$ is\n$$\n\\sum_{i=0}^{n-1}\\binom{6n}{i}=S.\n$$\nIn particular $S\\ge \\binom{6n}{0}=1$.\n\nWe construct $A_1,\\dots ,A_M$ greedily. Choose $A_1$ arbitrarily.\nSuppose $k<M$ and $A_1,\\dots ,A_k$ have been chosen with pairwise\ndistance at least $n$. Let\n$$\n\\mathcal B_j=\\{B: d(B,A_j)\\le n-1\\},\\qquad 1\\le j\\le k.\n$$\nBy the above, $|\\mathcal B_j|=S$ for each $j$. Any $A_{k+1}$ outside\n$\\bigcup_{j=1}^k\\mathcal B_j$ will be at distance at least $n$\nfrom all previous $A_j$.\n\nBut by the union bound,\n$$\n\\left|\\bigcup_{j=1}^k \\mathcal B_j\\right|\n\\le \\sum_{j=1}^k |\\mathcal B_j| = kS\n\\le (M-1)S = MS-S \\le 2^{6n}-S < 2^{6n},\n$$\nusing the hypothesis $MS\\le 2^{6n}$ and $S\\ge 1$.\nThus $\\bigcup_{j=1}^k\\mathcal B_j$ is not all subsets, so we can\nchoose $A_{k+1}\\notin\\bigcup_{j=1}^k\\mathcal B_j$.\n\nContinuing this way we obtain $A_1,\\dots ,A_M$ with pairwise\ndistance at least $n$. Assigning $A_p$ to the $p$-th student gives\nthe required choice. ∎",
+      "reasoning_len": 13370
+    },
+    {
+      "id": "kmo_2nd_08",
+      "exam": "02_kmo_2nd_high",
+      "title": "39th KMO 2025 2nd Round High #8",
+      "stage": "no_tool",
+      "seed": 42,
+      "seconds": 896.23,
+      "turns": 1,
+      "tool_calls_count": 0,
+      "tool_calls": [],
+      "boxed": null,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 326,
+        "completion_tokens": 21341,
+        "total_tokens": 21667
+      },
+      "response": "Put $N=n(n-1)$. Since $N>n$ for $n\\ge 3$ and\n$N\\mid N(N-1)$, the set of $m>n$ with $N\\mid m(m-1)$ is non-empty;\n$f(n)$ is well defined.\n\nWrite the prime factorisations\n\\[\nn=\\prod_{i=1}^{r}A_i,\\qquad n-1=\\prod_{j=1}^{s}B_j,\n\\]\nwhere the $A_i,B_j$ are prime powers. Let $\\mathcal P$ be the set\nof these $r+s$ numbers, $t=r+s$. They are pairwise coprime and\n$\\prod_{C\\in\\mathcal P}C=N$. Since $n\\ge 3$, $r\\ge1$ and $s\\ge1$,\nso $t\\ge2$.\n\nLemma 1. $N\\mid m(m-1)$ iff $m\\equiv 0$ or $1\\pmod C$ for every\n$C\\in\\mathcal P$.\n\nIndeed, $N\\mid m(m-1)$ iff each $C\\mid m(m-1)$.\nIf $C\\mid m$ or $C\\mid m-1$ then $C\\mid m(m-1)$; pairwise\ncoprime divisors each dividing $m(m-1)$ imply their product\ndivides it. Conversely, let $C=p^{e}$. Since $\\gcd(m,m-1)=1$,\n$p$ divides at most one of $m,m-1$. If $p\\nmid m$ then\n$\\gcd(m,p^{e})=1$, so $p^{e}\\mid m(m-1)$ gives $p^{e}\\mid m-1$;\nsimilarly if $p\\nmid m-1$ then $p^{e}\\mid m$. Hence\n$m\\equiv0$ or $1\\pmod{p^{e}}$.\n\nBy the Chinese remainder theorem, for each function\n$\\varepsilon:\\mathcal P\\to\\{0,1\\}$ there is a unique residue\n$R(\\varepsilon)\\in\\{0,\\dots,N-1\\}$ with\n\\[\nR(\\varepsilon)\\equiv \\varepsilon(C)\\pmod C\\qquad\\forall C\\in\\mathcal P.\n\\]\nDistinct $\\varepsilon$ give distinct residues, and by Lemma 1\n$m$ satisfies $N\\mid m(m-1)$ iff $m\\bmod N$ is some $R(\\varepsilon)$.\n\nThe all-$0$ function gives $0$, the all-$1$ gives $1$.\nLet $\\varepsilon_n(C)=0$ if $C\\mid n$ and $=1$ if $C\\mid n-1$.\nThen $n$ satisfies these congruences and $0\\le n<N$, so\n$R(\\varepsilon_n)=n$. Its complement\n$\\bar\\varepsilon_n(C)=1-\\varepsilon_n(C)$ is $1$ on divisors\nof $n$ and $0$ on divisors of $n-1$; $(n-1)^2$ satisfies these\nand $0<(n-1)^2<N$, so $R(\\bar\\varepsilon_n)=(n-1)^2$.\n\nCall $\\varepsilon$ mixed if it takes both values.\nFor mixed $\\varepsilon$, put\n\\[\nA=\\prod_{\\varepsilon(C)=0}C,\\qquad B=\\prod_{\\varepsilon(C)=1}C,\n\\]\nso $AB=N$, $A>1$, $B>1$, $A\\mid R(\\varepsilon)$ and\n$B\\mid R(\\varepsilon)-1$. If $R(\\varepsilon)=0$ then $B\\mid1$,\nimpossible; if $R(\\varepsilon)=1$ then $A\\mid1$, impossible.\nThus $2\\le R(\\varepsilon)\\le N-1$, $A\\le R(\\varepsilon)$,\n$B\\le R(\\varepsilon)-1$, hence\n\\[\nN=AB\\le R(\\varepsilon)(R(\\varepsilon)-1).\n\\]\nSince $x\\mapsto x(x-1)$ is strictly increasing for $x\\ge1$,\n$R(\\varepsilon)\\ge n$. Moreover $R(\\varepsilon)=n$ implies\n$\\varepsilon=\\varepsilon_n$, by uniqueness of the residues\nmod $C>1$.\n\nFor mixed $\\varepsilon$, $N+1-R(\\varepsilon)$ lies in\n$[2,N-1]$ and is $\\equiv1-\\varepsilon(C)\\pmod C$ for all $C$,\nsince $N\\equiv0\\pmod C$. Hence by uniqueness\n\\[\nR(\\bar\\varepsilon)=N+1-R(\\varepsilon),\n\\]\nso $\\min(R(\\varepsilon),R(\\bar\\varepsilon))\\le N/2$, $N$ being even.\n\nIf $t\\ge3$, there are $2^{t-1}\\ge4$ pairs\n$\\{\\varepsilon,\\bar\\varepsilon\\}$. Two of them are\n$\\{\\text{all }0,\\text{all }1\\}$ and\n$\\{\\varepsilon_n,\\bar\\varepsilon_n\\}$, which are distinct.\nChoose another pair. Its $\\varepsilon$ is mixed and\ndifferent from $\\varepsilon_n$ and $\\bar\\varepsilon_n$,\nso both $R(\\varepsilon)$ and $R(\\bar\\varepsilon)$ are $>n$\nby the above, while their minimum is $\\le N/2$.\nThat minimum satisfies the divisibility condition, so\n$f(n)\\le N/2$. Thus $f(n)>N/2$ implies $t=2$.\n\nIf $t=2$, then $n$ and $n-1$ are prime powers, $\\mathcal P=\n\\{n,n-1\\}$, and the four residues are $0,1,n,(n-1)^2$.\nNow $(n-1)^2>n$ since $(n-1)^2-n=n(n-3)+1\\ge1$,\nand $(n-1)^2<N$. Hence the smallest $m>n$ with\n$m\\bmod N$ in this set is $(n-1)^2$, i.e.\n$f(n)=(n-1)^2$. Since $2(n-1)>n$ for $n>2$,\n\\[\nf(n)=(n-1)^2>\\frac{n(n-1)}2=\\frac N2 .\n\\]\nThus $t=2$ implies (1).\n\nIt remains to classify $t=2$. One of $n,n-1$ is even, hence\na power of $2$.\n\nCase $n=2^{k}$, $n-1=p^{a}$ with $p$ odd. Here $k\\ge2$.\nIf $a\\ge2$, then $p^{a}=2^{k}-1\\equiv3\\pmod4$.\nAn even $a$ would give $p^{a}\\equiv1\\pmod4$, so $a$ is odd,\nhence $a\\ge3$. Factor\n\\[\n2^{k}=p^{a}+1=(p+1)Q,\\qquad\nQ=p^{a-1}-p^{a-2}+\\cdots+1.\n\\]\n$Q\\mid2^{k}$ and $Q$ is odd, as a sum of $a$ odd terms with\n$a$ odd, so $Q=1$. But $Q=(p^{a}+1)/(p+1)>1$ since\n$p^{a}>p$. Contradiction. Hence $a=1$; $n-1$ is prime and\n$n=2^{k}$.\n\nCase $n=p^{a}$, $n-1=2^{k}$ with $p$ odd. If $a=1$,\n$n$ is prime of form $2^{k}+1$. Assume $a\\ge2$.\nThen\n\\[\n2^{k}=p^{a}-1=(p-1)S,\\qquad S=p^{a-1}+\\cdots+1.\n\\]\n$S>1$ divides $2^{k}$, so $S$ is even. But $S$ is a sum of\n$a$ odd terms, so $a$ is even. Write $a=2c$. Then\n\\[\n(p^{c}-1)(p^{c}+1)=2^{k},\n\\]\nboth factors powers of $2$ differing by $2$.\nWrite $p^{c}-1=2^{s}$, $p^{c}+1=2^{t}$; then\n$2^{s}(2^{t-s}-1)=2$, so $s=1$, $t=2$, $p^{c}=3$.\nThus $p=3$, $c=1$, $a=2$, $n=9$.\n\nHence $t=2$ iff $n=9$, or $n$ is a prime $2^{k}+1$, or\n$n=2^{k}$ with $n-1$ prime. All these have $t=2$,\nso they imply $f(n)>N/2$, and $f(n)>N/2$ implies $t=2$,\nhence one of them. This proves the equivalence. ∎",
+      "reasoning_len": 53223
+    }
+  ]
+}

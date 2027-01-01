@@ -25,3 +25,19 @@
 | Run | `tok_per_s` | `kv_cache_gib` | `completion_tokens` |
 | --- | ---: | ---: | ---: |
 | `r01_muse_bf16` | 25 | 20.79 | 637290 |
+
+## Qualitative Artifacts
+
+| Sample | `r01_muse_bf16` |
+| --- | --- |
+| `grade_01_kmc_d1_07_tools` | [text](raw/r01_muse_bf16/artifacts/grade_01_kmc_d1_07_tools.md) |
+| `grade_01_kmc_no_tool` | [text](raw/r01_muse_bf16/artifacts/grade_01_kmc_no_tool.md) |
+| `grade_02_kmo_no_tool` | [text](raw/r01_muse_bf16/artifacts/grade_02_kmo_no_tool.md) |
+| `grade_03_imo_no_tool` | [text](raw/r01_muse_bf16/artifacts/grade_03_imo_no_tool.md) |
+| `muse_orig_01_kmc_calc` | [data](raw/r01_muse_bf16/artifacts/muse_orig_01_kmc_calc.json) |
+| `muse_orig_01_kmc_no_tool` | [data](raw/r01_muse_bf16/artifacts/muse_orig_01_kmc_no_tool.json) |
+| `muse_orig_01_kmc_numerical` | [data](raw/r01_muse_bf16/artifacts/muse_orig_01_kmc_numerical.json) |
+| `muse_orig_02_kmo_2nd_high_no_tool` | [data](raw/r01_muse_bf16/artifacts/muse_orig_02_kmo_2nd_high_no_tool.json) |
+| `muse_orig_03_imo_2026_no_tool` | [data](raw/r01_muse_bf16/artifacts/muse_orig_03_imo_2026_no_tool.json) |
+| `q0_muse_orig` | [data](raw/r01_muse_bf16/artifacts/q0_muse_orig.json) |
+| `q0_profile` | [data](raw/r01_muse_bf16/artifacts/q0_profile.json) |

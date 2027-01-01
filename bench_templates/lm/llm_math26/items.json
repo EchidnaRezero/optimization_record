@@ -1,0 +1,225 @@
+{
+  "note": "Problem statements are intentionally omitted. Supply a local manifest matching these IDs (and statement_sha256_16) to reproduce runs.",
+  "math26_count": 26,
+  "putnam_2026_count": 12,
+  "math26": [
+    {
+      "id": "kmc_d1_01",
+      "exam": "01_kmc",
+      "title": "44th KMC 2026 Div 1 #1",
+      "statement_sha256_16": "c081d7a220cecee3"
+    },
+    {
+      "id": "kmc_d1_02",
+      "exam": "01_kmc",
+      "title": "44th KMC 2026 Div 1 #2",
+      "statement_sha256_16": "b3d4518b5d158bf4"
+    },
+    {
+      "id": "kmc_d1_03",
+      "exam": "01_kmc",
+      "title": "44th KMC 2026 Div 1 #3",
+      "statement_sha256_16": "de584a5aa9045b3a"
+    },
+    {
+      "id": "kmc_d1_04",
+      "exam": "01_kmc",
+      "title": "44th KMC 2026 Div 1 #4 (= Div 2 #4)",
+      "statement_sha256_16": "2bbb0bf200fa5646"
+    },
+    {
+      "id": "kmc_d1_05",
+      "exam": "01_kmc",
+      "title": "44th KMC 2026 Div 1 #5",
+      "statement_sha256_16": "8cd6d35e49f9ade0"
+    },
+    {
+      "id": "kmc_d1_06",
+      "exam": "01_kmc",
+      "title": "44th KMC 2026 Div 1 #6 (= Div 2 #7)",
+      "statement_sha256_16": "1eda9d8343026dcb"
+    },
+    {
+      "id": "kmc_d1_07",
+      "exam": "01_kmc",
+      "title": "44th KMC 2026 Div 1 #7",
+      "statement_sha256_16": "60f75ef12344854e"
+    },
+    {
+      "id": "kmc_d2_01",
+      "exam": "01_kmc",
+      "title": "44th KMC 2026 Div 2 #1",
+      "statement_sha256_16": "dfd83fd684c9b0dd"
+    },
+    {
+      "id": "kmc_d2_02",
+      "exam": "01_kmc",
+      "title": "44th KMC 2026 Div 2 #2",
+      "statement_sha256_16": "7ab4c8cf43a909dc"
+    },
+    {
+      "id": "kmc_d2_03",
+      "exam": "01_kmc",
+      "title": "44th KMC 2026 Div 2 #3",
+      "statement_sha256_16": "af2fbe12ae29a2fd"
+    },
+    {
+      "id": "kmc_d2_05",
+      "exam": "01_kmc",
+      "title": "44th KMC 2026 Div 2 #5",
+      "statement_sha256_16": "b5ef5e7bb08ebdda"
+    },
+    {
+      "id": "kmc_d2_06",
+      "exam": "01_kmc",
+      "title": "44th KMC 2026 Div 2 #6",
+      "statement_sha256_16": "a7a927341b132da5"
+    },
+    {
+      "id": "kmo_2nd_01",
+      "exam": "02_kmo_2nd_high",
+      "title": "39th KMO 2025 2nd Round High #1",
+      "statement_sha256_16": "9d7705297976465d"
+    },
+    {
+      "id": "kmo_2nd_02",
+      "exam": "02_kmo_2nd_high",
+      "title": "39th KMO 2025 2nd Round High #2",
+      "statement_sha256_16": "d77dd3a4f31eab02"
+    },
+    {
+      "id": "kmo_2nd_03",
+      "exam": "02_kmo_2nd_high",
+      "title": "39th KMO 2025 2nd Round High #3",
+      "statement_sha256_16": "426b7c4d7a56b243"
+    },
+    {
+      "id": "kmo_2nd_04",
+      "exam": "02_kmo_2nd_high",
+      "title": "39th KMO 2025 2nd Round High #4",
+      "statement_sha256_16": "2015970bd9bc0607"
+    },
+    {
+      "id": "kmo_2nd_05",
+      "exam": "02_kmo_2nd_high",
+      "title": "39th KMO 2025 2nd Round High #5",
+      "statement_sha256_16": "832695eaf1387c57"
+    },
+    {
+      "id": "kmo_2nd_06",
+      "exam": "02_kmo_2nd_high",
+      "title": "39th KMO 2025 2nd Round High #6",
+      "statement_sha256_16": "eab76086225cba50"
+    },
+    {
+      "id": "kmo_2nd_07",
+      "exam": "02_kmo_2nd_high",
+      "title": "39th KMO 2025 2nd Round High #7",
+      "statement_sha256_16": "ca9807f853f9925e"
+    },
+    {
+      "id": "kmo_2nd_08",
+      "exam": "02_kmo_2nd_high",
+      "title": "39th KMO 2025 2nd Round High #8",
+      "statement_sha256_16": "73adce9dc34e3326"
+    },
+    {
+      "id": "imo_2026_01",
+      "exam": "03_imo_2026",
+      "title": "IMO 2026 #1",
+      "statement_sha256_16": "d157c034a72e0d01"
+    },
+    {
+      "id": "imo_2026_02",
+      "exam": "03_imo_2026",
+      "title": "IMO 2026 #2",
+      "statement_sha256_16": "f32c9d79c12fafdf"
+    },
+    {
+      "id": "imo_2026_03",
+      "exam": "03_imo_2026",
+      "title": "IMO 2026 #3",
+      "statement_sha256_16": "f19b0400f7a0171a"
+    },
+    {
+      "id": "imo_2026_04",
+      "exam": "03_imo_2026",
+      "title": "IMO 2026 #4",
+      "statement_sha256_16": "afa00645fd0fef7e"
+    },
+    {
+      "id": "imo_2026_05",
+      "exam": "03_imo_2026",
+      "title": "IMO 2026 #5",
+      "statement_sha256_16": "1674039d8f45160b"
+    },
+    {
+      "id": "imo_2026_06",
+      "exam": "03_imo_2026",
+      "title": "IMO 2026 #6",
+      "statement_sha256_16": "84761fdee14b4c02"
+    }
+  ],
+  "putnam_2026": [
+    {
+      "id": "putnam_2026_a1",
+      "exam": "04_putnam_2026",
+      "title": "87th William Lowell Putnam Mathematical Competition 2026 A1"
+    },
+    {
+      "id": "putnam_2026_a2",
+      "exam": "04_putnam_2026",
+      "title": "87th William Lowell Putnam Mathematical Competition 2026 A2"
+    },
+    {
+      "id": "putnam_2026_a3",
+      "exam": "04_putnam_2026",
+      "title": "87th William Lowell Putnam Mathematical Competition 2026 A3"
+    },
+    {
+      "id": "putnam_2026_b1",
+      "exam": "04_putnam_2026",
+      "title": "87th William Lowell Putnam Mathematical Competition 2026 B1"
+    },
+    {
+      "id": "putnam_2026_b2",
+      "exam": "04_putnam_2026",
+      "title": "87th William Lowell Putnam Mathematical Competition 2026 B2"
+    },
+    {
+      "id": "putnam_2026_b3",
+      "exam": "04_putnam_2026",
+      "title": "87th William Lowell Putnam Mathematical Competition 2026 B3"
+    },
+    {
+      "id": "putnam_2026_c1",
+      "exam": "04_putnam_2026",
+      "title": "87th William Lowell Putnam Mathematical Competition 2026 C1"
+    },
+    {
+      "id": "putnam_2026_c2",
+      "exam": "04_putnam_2026",
+      "title": "87th William Lowell Putnam Mathematical Competition 2026 C2"
+    },
+    {
+      "id": "putnam_2026_c3",
+      "exam": "04_putnam_2026",
+      "title": "87th William Lowell Putnam Mathematical Competition 2026 C3"
+    },
+    {
+      "id": "putnam_2026_d1",
+      "exam": "04_putnam_2026",
+      "title": "87th William Lowell Putnam Mathematical Competition 2026 D1"
+    },
+    {
+      "id": "putnam_2026_d2",
+      "exam": "04_putnam_2026",
+      "title": "87th William Lowell Putnam Mathematical Competition 2026 D2"
+    },
+    {
+      "id": "putnam_2026_d3",
+      "exam": "04_putnam_2026",
+      "title": "87th William Lowell Putnam Mathematical Competition 2026 D3"
+    }
+  ]
+}

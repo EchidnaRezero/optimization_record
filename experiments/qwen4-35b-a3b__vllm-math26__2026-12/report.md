@@ -25,3 +25,25 @@
 | Run | `tok_per_s` | `kv_cache_gib` | `completion_tokens` |
 | --- | ---: | ---: | ---: |
 | `r01_qwen4_fp8` | 155.9 | 46.7 | 1212271 |
+
+## Qualitative Artifacts
+
+| Sample | `r01_qwen4_fp8` |
+| --- | --- |
+| `grade_01_kmc_d1_06_tools` | [text](raw/r01_qwen4_fp8/artifacts/grade_01_kmc_d1_06_tools.md) |
+| `grade_01_kmc_no_tool` | [text](raw/r01_qwen4_fp8/artifacts/grade_01_kmc_no_tool.md) |
+| `grade_02_kmo_03_04_calc` | [text](raw/r01_qwen4_fp8/artifacts/grade_02_kmo_03_04_calc.md) |
+| `grade_02_kmo_03_04_numerical` | [text](raw/r01_qwen4_fp8/artifacts/grade_02_kmo_03_04_numerical.md) |
+| `grade_02_kmo_bf16_no_tool` | [text](raw/r01_qwen4_fp8/artifacts/grade_02_kmo_bf16_no_tool.md) |
+| `grade_02_kmo_no_tool` | [text](raw/r01_qwen4_fp8/artifacts/grade_02_kmo_no_tool.md) |
+| `grade_03_imo_no_tool` | [text](raw/r01_qwen4_fp8/artifacts/grade_03_imo_no_tool.md) |
+| `q0_profile` | [data](raw/r01_qwen4_fp8/artifacts/q0_profile.json) |
+| `q0_qwen4_orig` | [data](raw/r01_qwen4_fp8/artifacts/q0_qwen4_orig.json) |
+| `qwen4_bf16_02_kmo_2nd_high_no_tool` | [data](raw/r01_qwen4_fp8/artifacts/qwen4_bf16_02_kmo_2nd_high_no_tool.json) |
+| `qwen4_orig_01_kmc_calc` | [data](raw/r01_qwen4_fp8/artifacts/qwen4_orig_01_kmc_calc.json) |
+| `qwen4_orig_01_kmc_no_tool` | [data](raw/r01_qwen4_fp8/artifacts/qwen4_orig_01_kmc_no_tool.json) |
+| `qwen4_orig_01_kmc_numerical` | [data](raw/r01_qwen4_fp8/artifacts/qwen4_orig_01_kmc_numerical.json) |
+| `qwen4_orig_02_kmo_2nd_high_calc` | [data](raw/r01_qwen4_fp8/artifacts/qwen4_orig_02_kmo_2nd_high_calc.json) |
+| `qwen4_orig_02_kmo_2nd_high_no_tool` | [data](raw/r01_qwen4_fp8/artifacts/qwen4_orig_02_kmo_2nd_high_no_tool.json) |
+| `qwen4_orig_02_kmo_2nd_high_numerical` | [data](raw/r01_qwen4_fp8/artifacts/qwen4_orig_02_kmo_2nd_high_numerical.json) |
+| `qwen4_orig_03_imo_2026_no_tool` | [data](raw/r01_qwen4_fp8/artifacts/qwen4_orig_03_imo_2026_no_tool.json) |

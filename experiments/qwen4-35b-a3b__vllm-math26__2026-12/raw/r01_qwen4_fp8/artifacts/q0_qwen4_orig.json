@@ -1,0 +1,156 @@
+{
+  "tag": "qwen4_orig",
+  "model": "Qwen/Qwen4-35B-A3B-FP8",
+  "gpu_initial": {
+    "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "vram_used_mib": 86619,
+    "vram_total_mib": 97887,
+    "gpu_util_pct": 0,
+    "power_w": 85.17
+  },
+  "q0_math": {
+    "pass": true,
+    "avg_decode_tok_s": 155.9,
+    "runs": [
+      {
+        "idx": 1,
+        "ok": true,
+        "finish_reason": "stop",
+        "completion_tokens": 2880,
+        "seconds": 18.6,
+        "decode_tok_s": 155.8
+      },
+      {
+        "idx": 2,
+        "ok": true,
+        "finish_reason": "stop",
+        "completion_tokens": 1551,
+        "seconds": 10.03,
+        "decode_tok_s": 156.3
+      },
+      {
+        "idx": 3,
+        "ok": true,
+        "finish_reason": "stop",
+        "completion_tokens": 2809,
+        "seconds": 18.1,
+        "decode_tok_s": 155.7
+      }
+    ]
+  },
+  "q0_tool": {
+    "pass": true,
+    "passed_count": 5,
+    "runs": [
+      {
+        "idx": 1,
+        "ok": true,
+        "finish": "stop",
+        "answer_snippet": " 39634"
+      },
+      {
+        "idx": 2,
+        "ok": true,
+        "finish": "stop",
+        "answer_snippet": " 997 * 1009 = 1005973"
+      },
+      {
+        "idx": 3,
+        "ok": true,
+        "finish": "stop",
+        "answer_snippet": " **52451**\n\n(2¹⁵ = 32,768 and 3⁹ = 19,683; 32,768 + 19,683 = 52,451)"
+      },
+      {
+        "idx": 4,
+        "ok": true,
+        "finish": "stop",
+        "answer_snippet": " **406340**"
+      },
+      {
+        "idx": 5,
+        "ok": true,
+        "finish": "stop",
+        "answer_snippet": " 148125"
+      }
+    ]
+  },
+  "q0_mm_json": {
+    "pass": true,
+    "parsed": {
+      "subject": "a red square centered on a blue background",
+      "dominant_color": "blue",
+      "shape_count": 1
+    },
+    "raw": "{\n  \"subject\": \"a red square centered on a blue background\",\n  \"dominant_color\": \"blue\",\n  \"shape_count\": 1\n}",
+    "finish_reason": "stop"
+  },
+  "q0_perf": {
+    "pass": true,
+    "max_stable_concurrency": 8,
+    "levels": [
+      {
+        "concurrency": 1,
+        "ok": true,
+        "wall_s": 6.0,
+        "total_tokens": 922,
+        "agg_tok_s": 153.6,
+        "gpu": {
+          "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "vram_used_mib": 87653,
+          "vram_total_mib": 97887,
+          "gpu_util_pct": 99,
+          "power_w": 286.4
+        }
+      },
+      {
+        "concurrency": 2,
+        "ok": true,
+        "wall_s": 8.21,
+        "total_tokens": 2089,
+        "agg_tok_s": 254.4,
+        "gpu": {
+          "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "vram_used_mib": 87653,
+          "vram_total_mib": 97887,
+          "gpu_util_pct": 99,
+          "power_w": 287.81
+        }
+      },
+      {
+        "concurrency": 4,
+        "ok": true,
+        "wall_s": 9.6,
+        "total_tokens": 3560,
+        "agg_tok_s": 370.7,
+        "gpu": {
+          "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "vram_used_mib": 87653,
+          "vram_total_mib": 97887,
+          "gpu_util_pct": 99,
+          "power_w": 267.65
+        }
+      },
+      {
+        "concurrency": 8,
+        "ok": true,
+        "wall_s": 12.46,
+        "total_tokens": 6966,
+        "agg_tok_s": 559.2,
+        "gpu": {
+          "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "vram_used_mib": 87653,
+          "vram_total_mib": 97887,
+          "gpu_util_pct": 99,
+          "power_w": 265.53
+        }
+      }
+    ]
+  },
+  "gating_decision": {
+    "allow_q1_no_tool": true,
+    "allow_q1_tools": true,
+    "allow_q2_img50": true,
+    "allow_q2_video_manga": true,
+    "recommended_concurrency": 8
+  }
+}
