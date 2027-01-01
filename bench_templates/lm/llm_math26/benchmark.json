@@ -32,9 +32,8 @@
     ]
   },
   "inputs": {
-    "eval_set": "Q0 gate + math26 (no_tool / calc / numerical) + Putnam 2026 ceiling",
+    "eval_set": "Q0 gate + math26 (no_tool / calc / numerical) + Putnam 2026",
     "items_manifest": "items.json",
-    "ceilings_dir": "ceilings/",
     "concurrency": 8
   },
   "note": "LM D6 composite preset template for 26-item math reasoning at conc=8",

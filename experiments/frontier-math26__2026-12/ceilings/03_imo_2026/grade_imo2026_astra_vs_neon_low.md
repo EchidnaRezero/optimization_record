@@ -55,7 +55,7 @@
 
 ## 채점 근거 자료
 
-- [문제 원문](../../items.json)
+- [문제 원문](../../../../bench_templates/lm/llm_math26/items.json)
 - `참고 풀이 모음`
 - [기존 문항별 채점 사례](../deedy_imo2026/grades/)
 - [Astra P1·P4·P5](codex_astra_low_no_tool_p145.md) · [Astra P2·P3·P6](codex_astra_low_no_tool_p236.md)

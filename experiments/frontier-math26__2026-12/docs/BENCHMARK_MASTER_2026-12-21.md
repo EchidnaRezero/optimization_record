@@ -481,7 +481,7 @@ Astra와 Neon에서 확인된 최저 추론 수준은 각각 `low`와 `Low`다. 
 | 자료 | 파일 |
 |---|---|
 | 실험 세부 조건 | [DETAILS_2026-12-21.md](DETAILS_2026-12-21.md) |
-| 수학 26문항 원문 | [math_26_manifest.json](../items.json) |
+| 수학 26문항 원문 | [math_26_manifest.json](../../../bench_templates/lm/llm_math26/items.json) |
 | IMO 종합 벤치마크 | [imo_2026_benchmark.md](../ceilings/imo_2026_benchmark.md) |
 | 프론티어 A/B 종합 기록 | [frontier_ab_control_summary.md](../ceilings/frontier_ab_control_summary.md) |
 | Astra 독립 감사 및 Session ID | [audit_astra_offline_logs.md](../ceilings/audit_astra_offline_logs.md) |
@@ -490,35 +490,35 @@ Astra와 Neon에서 확인된 최저 추론 수준은 각각 `low`와 `Low`다. 
 
 | 모델 | 자료 | 파일 |
 |---|---|---|
-| Qwen4 | 기본 채점 | [grade_qwen4_orig_no_tool.md](../../../../experiments/qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/grade_01_kmc_no_tool.md) |
-| Qwen4 | 도구 조건 채점 | [grade_qwen4_orig_d1_06_tools.md](../../../../experiments/qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/grade_01_kmc_d1_06_tools.md) |
-| Muse | 기본 채점 | [grade_muse_orig_no_tool.md](../../../../experiments/muse-glimmer-15-30b__vllm-math26__2026-12/raw/r01_muse_bf16/artifacts/grade_01_kmc_no_tool.md) |
-| Muse | 도구 조건 채점 | [grade_muse_orig_d1_07_tools.md](../../../../experiments/muse-glimmer-15-30b__vllm-math26__2026-12/raw/r01_muse_bf16/artifacts/grade_01_kmc_d1_07_tools.md) |
-| Qwen4 | 실행 원본 | [No tool](../../../../experiments/qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/qwen4_orig_01_kmc_no_tool.json) · [Calc](../../../../experiments/qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/qwen4_orig_01_kmc_calc.json) · [Numerical](../../../../experiments/qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/qwen4_orig_01_kmc_numerical.json) |
-| Muse | 실행 원본 | [No tool](../../../../experiments/muse-glimmer-15-30b__vllm-math26__2026-12/raw/r01_muse_bf16/artifacts/muse_orig_01_kmc_no_tool.json) · [Calc](../../../../experiments/muse-glimmer-15-30b__vllm-math26__2026-12/raw/r01_muse_bf16/artifacts/muse_orig_01_kmc_calc.json) · [Numerical](../../../../experiments/muse-glimmer-15-30b__vllm-math26__2026-12/raw/r01_muse_bf16/artifacts/muse_orig_01_kmc_numerical.json) |
+| Qwen4 | 기본 채점 | [grade_qwen4_orig_no_tool.md](../../qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/grade_01_kmc_no_tool.md) |
+| Qwen4 | 도구 조건 채점 | [grade_qwen4_orig_d1_06_tools.md](../../qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/grade_01_kmc_d1_06_tools.md) |
+| Muse | 기본 채점 | [grade_muse_orig_no_tool.md](../../muse-glimmer-15-30b__vllm-math26__2026-12/raw/r01_muse_bf16/artifacts/grade_01_kmc_no_tool.md) |
+| Muse | 도구 조건 채점 | [grade_muse_orig_d1_07_tools.md](../../muse-glimmer-15-30b__vllm-math26__2026-12/raw/r01_muse_bf16/artifacts/grade_01_kmc_d1_07_tools.md) |
+| Qwen4 | 실행 원본 | [No tool](../../qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/qwen4_orig_01_kmc_no_tool.json) · [Calc](../../qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/qwen4_orig_01_kmc_calc.json) · [Numerical](../../qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/qwen4_orig_01_kmc_numerical.json) |
+| Muse | 실행 원본 | [No tool](../../muse-glimmer-15-30b__vllm-math26__2026-12/raw/r01_muse_bf16/artifacts/muse_orig_01_kmc_no_tool.json) · [Calc](../../muse-glimmer-15-30b__vllm-math26__2026-12/raw/r01_muse_bf16/artifacts/muse_orig_01_kmc_calc.json) · [Numerical](../../muse-glimmer-15-30b__vllm-math26__2026-12/raw/r01_muse_bf16/artifacts/muse_orig_01_kmc_numerical.json) |
 
 ### 6.3. KMO 2025 2차 고등부
 
 | 모델 | 자료 | 파일 |
 |---|---|---|
-| Qwen4 | 기본 채점 | [grade_qwen4_orig_no_tool.md](../../../../experiments/qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/grade_02_kmo_no_tool.md) |
-| Qwen4 | Calc 채점 | [grade_qwen4_orig_03_04_calc.md](../../../../experiments/qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/grade_02_kmo_03_04_calc.md) |
-| Qwen4 | Numerical 채점 | [grade_qwen4_orig_03_04_numerical.md](../../../../experiments/qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/grade_02_kmo_03_04_numerical.md) |
-| Muse | 기본 채점 | [grade_muse_orig_no_tool.md](../../../../experiments/muse-glimmer-15-30b__vllm-math26__2026-12/raw/r01_muse_bf16/artifacts/grade_02_kmo_no_tool.md) |
-| Qwen4 | 실행 원본 | [No tool](../../../../experiments/qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/qwen4_orig_02_kmo_2nd_high_no_tool.json) · [Calc](../../../../experiments/qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/qwen4_orig_02_kmo_2nd_high_calc.json) · [Numerical](../../../../experiments/qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/qwen4_orig_02_kmo_2nd_high_numerical.json) |
-| Muse | 실행 원본 | [No tool](../../../../experiments/muse-glimmer-15-30b__vllm-math26__2026-12/raw/r01_muse_bf16/artifacts/muse_orig_02_kmo_2nd_high_no_tool.json) |
+| Qwen4 | 기본 채점 | [grade_qwen4_orig_no_tool.md](../../qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/grade_02_kmo_no_tool.md) |
+| Qwen4 | Calc 채점 | [grade_qwen4_orig_03_04_calc.md](../../qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/grade_02_kmo_03_04_calc.md) |
+| Qwen4 | Numerical 채점 | [grade_qwen4_orig_03_04_numerical.md](../../qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/grade_02_kmo_03_04_numerical.md) |
+| Muse | 기본 채점 | [grade_muse_orig_no_tool.md](../../muse-glimmer-15-30b__vllm-math26__2026-12/raw/r01_muse_bf16/artifacts/grade_02_kmo_no_tool.md) |
+| Qwen4 | 실행 원본 | [No tool](../../qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/qwen4_orig_02_kmo_2nd_high_no_tool.json) · [Calc](../../qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/qwen4_orig_02_kmo_2nd_high_calc.json) · [Numerical](../../qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/qwen4_orig_02_kmo_2nd_high_numerical.json) |
+| Muse | 실행 원본 | [No tool](../../muse-glimmer-15-30b__vllm-math26__2026-12/raw/r01_muse_bf16/artifacts/muse_orig_02_kmo_2nd_high_no_tool.json) |
 
 ### 6.4. IMO 2026 채점 및 로컬 실행 원본
 
 | 대상 | 파일 |
 |---|---|
-| Qwen4 채점 | [grade_qwen4_orig_no_tool.md](../../../../experiments/qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/grade_03_imo_no_tool.md) |
-| Muse 채점 | [grade_muse_orig_no_tool.md](../../../../experiments/muse-glimmer-15-30b__vllm-math26__2026-12/raw/r01_muse_bf16/artifacts/grade_03_imo_no_tool.md) |
+| Qwen4 채점 | [grade_qwen4_orig_no_tool.md](../../qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/grade_03_imo_no_tool.md) |
+| Muse 채점 | [grade_muse_orig_no_tool.md](../../muse-glimmer-15-30b__vllm-math26__2026-12/raw/r01_muse_bf16/artifacts/grade_03_imo_no_tool.md) |
 | Astra low · Neon Low | [grade_imo2026_astra_vs_neon_low.md](../ceilings/03_imo_2026/grade_imo2026_astra_vs_neon_low.md) |
 | Astra medium A/B | [grade_codex_astra_ab_p236.md](../ceilings/03_imo_2026/grade_codex_astra_ab_p236.md) |
 | Helium · Terra · Luna | [grade_imo2026_helium_terra_luna.md](../ceilings/03_imo_2026/grade_imo2026_helium_terra_luna.md) |
-| Qwen4 실행 원본 | [qwen4_orig_03_imo_2026_no_tool.json](../../../../experiments/qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/qwen4_orig_03_imo_2026_no_tool.json) |
-| Muse 실행 원본 | [muse_orig_03_imo_2026_no_tool.json](../../../../experiments/muse-glimmer-15-30b__vllm-math26__2026-12/raw/r01_muse_bf16/artifacts/muse_orig_03_imo_2026_no_tool.json) |
+| Qwen4 실행 원본 | [qwen4_orig_03_imo_2026_no_tool.json](../../qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/qwen4_orig_03_imo_2026_no_tool.json) |
+| Muse 실행 원본 | [muse_orig_03_imo_2026_no_tool.json](../../muse-glimmer-15-30b__vllm-math26__2026-12/raw/r01_muse_bf16/artifacts/muse_orig_03_imo_2026_no_tool.json) |
 
 ### 6.5. IMO 2026 프론티어 답안
 

@@ -33,7 +33,7 @@ IMO 2026 선별 3문항(`P2`, `P3`, `P6`, GPT 임의 선별 — 오픈웨이트 
 
 ## 3. IMO 2026 선별 3문항(`P2`, `P3`, `P6`) `no_tool` vs `numerical` 대조표
 
-> 채점 기준: 아래 전 항목(`terra ultra no_tool` 제외)은 `gpt-6.3-astra` 공식 독립 채점 보고서([grade_codex_astra_ab_p236.md](03_imo_2026/grade_codex_astra_ab_p236.md), [grade_imo2026_helium_terra_luna.md](03_imo_2026/grade_imo2026_helium_terra_luna.md), [grade_qwen4_orig_no_tool.md](../../../../experiments/qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/grade_03_imo_no_tool.md)) 확정 점수임.
+> 채점 기준: 아래 전 항목(`terra ultra no_tool` 제외)은 `gpt-6.3-astra` 공식 독립 채점 보고서([grade_codex_astra_ab_p236.md](03_imo_2026/grade_codex_astra_ab_p236.md), [grade_imo2026_helium_terra_luna.md](03_imo_2026/grade_imo2026_helium_terra_luna.md), [grade_qwen4_orig_no_tool.md](../../qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/grade_03_imo_no_tool.md)) 확정 점수임.
 
 | 모델 (추론 수준) | 조건 | Python 호출 | P2 (기하) | P3 (조합·게임) | P6 (정수·수열 주기성) | 합계 (만점 21) |
 |---|---|---:|---|---|---|---|
@@ -105,7 +105,7 @@ IMO 2026 선별 3문항(`P2`, `P3`, `P6`, GPT 임의 선별 — 오픈웨이트 
 - `Gemini Helium` (`Medium`): [gemini_helium_no_tool_p236.md](03_imo_2026/gemini_helium_no_tool_p236.md) · [gemini_helium_numerical_p236.md](03_imo_2026/gemini_helium_numerical_p236.md)
 - `gpt-6.1-terra` (`medium`): [codex_terra_no_tool_p236.md](03_imo_2026/codex_terra_no_tool_p236.md) · [codex_terra_numerical_p236.md](03_imo_2026/codex_terra_numerical_p236.md)
 - `gpt-6-luna` (`medium`): [codex_luna_no_tool_p236.md](03_imo_2026/codex_luna_no_tool_p236.md) · [codex_luna_numerical_p236.md](03_imo_2026/codex_luna_numerical_p236.md)
-- `Qwen4-35B-A3B-FP8` 기준선: [grade_qwen4_orig_no_tool.md](../../../../experiments/qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/grade_03_imo_no_tool.md)
+- `Qwen4-35B-A3B-FP8` 기준선: [grade_qwen4_orig_no_tool.md](../../qwen4-35b-a3b__vllm-math26__2026-12/raw/r01_qwen4_fp8/artifacts/grade_03_imo_no_tool.md)
 
 ### Putnam 2026 (`04_putnam_2026`) & 공식 해답
 - `gpt-6.3-astra` (`low`, `no_tool`, 원샷 12/12): [codex_astra_low_no_tool_a3b3d3.md](04_putnam_2026/codex_astra_low_no_tool_a3b3d3.md) · [codex_astra_low_no_tool_a1a2b1b2c1.md](04_putnam_2026/codex_astra_low_no_tool_a1a2b1b2c1.md) · [codex_astra_low_no_tool_c2c3d1d2.md](04_putnam_2026/codex_astra_low_no_tool_c2c3d1d2.md)
