@@ -9,28 +9,23 @@
     "commit": null,
     "repo": null
   },
-  "applied_layers": {
-    "L1": [
-      "l4_sm89"
-    ],
-    "L2": [
-      "ck_int8_attention",
-      "fp16_accumulation"
-    ],
-    "L3": [
-      "dit_linear_fp8"
-    ],
-    "L4": [],
-    "L5": [
-      "te_dit_vae_pipeline"
-    ],
-    "L6": []
-  },
   "status": "ok",
   "outcome": "avoid",
+  "weights": {
+    "checkpoint": "Comfy-Org/Krea-2",
+    "quant": "fp8_scaled",
+    "format": "safetensors"
+  },
+  "techniques": [
+    "ck_int8_attention",
+    "fp16_accumulation",
+    "te_dit_vae_pipeline"
+  ],
+  "applied_depths": {},
   "metrics": {
     "s_per_img": 142.71,
     "s_per_fwd": 2.138,
+    "speedup": 1.24,
     "peak_vram_gib": 13.43
   },
   "stages": {},
@@ -50,7 +45,11 @@
   "options": {
     "preset": "combo_ck_fast_all",
     "seed": 42,
-    "steps": 32
+    "steps": 32,
+    "sampler": "euler/simple",
+    "attention_flag": "--use-ck-attention",
+    "fast_flag": "--fast",
+    "fp16_accumulation": true
   },
   "artifacts": [],
   "note": "Stock --fast fp16_accumulation causes grain + right-edge hallucination"

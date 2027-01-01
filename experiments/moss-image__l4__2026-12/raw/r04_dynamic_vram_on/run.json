@@ -9,24 +9,18 @@
     "commit": null,
     "repo": null
   },
-  "applied_layers": {
-    "L1": [
-      "l4_sm89"
-    ],
-    "L2": [
-      "int8_convrot"
-    ],
-    "L3": [
-      "dit_linear_int8"
-    ],
-    "L4": [],
-    "L5": [
-      "te_dit_vae_pipeline"
-    ],
-    "L6": []
-  },
   "status": "ok",
   "outcome": "avoid",
+  "weights": {
+    "checkpoint": "moss_image_base_int8_convrot.safetensors",
+    "quant": "int8_convrot",
+    "format": "safetensors"
+  },
+  "techniques": [
+    "comfy_kitchen_cuda_int8",
+    "te_dit_vae_pipeline"
+  ],
+  "applied_depths": {},
   "metrics": {
     "s_per_img": 232.0
   },
@@ -36,11 +30,13 @@
     "tags": [],
     "metrics": {}
   },
-  "baseline_run_id": null,
+  "baseline_run_id": "r01_comfyui_int8_convrot",
   "recipe_file": null,
   "options": {
-    "argv_flag": "default dynamic VRAM enabled",
-    "torch_cuda": "cu130"
+    "argv_flag": "(default dynamic VRAM enabled)",
+    "disable_dynamic_vram": false,
+    "torch_cuda": "cu130",
+    "cuda_version": "13.0"
   },
   "artifacts": [],
   "note": "Default dynamic VRAM causes severe offload thrashing (232s)"

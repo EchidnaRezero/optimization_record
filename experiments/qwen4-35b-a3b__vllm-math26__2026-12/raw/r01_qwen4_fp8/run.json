@@ -1,0 +1,57 @@
+{
+  "run_id": "r01_qwen4_fp8",
+  "model_key": "qwen4_35b_a3b",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell 96GB",
+  "benchmark_id": "llm_math26",
+  "runtime": {
+    "name": "vllm",
+    "version": "0.36.0rc1.dev479+g25da15496",
+    "commit": "25da15496",
+    "repo": null
+  },
+  "status": "ok",
+  "outcome": "baseline",
+  "weights": {
+    "checkpoint": "Qwen/Qwen4-35B-A3B-FP8",
+    "quant": "fp8",
+    "format": "safetensors"
+  },
+  "techniques": [
+    "kv_nvfp4",
+    "ple_cpu_offload"
+  ],
+  "applied_depths": {},
+  "metrics": {
+    "conc8_tok_per_s": 559.2,
+    "tok_per_s": 155.9,
+    "peak_vram_gib": 85.6,
+    "kv_cache_gib": 46.7,
+    "completion_tokens": 1212271
+  },
+  "stages": {},
+  "quality": {
+    "verdict": "pass",
+    "tags": [],
+    "metrics": {
+      "score": 156,
+      "max_score": 182,
+      "math26_score_pct": 85.71,
+      "perfect_count": 19,
+      "total_items": 26,
+      "q0_gates": "math 3/3, tool 5/5, mm_json pass"
+    }
+  },
+  "baseline_run_id": null,
+  "recipe_file": "models/qwen4_35b_a3b/recipes/colab_vllm_nvfp4.sh",
+  "options": {
+    "max_model_len": 1048576,
+    "max_num_seqs": 8,
+    "indexer_kv_dtype": "fp8",
+    "reasoning_parser": "qwen3",
+    "tool_call_parser": "qwen3_coder",
+    "eval_set": "Q0 gate + math26 (no_tool)",
+    "finish_reason": "stop"
+  },
+  "artifacts": [],
+  "note": "conc=8 559.2 tok/s; math26 156/182 (85.71%); legacy: stages unmeasured"
+}

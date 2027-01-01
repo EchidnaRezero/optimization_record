@@ -16,9 +16,10 @@ from optimization_record import (
     RunRecord,
     RuntimeInfo,
     StageSample,
+    TechniqueCatalog,
     TechniqueEntry,
     TechniqueImpl,
-    TechniqueLayerFile,
+    WeightsInfo,
     build_repository,
     query_catalog,
     query_techniques,
@@ -30,22 +31,25 @@ from optimization_record.cli import main as cli_main
 def test_full_start_build_champion_promotion_and_issue_flow():
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
-        TechniqueLayerFile(
-            layer="L2",
+        TechniqueCatalog(
             techniques=[
                 TechniqueEntry(
                     id="ck_attn",
+                    depths=["D2", "D3"],
                     category="attention_kernel",
+                    arch_levels=["L3"],
                     impls=[TechniqueImpl(runtime="comfyui", apply="--use-ck-attention")],
                 )
             ],
-        ).save(root / "techniques" / "L2_execution.json")
+        ).save(root / "techniques" / "catalog.json")
 
         BenchmarkSpec(
             id="t2i_default",
             task_kind="default",
             exec_pattern="single",
             scope="pipeline",
+            level="D5",
+            mode="inference",
             stages=["load", "denoise", "decode"],
             primary_metric=PrimaryMetricSpec(key="s_per_img", direction="lower_is_better"),
             qual_check=QualCheckSpec(required=True, artifact_kind="image"),
@@ -57,6 +61,7 @@ def test_full_start_build_champion_promotion_and_issue_flow():
             "20270101_krea2_base",
             model_key="krea2",
             model_id="Comfy-Org/Krea-2",
+            family="krea",
             gpu="NVIDIA L4 24GB",
             benchmark_id="t2i_default",
             kind="baseline",
@@ -74,7 +79,8 @@ def test_full_start_build_champion_promotion_and_issue_flow():
             gpu="NVIDIA L4 24GB",
             benchmark_id="t2i_default",
             runtime=RuntimeInfo(name="comfyui"),
-            applied_layers={"L1": ["l4_sm89"]},
+            weights=WeightsInfo(checkpoint="Comfy-Org/Krea-2", quant="fp8_scaled", format="safetensors"),
+            techniques=[],
             status="ok",
             outcome="baseline",
             stages={"load": StageSample(ms=3000, peak_vram_gib=11.0), "denoise": StageSample(ms=150000, peak_vram_gib=13.4)},
@@ -92,7 +98,7 @@ def test_full_start_build_champion_promotion_and_issue_flow():
         assert (root / "models" / "krea2" / "state.json").is_file()
         assert (root / "models" / "index.md").is_file()
 
-        # 2. Start challenger experiment -> auto-loads current champion into spec.json!
+        # 2. Start challenger experiment -> auto-loads current champion & family into spec.json!
         res2 = start_experiment(
             root,
             "20270102_krea2_ck",
@@ -104,10 +110,11 @@ def test_full_start_build_champion_promotion_and_issue_flow():
         )
         assert res2["champion_loaded"] == "yes"
         spec2 = json.loads((root / "experiments" / "20270102_krea2_ck" / "spec.json").read_text(encoding="utf-8"))
+        assert spec2["family"] == "krea"
         assert spec2["champion_ref"]["run_id"] == "r01_base"
         assert spec2["champion_ref"]["primary_value"] == 160.0
 
-        # Add promoted run + avoid run + an unexpected issue in issues/20270102_krea2_ck
+        # Add promoted run (with multi-depth technique projected automatically!) + avoid run + issue
         exp2_raw = root / "experiments" / "20270102_krea2_ck" / "raw"
         RunRecord(
             run_id="r01_ck_ok",
@@ -115,7 +122,8 @@ def test_full_start_build_champion_promotion_and_issue_flow():
             gpu="NVIDIA L4 24GB",
             benchmark_id="t2i_default",
             runtime=RuntimeInfo(name="comfyui"),
-            applied_layers={"L2": ["ck_attn"]},
+            weights=WeightsInfo(checkpoint="Comfy-Org/Krea-2", quant="fp8_scaled", format="safetensors"),
+            techniques=["ck_attn"],
             status="ok",
             outcome="promoted",
             metrics={"s_per_img": 65.0, "peak_vram_gib": 13.4},
@@ -128,7 +136,8 @@ def test_full_start_build_champion_promotion_and_issue_flow():
             gpu="NVIDIA L4 24GB",
             benchmark_id="t2i_default",
             runtime=RuntimeInfo(name="comfyui"),
-            applied_layers={"L2": ["fp16_acc"]},
+            weights=WeightsInfo(checkpoint="Comfy-Org/Krea-2", quant="fp8_scaled", format="safetensors"),
+            applied_depths={"D2": ["fp16_acc"]},
             status="ok",
             outcome="avoid",
             metrics={"s_per_img": 145.0, "peak_vram_gib": 13.4},
@@ -153,19 +162,23 @@ def test_full_start_build_champion_promotion_and_issue_flow():
         assert "## Linked Issue" in report2
         assert "issue.md" in report2
 
-        # Verify champion promoted and history preserved
+        # Verify champion promoted, by_quant populated, and multi-depth projected
         state = json.loads((root / "models" / "krea2" / "state.json").read_text(encoding="utf-8"))
+        assert state["family"] == "krea"
         slot = state["slots"][0]
         assert slot["champion"]["run_id"] == "r01_ck_ok"
+        assert slot["by_quant"]["fp8_scaled"]["run_id"] == "r01_ck_ok"
+        assert "ck_attn" in slot["champion"]["applied_depths"]["D2"]
+        assert "ck_attn" in slot["champion"]["applied_depths"]["D3"]
         assert [h["run_id"] for h in slot["history"]] == ["r01_base", "r01_ck_ok"]
         assert len(slot["avoid"]) == 1
         assert len(state["issues"]) == 1
 
-        # Verify query without SQLite
-        hub_rows = query_catalog(root, model_key="krea2", gpu="L4", layer="L2")
+        # Verify query by depth, family, quant, and technique
+        hub_rows = query_catalog(root, family="krea", gpu="L4", depth="D3", quant="fp8_scaled", technique="ck_attn")
         assert len(hub_rows) == 1
         assert hub_rows[0]["champion_run_id"] == "r01_ck_ok"
-        tech_rows = query_techniques(root, layer="L2", runtime="comfyui")
+        tech_rows = query_techniques(root, depth="D3", runtime="comfyui")
         assert len(tech_rows) == 1
 
         # CLI check passes on clean repo, fails on unplanned file

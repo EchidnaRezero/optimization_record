@@ -9,30 +9,24 @@
     "commit": null,
     "repo": null
   },
-  "applied_layers": {
-    "L1": [
-      "l4_sm89"
-    ],
-    "L2": [
-      "ck_int8_attention",
-      "comfyui_fast_safe"
-    ],
-    "L3": [
-      "dit_linear_fp8"
-    ],
-    "L4": [
-      "easycache:0.20,0.25"
-    ],
-    "L5": [
-      "te_dit_vae_pipeline"
-    ],
-    "L6": []
-  },
   "status": "ok",
   "outcome": "promoted",
+  "weights": {
+    "checkpoint": "Comfy-Org/Krea-2",
+    "quant": "fp8_scaled",
+    "format": "safetensors"
+  },
+  "techniques": [
+    "ck_int8_attention",
+    "comfyui_fast_safe",
+    "easycache:0.20,0.25",
+    "te_dit_vae_pipeline"
+  ],
+  "applied_depths": {},
   "metrics": {
     "s_per_img": 61.6,
     "s_per_fwd": 2.02,
+    "speedup": 2.87,
     "peak_vram_gib": 13.43
   },
   "stages": {},
@@ -49,7 +43,19 @@
   "options": {
     "preset": "fix_full_safe_ec25",
     "seed": 42,
-    "steps": 32
+    "steps": 32,
+    "sampler": "euler/simple",
+    "attention_flag": "--use-ck-attention",
+    "fast_flags": [
+      "cublas_ops",
+      "fp8_matrix_mult",
+      "autotune"
+    ],
+    "fp16_accumulation": false,
+    "easycache": {
+      "threshold": 0.2,
+      "start": 0.25
+    }
   },
   "artifacts": [],
   "note": "2.87x speedup vs baseline; L4 practical champion"

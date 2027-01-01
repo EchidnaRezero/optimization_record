@@ -12,11 +12,12 @@ from .schema import DEFAULT_EXPECTED_FILES, ExperimentSpec
 
 def _find_current_champion(
     repo_root: Path, *, model_key: str, gpu: str, benchmark_id: str
-) -> tuple[str | None, dict[str, Any] | None]:
+) -> tuple[str | None, str | None, dict[str, Any] | None]:
     state_path = repo_root / "models" / model_key / "state.json"
     if not state_path.is_file():
-        return None, None
+        return None, None, None
     state = json.loads(state_path.read_text(encoding="utf-8"))
+    family = state.get("family")
     model_ids = state.get("model_ids") or []
     model_id = model_ids[0] if model_ids else None
     for slot in state.get("slots", []):
@@ -24,13 +25,13 @@ def _find_current_champion(
             champ = slot.get("champion")
             if champ:
                 pm_key = slot.get("primary_metric", "warm_s")
-                return model_id, {
+                return family, model_id, {
                     "exp_id": champ["exp_id"],
                     "run_id": champ["run_id"],
                     "primary_value": champ.get("metrics", {}).get(pm_key),
                     "peak_vram_gib": champ.get("metrics", {}).get("peak_vram_gib"),
                 }
-    return model_id, None
+    return family, model_id, None
 
 
 def start_experiment(
@@ -42,6 +43,7 @@ def start_experiment(
     benchmark_id: str,
     kind: str = "challenger",
     model_id: str | None = None,
+    family: str | None = None,
     max_vram_gib: float | None = None,
     target_primary: float | None = None,
     note: str = "",
@@ -55,10 +57,11 @@ def start_experiment(
     if exp_dir.exists():
         raise FileExistsError(f"Experiment directory already exists: {exp_dir}")
 
-    inferred_model_id, champion_ref = _find_current_champion(
+    inferred_family, inferred_model_id, champion_ref = _find_current_champion(
         root, model_key=model_key, gpu=gpu, benchmark_id=benchmark_id
     )
     resolved_model_id = model_id or inferred_model_id or model_key
+    resolved_family = family or inferred_family
 
     budget: dict[str, Any] = {}
     if max_vram_gib is not None:
@@ -71,6 +74,7 @@ def start_experiment(
         kind=kind,
         model_key=model_key,
         model_id=resolved_model_id,
+        family=resolved_family,
         gpu=gpu,
         benchmark_id=benchmark_id,
         date=date_str or dt.date.today().isoformat(),

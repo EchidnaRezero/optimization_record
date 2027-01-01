@@ -2,9 +2,14 @@
   "id": "micro_train_lora",
   "task_kind": "selected",
   "exec_pattern": "micro_train",
-  "scope": "model",
+  "scope": "pipeline",
+  "level": "D5",
+  "mode": "micro_train",
   "stages": ["load", "forward", "backward", "optim"],
-  "primary_metric": { "key": "step_ms", "direction": "lower_is_better" },
+  "primary_metric": {
+    "key": "step_ms",
+    "direction": "lower_is_better"
+  },
   "quant_metrics": ["step_ms", "peak_vram_gib", "loss_finite"],
   "qual_check": {
     "required": false,
@@ -12,6 +17,9 @@
     "compare_against": "baseline",
     "tags": ["nan_loss", "grad_explode", "oom"]
   },
-  "inputs": { "warmup_steps": 2, "measure_steps": 5 },
-  "note": "Fixed N-step optimizer update benchmark for rank/batch envelope"
+  "inputs": {
+    "warmup_steps": 2,
+    "measure_steps": 5
+  },
+  "note": "D4 training algorithm micro-step benchmark at D5 baseline scope"
 }

@@ -2,9 +2,14 @@
   "id": "llm_math26",
   "task_kind": "selected",
   "exec_pattern": "repeat",
-  "scope": "model",
+  "scope": "workflow",
+  "level": "D6",
+  "mode": "inference",
   "stages": ["load", "prefill", "decode"],
-  "primary_metric": { "key": "conc8_tok_per_s", "direction": "higher_is_better" },
+  "primary_metric": {
+    "key": "conc8_tok_per_s",
+    "direction": "higher_is_better"
+  },
   "quant_metrics": ["conc8_tok_per_s", "tok_per_s", "peak_vram_gib", "kv_cache_gib"],
   "qual_check": {
     "required": true,
@@ -12,6 +17,9 @@
     "compare_against": "baseline",
     "tags": ["accuracy_drop", "length_cutoff", "loop_repeat"]
   },
-  "inputs": { "eval_set": "Q0 gate + math26 (no_tool)", "concurrency": 8 },
-  "note": "26-item math reasoning benchmark at conc=8"
+  "inputs": {
+    "eval_set": "Q0 gate + math26 (no_tool)",
+    "concurrency": 8
+  },
+  "note": "D6 composite LLM preset for 26-item math reasoning at conc=8"
 }

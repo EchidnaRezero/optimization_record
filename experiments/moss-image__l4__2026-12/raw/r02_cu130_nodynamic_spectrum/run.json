@@ -7,29 +7,22 @@
     "name": "comfyui",
     "version": "0.47+/cu130",
     "commit": null,
-    "repo": null
-  },
-  "applied_layers": {
-    "L1": [
-      "l4_sm89"
-    ],
-    "L2": [
-      "int8_convrot",
-      "disable_dynamic_vram"
-    ],
-    "L3": [
-      "dit_linear_int8"
-    ],
-    "L4": [
-      "spectrum"
-    ],
-    "L5": [
-      "te_dit_vae_pipeline"
-    ],
-    "L6": []
+    "repo": "https://github.com/sorryhyun/ComfyUI-Spectrum-KSampler.git"
   },
   "status": "ok",
   "outcome": "conditional",
+  "weights": {
+    "checkpoint": "moss_image_base_int8_convrot.safetensors",
+    "quant": "int8_convrot",
+    "format": "safetensors"
+  },
+  "techniques": [
+    "comfy_kitchen_cuda_int8",
+    "disable_dynamic_vram",
+    "spectrum",
+    "te_dit_vae_pipeline"
+  ],
+  "applied_depths": {},
   "metrics": {
     "s_per_img": 31.0
   },
@@ -43,8 +36,9 @@
   "recipe_file": null,
   "options": {
     "argv_flag": "--disable-dynamic-vram",
-    "torch_cuda": "cu130"
+    "torch_cuda": "cu130",
+    "cuda_version": "13.0"
   },
   "artifacts": [],
-  "note": "cu130 + Spectrum KSampler wrapper (~31s)"
+  "note": "cu130 + Spectrum KSampler wrapper (~31s; legacy: stages unmeasured)"
 }

@@ -9,28 +9,23 @@
     "commit": null,
     "repo": null
   },
-  "applied_layers": {
-    "L1": [
-      "l4_sm89"
-    ],
-    "L2": [
-      "ck_int8_attention",
-      "comfyui_fast_safe"
-    ],
-    "L3": [
-      "dit_linear_fp8"
-    ],
-    "L4": [],
-    "L5": [
-      "te_dit_vae_pipeline"
-    ],
-    "L6": []
-  },
   "status": "ok",
   "outcome": "envelope",
+  "weights": {
+    "checkpoint": "Comfy-Org/Krea-2",
+    "quant": "fp8_scaled",
+    "format": "safetensors"
+  },
+  "techniques": [
+    "ck_int8_attention",
+    "comfyui_fast_safe",
+    "te_dit_vae_pipeline"
+  ],
+  "applied_depths": {},
   "metrics": {
     "s_per_img": 135.93,
     "s_per_fwd": 2.031,
+    "speedup": 1.3,
     "peak_vram_gib": 13.43
   },
   "stages": {},
@@ -47,7 +42,15 @@
   "options": {
     "preset": "fix_ck_fast_safe",
     "seed": 42,
-    "steps": 32
+    "steps": 32,
+    "sampler": "euler/simple",
+    "attention_flag": "--use-ck-attention",
+    "fast_flags": [
+      "cublas_ops",
+      "fp8_matrix_mult",
+      "autotune"
+    ],
+    "fp16_accumulation": false
   },
   "artifacts": [],
   "note": "High-fidelity no-cache combo; clean output (PSNR 29.9dB)"

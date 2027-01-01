@@ -1,0 +1,23 @@
+{
+  "exp_id": "muse-glimmer-15-30b__vllm-math26__2026-12",
+  "kind": "baseline",
+  "model_key": "muse_glimmer_15_30b",
+  "model_id": "meta-models/Muse-Glimmer-1.5-30B",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell 96GB",
+  "benchmark_id": "llm_math26",
+  "family": "muse",
+  "date": "2026-12",
+  "champion_ref": null,
+  "budget": {
+    "max_vram_gib": 92.0
+  },
+  "planned_changes": [],
+  "expected_files": [
+    "spec.json",
+    "raw/*/run.json",
+    "raw/*/snapshot.*",
+    "raw/*/artifacts/*",
+    "report.md"
+  ],
+  "note": "G4 96GB conc=8 math26 D6 preset baseline for Muse-Glimmer-1.5-30B BF16"
+}

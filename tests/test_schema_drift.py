@@ -19,9 +19,10 @@ from optimization_record import (
     RuntimeInfo,
     StageRecorder,
     StageSample,
+    TechniqueCatalog,
     TechniqueEntry,
     TechniqueImpl,
-    TechniqueLayerFile,
+    WeightsInfo,
     check_experiment_drift,
 )
 
@@ -33,7 +34,9 @@ def test_run_record_strict_validation():
         gpu="NVIDIA L4 24GB",
         benchmark_id="t2i_default",
         runtime=RuntimeInfo(name="comfyui"),
-        applied_layers={"L2": ["ck_int8_attention"]},
+        weights=WeightsInfo(checkpoint="Comfy-Org/Krea-2", quant="fp8_scaled", format="safetensors"),
+        techniques=["ck_int8_attention"],
+        applied_depths={"D2": ["ck_int8_attention"]},
         status="ok",
         outcome="baseline",
         metrics={"s_per_img": 100.0, "peak_vram_gib": 12.5},
@@ -46,7 +49,9 @@ def test_run_record_strict_validation():
         p = good.save(Path(tmp) / "run.json")
         loaded = RunRecord.load(p)
         assert loaded.run_id == "r01_base"
-        assert set(loaded.applied_layers.keys()) == {"L1", "L2", "L3", "L4", "L5", "L6"}
+        assert loaded.weights is not None and loaded.weights.quant == "fp8_scaled"
+        assert loaded.techniques == ["ck_int8_attention"]
+        assert set(loaded.applied_depths.keys()) == {"D1", "D2", "D3", "D4", "D5", "D6"}
 
     # Long prose note is rejected (> 100 chars)
     with pytest.raises(ValueError, match="exceeds 100 chars"):
@@ -56,7 +61,6 @@ def test_run_record_strict_validation():
             gpu="L4",
             benchmark_id="t2i_default",
             runtime=RuntimeInfo(name="comfyui"),
-            applied_layers={},
             status="ok",
             outcome="rejected",
             note="x" * 101,
@@ -70,21 +74,20 @@ def test_run_record_strict_validation():
             gpu="L4",
             benchmark_id="t2i_default",
             runtime=RuntimeInfo(name="comfyui"),
-            applied_layers={},
             status="ok",
             outcome="rejected",
             note="line1\nline2",
         ).validate()
 
-    # Unknown layer key is rejected
-    with pytest.raises(ValueError, match="Unknown layers"):
+    # Unknown depth key is rejected
+    with pytest.raises(ValueError, match="Unknown depths"):
         RunRecord(
             run_id="r04",
             model_key="krea2",
             gpu="L4",
             benchmark_id="t2i_default",
             runtime=RuntimeInfo(name="comfyui"),
-            applied_layers={"L9": ["foo"]},
+            applied_depths={"D9": ["foo"]},
             status="ok",
             outcome="rejected",
         ).validate()
@@ -97,7 +100,6 @@ def test_run_record_strict_validation():
             gpu="L4",
             benchmark_id="t2i_default",
             runtime=RuntimeInfo(name="comfyui"),
-            applied_layers={},
             status="ok",
             outcome="magic_win",
         ).validate()
@@ -106,30 +108,37 @@ def test_run_record_strict_validation():
 def test_technique_benchmark_issue_roundtrip():
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
-        tlf = TechniqueLayerFile(
-            layer="L2",
+        cat = TechniqueCatalog(
             techniques=[
                 TechniqueEntry(
                     id="custom_rust_attn",
+                    depths=["D2", "D3"],
                     category="attention_kernel",
+                    arch_levels=["L3"],
                     requires_sm=[89],
                     impls=[TechniqueImpl(runtime="custom_rust_cuda", apply="attn_v2", repo="local/attn")],
                 )
             ],
         )
-        tp = tlf.save(root / "L2.json")
-        assert TechniqueLayerFile.load(tp).techniques[0].id == "custom_rust_attn"
+        tp = cat.save(root / "catalog.json")
+        loaded_cat = TechniqueCatalog.load(tp)
+        assert loaded_cat.techniques[0].id == "custom_rust_attn"
+        assert loaded_cat.techniques[0].depths == ["D2", "D3"]
 
         bm = BenchmarkSpec(
             id="t2i_default",
             task_kind="default",
             exec_pattern="single",
             scope="pipeline",
+            level="D5",
+            mode="inference",
             stages=["load", "denoise", "decode"],
             primary_metric=PrimaryMetricSpec(key="s_per_img", direction="lower_is_better"),
         )
         bp = bm.save(root / "benchmark.json")
-        assert BenchmarkSpec.load(bp).stages == ["load", "denoise", "decode"]
+        loaded_bm = BenchmarkSpec.load(bp)
+        assert loaded_bm.stages == ["load", "denoise", "decode"]
+        assert loaded_bm.level == "D5"
 
         iss = IssueRecord(
             exp_id="exp1",
@@ -154,6 +163,7 @@ def test_drift_detector_catches_unplanned_files():
             kind="baseline",
             model_key="krea2",
             model_id="Comfy-Org/Krea-2",
+            family="krea",
             gpu="L4",
             benchmark_id="t2i_default",
         ).save(exp_dir / "spec.json")

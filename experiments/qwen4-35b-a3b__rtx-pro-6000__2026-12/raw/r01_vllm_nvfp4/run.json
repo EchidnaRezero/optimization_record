@@ -9,33 +9,39 @@
     "commit": "d85892a64",
     "repo": null
   },
-  "applied_layers": {
-    "L1": [
-      "rtx_pro_6000_sm120"
-    ],
-    "L2": [
-      "fp8_weights_nvfp4_kv",
-      "ple_cpu_offload"
-    ],
-    "L3": [],
-    "L4": [],
-    "L5": [],
-    "L6": []
-  },
   "status": "ok",
-  "outcome": "promoted",
+  "outcome": "baseline",
+  "weights": {
+    "checkpoint": "Qwen/Qwen4-35B-A3B-FP8",
+    "quant": "fp8",
+    "format": "safetensors"
+  },
+  "techniques": [
+    "kv_nvfp4",
+    "ple_cpu_offload"
+  ],
+  "applied_depths": {},
   "metrics": {
     "tok_per_s": 171.3,
     "mean_request_s": 28.81,
+    "median_request_s": 26.13,
     "peak_vram_gib": 82.9,
-    "kv_cache_gib": 46.39
+    "model_weights_gib": 36.51,
+    "kv_cache_gib": 46.39,
+    "sample_count": 11
   },
-  "stages": {},
+  "stages": {
+    "load": {
+      "ms": 596000.0,
+      "peak_vram_gib": 36.51
+    }
+  },
   "quality": {
     "verdict": "pass",
     "tags": [],
     "metrics": {
       "caption_json_rate": 1.0,
+      "refusal_rate": 0.0,
       "caption_mean_score": 92.0
     }
   },
@@ -44,8 +50,18 @@
   "options": {
     "max_model_len": 65536,
     "max_num_seqs": 1,
-    "gpu_memory_utilization": 0.9
+    "gpu_memory_utilization": 0.9,
+    "indexer_kv_dtype": "fp8",
+    "disable_flashinfer_autotune": true,
+    "enable_prefix_caching": false,
+    "reasoning_parser": "qwen4",
+    "seed": 42,
+    "torch_version": "2.14.0",
+    "cuda_version": "13.2",
+    "triton_version": "3.8.0",
+    "transformers_version": "5.27.1",
+    "flashinfer_python": "0.7.7"
   },
   "artifacts": [],
-  "note": "FP8 weights + nvfp4 KV + PLE CPU offload; 11 caption samples"
+  "note": "FP8 weights + kv_nvfp4 + PLE CPU offload baseline (load stage restored)"
 }

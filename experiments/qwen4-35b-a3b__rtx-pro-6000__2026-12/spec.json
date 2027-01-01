@@ -2,9 +2,10 @@
   "exp_id": "qwen4-35b-a3b__rtx-pro-6000__2026-12",
   "kind": "baseline",
   "model_key": "qwen4_35b_a3b",
-  "model_id": "Qwen/Qwen4-35B-A3B-FP8",
+  "model_id": "Qwen/Qwen4-35B-A3B",
   "gpu": "NVIDIA RTX PRO 6000 Blackwell 96GB",
   "benchmark_id": "llm_caption_json",
+  "family": "qwen",
   "date": "2026-12",
   "champion_ref": null,
   "budget": {
@@ -18,5 +19,5 @@
     "raw/*/artifacts/*",
     "report.md"
   ],
-  "note": "Qwen4-35B-A3B FP8+nvfp4 KV baseline and BF16 capacity envelope"
+  "note": "Qwen4-35B-A3B FP8 baseline (D6 caption preset) + BF16 96GB capacity envelope"
 }

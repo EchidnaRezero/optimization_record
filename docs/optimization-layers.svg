@@ -1,63 +1,229 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="622" viewBox="0 0 960 622" role="img" aria-labelledby="title">
-<title id="title">엔진 독립 축의 예시. ComfyUI 코어 기능을 여섯 계층에 연결한다.</title>
-<rect width="960" height="622" rx="14" fill="#f8fafc"/>
-<g font-family="Malgun Gothic, sans-serif" text-anchor="middle" font-weight="600">
-<path fill="#eef1f6" d="M0 0H960V196H0Z"/>
-<path stroke="#97aabb" stroke-dasharray="6 5" d="M0 196H960"/>
-<text x="137" y="81" fill="#52677d" font-size="20">응용 영역</text>
-<text x="137" y="110" fill="#52677d" font-size="16">현재 범위 밖</text>
-<rect x="280" y="15" width="306" height="66" rx="10" fill="#fff" stroke="#94a3b8" stroke-dasharray="6 4"/>
-<text x="433" y="41" fill="#475569" font-size="19">⑥ Workflow</text>
-<text x="433" y="66" fill="#19304c" font-size="16">여러 작업의 순서와 분기</text>
-<rect x="280" y="108" width="306" height="66" rx="10" fill="#fff" stroke="#94a3b8" stroke-dasharray="6 4"/>
-<text x="433" y="134" fill="#475569" font-size="19">⑤ Pipeline</text>
-<text x="433" y="159" fill="#19304c" font-size="16">텍스트 → 이미지 생성</text>
-<path d="M433 108V87" stroke="#61788c" stroke-width="2"/><path d="M433 81l-6 9h12Z" fill="#61788c"/>
-<path d="M433 244V180" stroke="#61788c" stroke-width="2"/><path d="M433 174l-6 9h12Z" fill="#61788c"/>
-<text x="137" y="224" fill="#52677d" font-size="17">추후 확장</text>
-<rect x="11" y="244" width="252" height="66" rx="10" fill="#fff" stroke="#94a3b8" stroke-dasharray="6 4"/>
-<text x="137" y="270" fill="#475569" font-size="19">Training · 학습</text>
-<text x="137" y="295" fill="#19304c" font-size="16">순전파 → 손실 계산 → 역전파</text>
-<text x="774" y="224" fill="#22569b" font-size="20">엔진 축 · ComfyUI 코어</text>
-<path d="M433 336H137" stroke="#61788c" stroke-width="2"/>
-<path d="M137 336V316" stroke="#61788c" stroke-width="2"/><path d="M137 310l-6 9h12Z" fill="#61788c"/>
-<rect x="280" y="244" width="306" height="66" rx="10" fill="#e0f2ef" stroke="#39887d" />
-<text x="433" y="270" fill="#006456" font-size="19">④ Inference</text>
-<text x="433" y="295" fill="#19304c" font-size="16">실행 순서와 반복 횟수</text>
-<path d="M433 342V316" stroke="#61788c" stroke-width="2"/><path d="M433 310l-6 9h12Z" fill="#61788c"/>
-<rect x="624" y="244" width="308" height="66" fill="#e4edff" rx="10"/>
-<path d="M624 277h-34l8 -6m-8 6 8 6" fill="none" stroke="#3368aa" stroke-width="2"/>
-<text x="778" y="270" fill="#22569b" font-size="18">KSampler</text>
-<text x="778" y="295" fill="#19304c" font-size="16">샘플러·스케줄러·스텝 수 선택</text>
-<rect x="280" y="342" width="306" height="66" rx="10" fill="#e0f2ef" stroke="#39887d" />
-<text x="433" y="368" fill="#006456" font-size="19">③ Architecture</text>
-<text x="433" y="393" fill="#19304c" font-size="16">L1 연산부터 L7 모델까지</text>
-<path d="M433 440V414" stroke="#61788c" stroke-width="2"/><path d="M433 408l-6 9h12Z" fill="#61788c"/>
-<rect x="624" y="342" width="308" height="66" fill="#e4edff" rx="10"/>
-<path d="M624 375h-34l8 -6m-8 6 8 6" fill="none" stroke="#3368aa" stroke-width="2"/>
-<text x="778" y="368" fill="#22569b" font-size="18">Load LoRA</text>
-<text x="778" y="393" fill="#19304c" font-size="16">대상 모델과 텍스트 인코더에 적용</text>
-<rect x="280" y="440" width="306" height="66" rx="10" fill="#e0f2ef" stroke="#39887d" />
-<text x="433" y="466" fill="#006456" font-size="19">② Execution</text>
-<text x="433" y="491" fill="#19304c" font-size="16">커널과 데이터 이동</text>
-<path d="M433 538V512" stroke="#61788c" stroke-width="2"/><path d="M433 506l-6 9h12Z" fill="#61788c"/>
-<rect x="624" y="440" width="308" height="66" fill="#e4edff" rx="10"/>
-<path d="M624 473h-34l8 -6m-8 6 8 6" fill="none" stroke="#3368aa" stroke-width="2"/>
-<text x="778" y="466" fill="#22569b" font-size="18">Attention 연산</text>
-<text x="778" y="491" fill="#19304c" font-size="16">PyTorch SDPA 경로로 실행</text>
-<rect x="280" y="538" width="306" height="66" rx="10" fill="#e0f2ef" stroke="#39887d" />
-<text x="433" y="564" fill="#006456" font-size="19">① Hardware</text>
-<text x="433" y="589" fill="#19304c" font-size="16">GPU와 메모리</text>
-<rect x="624" y="538" width="308" height="66" fill="#e4edff" rx="10"/>
-<path d="M624 571h-34l8 -6m-8 6 8 6" fill="none" stroke="#3368aa" stroke-width="2"/>
-<text x="778" y="564" fill="#22569b" font-size="18">GPU 기능 판별</text>
-<text x="778" y="589" fill="#19304c" font-size="16">장치별 FP8 연산 지원 확인</text>
-<rect x="624" y="15" width="308" height="66" fill="#ffffff" stroke="#a2b2cf" rx="10"/>
-<path d="M624 48h-34l8 -6m-8 6 8 6" fill="none" stroke="#61788c" stroke-width="2"/>
-<text x="778" y="41" fill="#475569" font-size="17">ComfyUI · 워크플로 예시</text>
-<text x="778" y="66" fill="#19304c" font-size="15">생성 → 확대 → 저장</text>
-<rect x="624" y="108" width="308" height="66" fill="#ffffff" stroke="#a2b2cf" rx="10"/>
-<path d="M624 141h-34l8 -6m-8 6 8 6" fill="none" stroke="#61788c" stroke-width="2"/>
-<text x="778" y="134" fill="#475569" font-size="17">ComfyUI · 생성 경로 예시</text>
-<text x="778" y="159" fill="#19304c" font-size="15">텍스트 인코딩 → 샘플링 → VAE 복원</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="720" viewBox="0 0 1140 720" role="img" aria-labelledby="title desc">
+  <title id="title">병목 진단 렌즈(D1~D6), 정적 파일 경계(weights), 엔진 및 기법 매핑 예시</title>
+  <desc id="desc">D1 Hardware부터 D6 Workflow까지의 병목 진단 렌즈와 하단 weights 축, 그리고 ComfyUI, vLLM, 다중 깊이 기법의 매핑 예시를 보여준다.</desc>
+
+  <!-- Outer Canvas -->
+  <rect width="1140" height="720" rx="14" fill="#f8fafc"/>
+
+  <!-- Subtle zone shading for D5-D6 (Task/Workflow) vs D1-D4 (Core Runtime) -->
+  <rect x="20" y="42" width="1100" height="176" rx="10" fill="#eef2f6"/>
+  <line x1="20" y1="218" x2="1120" y2="218" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 5"/>
+
+  <!-- Column Headers -->
+  <g font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-weight="700" font-size="14" text-anchor="middle">
+    <text x="220" y="28" fill="#0f172a">병목 진단 렌즈 (D1~D6 · 동작/로직)</text>
+    <text x="521" y="28" fill="#1d4ed8">예시 1 · ComfyUI (엔진)</text>
+    <text x="767" y="28" fill="#1d4ed8">예시 2 · vLLM (엔진)</text>
+    <text x="1007" y="28" fill="#6d28d9">예시 3 · 단일 기법 (다중 깊이)</text>
+  </g>
+
+  <!-- Left Rail: Top-down diagnostic arrow (D6 -> D1) -->
+  <g font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+    <text x="24" y="308" fill="#0f766e" font-size="12" font-weight="700" text-anchor="middle" transform="rotate(-90 24 308)">실전 진단 방향 (D6 → D1)</text>
+    <line x1="48" y1="62" x2="48" y2="548" stroke="#0f766e" stroke-width="2" stroke-dasharray="4 3"/>
+    <polygon points="48,558 42.5,546 53.5,546" fill="#0f766e"/>
+  </g>
+
+  <!-- ==================== COLUMN 1: D1..D6 STACK (x=68..372, w=304) ==================== -->
+  <g font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+    <!-- D6 Workflow (y=54..120) -->
+    <rect x="68" y="54" width="304" height="66" rx="9" fill="#ffffff" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <g stroke="#475569" stroke-width="1.8" fill="none" stroke-linecap="round">
+      <rect x="84" y="76" width="10" height="10" rx="2"/>
+      <rect x="100" y="70" width="10" height="10" rx="2"/>
+      <rect x="100" y="86" width="10" height="10" rx="2"/>
+      <path d="M94 81 H100 M97 75 V91"/>
+    </g>
+    <text x="122" y="81" fill="#0f172a" font-size="16" font-weight="700">D6 Workflow</text>
+    <text x="122" y="103" fill="#475569" font-size="13">실전 복합 · LLM 프리셋 (진단 시작)</text>
+
+    <!-- D5 Pipeline (y=140..206) -->
+    <rect x="68" y="140" width="304" height="66" rx="9" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+    <g fill="#475569" stroke="#475569" stroke-width="1.8">
+      <circle cx="86" cy="173" r="3.5"/>
+      <circle cx="97" cy="173" r="3.5"/>
+      <circle cx="108" cy="173" r="3.5"/>
+      <line x1="89" y1="173" x2="105" y2="173"/>
+    </g>
+    <text x="122" y="167" fill="#0f172a" font-size="16" font-weight="700">D5 Pipeline</text>
+    <text x="122" y="189" fill="#475569" font-size="13">단일 기본 태스크 (표준 베이스라인)</text>
+
+    <!-- D4 Inference / Training (y=230..304) -->
+    <rect x="68" y="230" width="304" height="74" rx="9" fill="#e6f6f3" stroke="#0f766e" stroke-width="1.8"/>
+    <text x="84" y="253" fill="#0f766e" font-size="15" font-weight="700">D4 Inference / Training</text>
+    <rect x="80" y="263" width="136" height="31" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.2"/>
+    <text x="148" y="283" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">추론 (Inference)</text>
+    <rect x="224" y="263" width="136" height="31" rx="6" fill="#f8fafc" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="292" y="283" fill="#334155" font-size="13" font-weight="600" text-anchor="middle">학습 (구현예정)</text>
+
+    <!-- D3 Architecture (y=324..390) -->
+    <rect x="68" y="324" width="304" height="66" rx="9" fill="#e6f6f3" stroke="#0f766e" stroke-width="1.6"/>
+    <g stroke="#0f766e" stroke-width="1.6" fill="none">
+      <rect x="84" y="346" width="9" height="9" rx="1.5" fill="#0f766e"/>
+      <rect x="97" y="346" width="9" height="9" rx="1.5"/>
+      <rect x="84" y="359" width="9" height="9" rx="1.5"/>
+      <rect x="97" y="359" width="9" height="9" rx="1.5" fill="#0f766e"/>
+    </g>
+    <text x="122" y="351" fill="#0f766e" font-size="16" font-weight="700">D3 Architecture</text>
+    <text x="122" y="373" fill="#1e293b" font-size="13">모델 내부 부위 (L1 연산 ~ L7 모델)</text>
+
+    <!-- D2 Execution (y=410..476) -->
+    <rect x="68" y="410" width="304" height="66" rx="9" fill="#e6f6f3" stroke="#0f766e" stroke-width="1.6"/>
+    <path d="M88 434 L83 443 L88 452 M104 434 L109 443 L104 452 M98 434 L94 444 L99 444 L95 452" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="122" y="437" fill="#0f766e" font-size="16" font-weight="700">D2 Execution</text>
+    <text x="122" y="459" fill="#1e293b" font-size="13">커널 · 컴파일 · 메모리 이동 정책</text>
+
+    <!-- D1 Hardware (y=496..562) -->
+    <rect x="68" y="496" width="304" height="66" rx="9" fill="#e6f6f3" stroke="#0f766e" stroke-width="1.6"/>
+    <g stroke="#0f766e" stroke-width="1.6" fill="none">
+      <rect x="87" y="520" width="16" height="16" rx="2"/>
+      <rect x="92" y="525" width="6" height="6" rx="1" fill="#0f766e"/>
+      <path d="M91 516 V520 M99 516 V520 M91 536 V540 M99 536 V540 M83 524 H87 M83 532 H87 M103 524 H107 M103 532 H107"/>
+    </g>
+    <text x="122" y="523" fill="#0f766e" font-size="16" font-weight="700">D1 Hardware</text>
+    <text x="122" y="545" fill="#1e293b" font-size="13">물리 GPU · SM · VRAM / RAM</text>
+
+    <!-- Clean Vertical Upward Arrows (explicit polygons, centered in 20px-24px gaps) -->
+    <line x1="220" y1="494" x2="220" y2="484" stroke="#64748b" stroke-width="1.8"/>
+    <polygon points="220,478 215,486 225,486" fill="#64748b"/>
+
+    <line x1="220" y1="408" x2="220" y2="398" stroke="#64748b" stroke-width="1.8"/>
+    <polygon points="220,392 215,400 225,400" fill="#64748b"/>
+
+    <line x1="220" y1="322" x2="220" y2="312" stroke="#64748b" stroke-width="1.8"/>
+    <polygon points="220,306 215,314 225,314" fill="#64748b"/>
+
+    <line x1="220" y1="228" x2="220" y2="215" stroke="#64748b" stroke-width="1.8"/>
+    <polygon points="220,208 215,216 225,216" fill="#64748b"/>
+
+    <line x1="220" y1="138" x2="220" y2="128" stroke="#64748b" stroke-width="1.8"/>
+    <polygon points="220,122 215,130 225,130" fill="#64748b"/>
+  </g>
+
+  <!-- ==================== COLUMN 2: EXAMPLE 1 - ComfyUI (x=406..636, w=230) ==================== -->
+  <g font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif" text-anchor="middle">
+    <!-- Explicit Left-Pointing Arrows (x=406 -> x=376) -->
+    <g stroke="#3b82f6" stroke-width="1.6" fill="#3b82f6">
+      <line x1="406" y1="87" x2="383" y2="87"/><polygon points="375,87 384,82.5 384,91.5" stroke="none"/>
+      <line x1="406" y1="173" x2="383" y2="173"/><polygon points="375,173 384,168.5 384,177.5" stroke="none"/>
+      <line x1="406" y1="267" x2="383" y2="267"/><polygon points="375,267 384,262.5 384,271.5" stroke="none"/>
+      <line x1="406" y1="357" x2="383" y2="357"/><polygon points="375,357 384,352.5 384,361.5" stroke="none"/>
+      <line x1="406" y1="443" x2="383" y2="443"/><polygon points="375,443 384,438.5 384,447.5" stroke="none"/>
+      <line x1="406" y1="529" x2="383" y2="529"/><polygon points="375,529 384,524.5 384,533.5" stroke="none"/>
+    </g>
+
+    <rect x="406" y="54" width="230" height="66" rx="9" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+    <text x="521" y="82" fill="#1d4ed8" font-size="14" font-weight="700">복합 그래프</text>
+    <text x="521" y="103" fill="#334155" font-size="13">생성 → 확대 → VFI</text>
+
+    <rect x="406" y="140" width="230" height="66" rx="9" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+    <text x="521" y="168" fill="#1d4ed8" font-size="14" font-weight="700">단일 생성 파이프라인</text>
+    <text x="521" y="189" fill="#334155" font-size="13">TE → DiT → VAE</text>
+
+    <rect x="406" y="230" width="230" height="74" rx="9" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+    <text x="521" y="261" fill="#1d4ed8" font-size="14" font-weight="700">KSampler · 스텝 생략</text>
+    <text x="521" y="283" fill="#334155" font-size="13">Flow · 샘플러 · EasyCache</text>
+
+    <rect x="406" y="324" width="230" height="66" rx="9" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+    <text x="521" y="352" fill="#1d4ed8" font-size="14" font-weight="700">Load LoRA · 모듈 제어</text>
+    <text x="521" y="373" fill="#334155" font-size="13">대상 부위 적용 · 우회</text>
+
+    <rect x="406" y="410" width="230" height="66" rx="9" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+    <text x="521" y="438" fill="#1d4ed8" font-size="14" font-weight="700">커널 · VRAM 정책</text>
+    <text x="521" y="459" fill="#334155" font-size="13">comfy-kitchen · Dynamic VRAM</text>
+
+    <rect x="406" y="496" width="230" height="66" rx="9" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+    <text x="521" y="524" fill="#1d4ed8" font-size="14" font-weight="700">GPU 기능 판별</text>
+    <text x="521" y="545" fill="#334155" font-size="13">SM별 FP8 · INT8 지원 확인</text>
+  </g>
+
+  <!-- ==================== COLUMN 3: EXAMPLE 2 - vLLM (x=654..880, w=226) ==================== -->
+  <g font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif" text-anchor="middle">
+    <rect x="654" y="54" width="226" height="66" rx="9" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+    <text x="767" y="82" fill="#1d4ed8" font-size="14" font-weight="700">복합 태스크 프리셋</text>
+    <text x="767" y="103" fill="#334155" font-size="13">동시 요청 · 툴/추론 배치</text>
+
+    <rect x="654" y="140" width="226" height="66" rx="9" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+    <text x="767" y="168" fill="#1d4ed8" font-size="14" font-weight="700">단일 응답 서빙</text>
+    <text x="767" y="189" fill="#334155" font-size="13">Prefill → Decode</text>
+
+    <rect x="654" y="230" width="226" height="74" rx="9" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+    <text x="767" y="261" fill="#1d4ed8" font-size="14" font-weight="700">AR 추론 제어</text>
+    <text x="767" y="283" fill="#334155" font-size="13">KV 압축 · Prefix · MTP</text>
+
+    <rect x="654" y="324" width="226" height="66" rx="9" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+    <text x="767" y="352" fill="#1d4ed8" font-size="14" font-weight="700">구조 대상 선택</text>
+    <text x="767" y="373" fill="#334155" font-size="13">MoE 라우팅 · PLE 임베딩</text>
+
+    <rect x="654" y="410" width="226" height="66" rx="9" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+    <text x="767" y="438" fill="#1d4ed8" font-size="14" font-weight="700">커널 · 오프로드</text>
+    <text x="767" y="459" fill="#334155" font-size="13">FlashInfer · CPU 오프로드</text>
+
+    <rect x="654" y="496" width="226" height="66" rx="9" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+    <text x="767" y="524" fill="#1d4ed8" font-size="14" font-weight="700">하드웨어 조건</text>
+    <text x="767" y="545" fill="#334155" font-size="13">SM 세대 · VRAM 상주 한계</text>
+  </g>
+
+  <!-- ==================== COLUMN 4: EXAMPLE 3 - MULTI-DEPTH TECHNIQUES (x=898..1116) ==================== -->
+  <g font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif" text-anchor="middle">
+    <!-- D5-D6 span: y=54..206 -->
+    <rect x="898" y="54" width="218" height="152" rx="9" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <text x="1007" y="116" fill="#6d28d9" font-size="14" font-weight="700">중복 연산 제거</text>
+    <text x="1007" y="138" fill="#475569" font-size="12">D5 · D6 걸침</text>
+    <text x="1007" y="158" fill="#475569" font-size="12">모델 전환 최소화</text>
+
+    <!-- Sub-lane A (x=898..1002, w=104): EasyCache (D4) + SageAttn+bypass (D2-D3) -->
+    <rect x="898" y="230" width="104" height="74" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4"/>
+    <text x="950" y="262" fill="#6d28d9" font-size="13" font-weight="700">EasyCache</text>
+    <text x="950" y="283" fill="#475569" font-size="12">D4 단일</text>
+
+    <rect x="898" y="324" width="104" height="152" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4"/>
+    <text x="950" y="384" fill="#6d28d9" font-size="13" font-weight="700">SageAttn</text>
+    <text x="950" y="403" fill="#6d28d9" font-size="13" font-weight="700">+ 부위 우회</text>
+    <text x="950" y="425" fill="#475569" font-size="12">D2 · D3 걸침</text>
+
+    <!-- Sub-lane B (x=1012..1116, w=104): Turbo LoRA (D3-D4) + CUDA kernel (D2) -->
+    <rect x="1012" y="230" width="104" height="160" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4"/>
+    <text x="1064" y="304" fill="#6d28d9" font-size="13" font-weight="700">Turbo LoRA</text>
+    <text x="1064" y="326" fill="#475569" font-size="12">D3 · D4 걸침</text>
+
+    <rect x="1012" y="410" width="104" height="66" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4"/>
+    <text x="1064" y="440" fill="#6d28d9" font-size="13" font-weight="700">CUDA 커널</text>
+    <text x="1064" y="460" fill="#475569" font-size="12">D2 단일</text>
+
+    <!-- Note at D1 height in Col 4 (y=496..562) -->
+    <rect x="898" y="496" width="218" height="66" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="1007" y="524" fill="#475569" font-size="12" font-weight="600">복수 깊이에 걸칠 수 있음</text>
+    <text x="1007" y="544" fill="#64748b" font-size="12">(대표 예시 · 한정 아님)</text>
+  </g>
+
+  <!-- ==================== BOTTOM HORIZONTAL BOUNDARY: WEIGHTS AXIS ==================== -->
+  <line x1="20" y1="588" x2="1120" y2="588" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <rect x="424" y="576" width="292" height="24" rx="12" fill="#f8fafc"/>
+  <text x="570" y="592" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">정적 파일 경계 (D1~D6 동작·로직과 분리)</text>
+
+  <g font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+    <rect x="68" y="612" width="1048" height="82" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+    <!-- File/Tensor cube icon -->
+    <g stroke="#b45309" stroke-width="1.8" fill="none" stroke-linejoin="round">
+      <polygon points="100,635 116,643 116,661 100,669 84,661 84,643"/>
+      <path d="M84,643 L100,651 L116,643 M100,651 V669"/>
+    </g>
+    <!-- Text strictly kept inside x=132..540 (100px+ clear of chips at x=640) -->
+    <text x="134" y="647" fill="#92400e" font-size="17" font-weight="700">weights 축 · 정적 모델 파일</text>
+    <text x="134" y="672" fill="#78350f" font-size="13">디스크에서 로드되는 텐서 파일 (위 D1~D6 동작과 분리 추적)</text>
+
+    <!-- 3 structured field chips (x=626..1100) -->
+    <rect x="626" y="629" width="136" height="48" rx="7" fill="#ffffff" stroke="#f59e0b" stroke-width="1.3"/>
+    <text x="694" y="650" fill="#92400e" font-size="13" font-weight="700" text-anchor="middle">checkpoint</text>
+    <text x="694" y="668" fill="#78350f" font-size="11.5" text-anchor="middle">모델 파일 ID</text>
+
+    <rect x="774" y="629" width="176" height="48" rx="7" fill="#ffffff" stroke="#f59e0b" stroke-width="1.3"/>
+    <text x="862" y="650" fill="#92400e" font-size="13" font-weight="700" text-anchor="middle">quant</text>
+    <text x="862" y="668" fill="#78350f" font-size="11" text-anchor="middle">bf16 · fp8 · int8 · nvfp4</text>
+
+    <rect x="962" y="629" width="138" height="48" rx="7" fill="#ffffff" stroke="#f59e0b" stroke-width="1.3"/>
+    <text x="1031" y="650" fill="#92400e" font-size="13" font-weight="700" text-anchor="middle">format</text>
+    <text x="1031" y="668" fill="#78350f" font-size="11.5" text-anchor="middle">safetensors · gguf</text>
+  </g>
+</svg>

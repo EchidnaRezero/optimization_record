@@ -6,11 +6,12 @@ from pathlib import Path
 from typing import Any
 
 from .schema import (
-    LAYERS,
+    DEPTHS,
     BenchmarkSpec,
     ExperimentSpec,
     IssueRecord,
     RunRecord,
+    WeightsInfo,
 )
 
 
@@ -24,13 +25,45 @@ def _fmt_num(val: Any, unit: str = "") -> str:
     return f"{s}{unit}" if unit else s
 
 
-def _fmt_layers(applied: dict[str, list[str]]) -> str:
+def _fmt_depths(applied: dict[str, list[str]]) -> str:
     parts = []
-    for layer in LAYERS:
-        items = applied.get(layer) or []
+    for depth in DEPTHS:
+        items = applied.get(depth) or []
         if items:
-            parts.append(f"`{layer}:` {', '.join(items)}")
+            parts.append(f"`{depth}:` {', '.join(items)}")
     return " / ".join(parts) if parts else "—"
+
+
+def _fmt_weights(weights: WeightsInfo | dict[str, Any] | None) -> str:
+    if weights is None:
+        return "—"
+    if isinstance(weights, WeightsInfo):
+        quant, fmt = weights.quant, weights.format
+    else:
+        quant, fmt = weights.get("quant"), weights.get("format")
+    parts = [p for p in (quant, fmt) if p]
+    return f"`{' / '.join(parts)}`" if parts else "—"
+
+
+def project_run_depths(
+    run: RunRecord, technique_index: dict[str, dict[str, Any]] | None = None
+) -> dict[str, list[str]]:
+    """Project run techniques onto D1..D6 diagnostic depths via catalog + explicit applied_depths."""
+    projected: dict[str, list[str]] = {d: [] for d in DEPTHS}
+    for d in DEPTHS:
+        for item in run.applied_depths.get(d, []):
+            if item not in projected[d]:
+                projected[d].append(item)
+    if run.techniques and technique_index:
+        for raw_tid in run.techniques:
+            base_id = raw_tid.split(":", 1)[0]
+            meta = technique_index.get(base_id)
+            if not meta:
+                continue
+            for d in meta.get("depths", []):
+                if d in projected and raw_tid not in projected[d]:
+                    projected[d].append(raw_tid)
+    return projected
 
 
 def _fmt_delta(cur: float | None, ref: float | None, direction: str) -> str:
@@ -51,13 +84,14 @@ def render_experiment_report_md(
     runs: list[tuple[Path, RunRecord]],
     benchmark: BenchmarkSpec | None = None,
     issue: IssueRecord | None = None,
+    technique_index: dict[str, dict[str, Any]] | None = None,
 ) -> str:
     """Deterministically build experiments/<exp_id>/report.md from spec + raw runs."""
     exp_path = Path(exp_dir).resolve()
     pm_key = benchmark.primary_metric.key if benchmark else "warm_s"
     pm_dir = benchmark.primary_metric.direction if benchmark else "lower_is_better"
+    bench_meta = f" (`{benchmark.level}` · `{benchmark.mode}`)" if benchmark else ""
 
-    # Reference baseline run within this experiment or champion_ref
     baseline_run: RunRecord | None = None
     for _, r in runs:
         if r.outcome == "baseline":
@@ -72,6 +106,10 @@ def render_experiment_report_md(
     elif baseline_run is not None and isinstance(baseline_run.metrics.get(pm_key), (int, float)):
         ref_primary = float(baseline_run.metrics[pm_key])
 
+    model_cell = f"`{spec.model_key}` (`{spec.model_id}`)"
+    if spec.family:
+        model_cell += f" · family `{spec.family}`"
+
     lines: list[str] = [
         f"# Experiment Report — `{spec.exp_id}`",
         "",
@@ -82,9 +120,9 @@ def render_experiment_report_md(
         "| Field | Value |",
         "| --- | --- |",
         f"| Kind | `{spec.kind}` |",
-        f"| Model | `{spec.model_key}` (`{spec.model_id}`) |",
+        f"| Model | {model_cell} |",
         f"| GPU | {spec.gpu} |",
-        f"| Benchmark | `{spec.benchmark_id}` (primary: `{pm_key}`, `{pm_dir}`) |",
+        f"| Benchmark | `{spec.benchmark_id}`{bench_meta} (primary: `{pm_key}`, `{pm_dir}`) |",
     ]
     if spec.date:
         lines.append(f"| Date | {spec.date} |")
@@ -98,24 +136,22 @@ def render_experiment_report_md(
         b_str = ", ".join(f"`{k}={v}`" for k, v in spec.budget.items())
         lines.append(f"| Budget | {b_str} |")
     if spec.planned_changes:
-        c_str = ", ".join(f"`{c.op}:{c.layer}:{c.technique_id}`" for c in spec.planned_changes)
+        c_str = ", ".join(f"`{c.op}:{c.depth}:{c.technique_id}`" for c in spec.planned_changes)
         lines.append(f"| Planned Changes | {c_str} |")
     if spec.note:
         lines.append(f"| Note | {spec.note} |")
 
-    # Main results table
     lines.extend([
         "",
         "## Results",
         "",
-        f"| Run | Model | Runtime | Layers (`L1~L6`) | `{pm_key}` | Δ vs Ref | Peak VRAM (GiB) | Quality | Status / Outcome | Note |",
+        f"| Run | Weights | Runtime | Diagnostic View (`D1~D6`) | `{pm_key}` | Δ vs Ref | Peak VRAM (GiB) | Quality | Status / Outcome | Note |",
         "| --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | --- |",
     ])
     for run_path, r in runs:
         rel_run = run_path.relative_to(exp_path).as_posix()
         cur_val = r.metrics.get(pm_key)
         cur_f = float(cur_val) if isinstance(cur_val, (int, float)) else None
-        # Only compute delta vs ref when same model
         delta_str = _fmt_delta(cur_f, ref_primary, pm_dir) if r.model_key == spec.model_key else "—"
         vram_val = r.metrics.get("peak_vram_gib")
         q_tags = f" ({', '.join(r.quality.tags)})" if r.quality.tags else ""
@@ -126,12 +162,12 @@ def render_experiment_report_md(
         q_cell = f"`{r.quality.verdict}`{q_tags}{q_extra}"
         status_cell = f"`{r.status}` / **`{r.outcome}`**"
         rt_cell = f"`{r.runtime.name}`" + (f" ({r.runtime.version})" if r.runtime.version else "")
+        depths = project_run_depths(r, technique_index)
         lines.append(
-            f"| [`{r.run_id}`]({rel_run}) | `{r.model_key}` | {rt_cell} | {_fmt_layers(r.applied_layers)} | "
+            f"| [`{r.run_id}`]({rel_run}) | {_fmt_weights(r.weights)} | {rt_cell} | {_fmt_depths(depths)} | "
             f"{_fmt_num(cur_val)} | {delta_str} | {_fmt_num(vram_val)} | {q_cell} | {status_cell} | {r.note or '—'} |"
         )
 
-    # Extra metrics table if runs carry additional numeric metrics
     extra_keys: list[str] = []
     seen_k = {pm_key, "peak_vram_gib"}
     for _, r in runs:
@@ -148,7 +184,6 @@ def render_experiment_report_md(
             vals = " | ".join(_fmt_num(r.metrics.get(k)) for k in extra_keys)
             lines.append(f"| `{r.run_id}` | {vals} |")
 
-    # Stage breakdown table (if any run recorded stages)
     stage_names: list[str] = []
     if benchmark:
         stage_names = list(benchmark.stages)
@@ -182,7 +217,6 @@ def render_experiment_report_md(
                 cells.append(ms_part)
             lines.append(f"| `{r.run_id}` | " + " | ".join(cells) + " |")
 
-    # Qualitative artifacts side-by-side table
     artifact_labels: list[str] = []
     run_art_map: dict[str, dict[str, tuple[str, str]]] = {}
     for run_path, r in runs:
@@ -211,7 +245,6 @@ def render_experiment_report_md(
                         cells.append(f"[{kind}]({rel_art})")
             lines.append(f"| `{label}` | " + " | ".join(cells) + " |")
 
-    # Linked unexpected issue
     if issue is not None:
         lines.extend([
             "",

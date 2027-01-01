@@ -24,6 +24,7 @@ def _cmd_start(args: argparse.Namespace) -> int:
         benchmark_id=args.bench,
         kind=args.kind,
         model_id=args.model_id,
+        family=args.family,
         max_vram_gib=args.max_vram_gib,
         target_primary=args.target_primary,
         note=args.note,
@@ -115,14 +116,23 @@ def _cmd_build(args: argparse.Namespace) -> int:
 
 def _cmd_query(args: argparse.Namespace) -> int:
     if args.target == "techniques":
-        rows = query_techniques(args.root, layer=args.layer, runtime=args.runtime)
+        rows = query_techniques(
+            args.root,
+            depth=args.depth,
+            runtime=args.runtime,
+            category=args.category,
+        )
     else:
         rows = query_catalog(
             args.root,
             model_key=args.model,
+            family=args.family,
             gpu=args.gpu,
             benchmark_id=args.bench,
-            layer=args.layer,
+            depth=args.depth,
+            quant=args.quant,
+            weights_format=args.weights_format,
+            technique=args.technique,
         )
     print(json.dumps(rows, ensure_ascii=False, indent=2))
     return 0
@@ -145,6 +155,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_start.add_argument("--bench", required=True, help="Benchmark ID under benchmarks/")
     p_start.add_argument("--kind", choices=["baseline", "challenger"], default="challenger")
     p_start.add_argument("--model-id", default=None, help="Canonical HF/model ID")
+    p_start.add_argument("--family", default=None, help="Model family tag (e.g. qwen, moss, krea)")
     p_start.add_argument("--max-vram-gib", type=float, default=None)
     p_start.add_argument("--target-primary", type=float, default=None)
     p_start.add_argument("--note", default="")
@@ -163,12 +174,17 @@ def build_parser() -> argparse.ArgumentParser:
     p_build.add_argument("--root", default=".")
     p_build.set_defaults(func=_cmd_build)
 
-    p_query = sub.add_parser("query", help="Query models/catalog.json or techniques/")
+    p_query = sub.add_parser("query", help="Query models/catalog.json or techniques/catalog.json")
     p_query.add_argument("--target", choices=["hub", "techniques"], default="hub")
     p_query.add_argument("--model", default=None)
+    p_query.add_argument("--family", default=None)
     p_query.add_argument("--gpu", default=None)
     p_query.add_argument("--bench", default=None)
-    p_query.add_argument("--layer", default=None)
+    p_query.add_argument("--depth", default=None, help="Diagnostic depth D1..D6")
+    p_query.add_argument("--quant", default=None, help="Filter hub by weights.quant")
+    p_query.add_argument("--format", dest="weights_format", default=None, help="Filter hub by weights.format")
+    p_query.add_argument("--technique", default=None, help="Filter hub by technique ID")
+    p_query.add_argument("--category", default=None, help="Filter techniques by category")
     p_query.add_argument("--runtime", default=None)
     p_query.add_argument("--root", default=".")
     p_query.set_defaults(func=_cmd_query)

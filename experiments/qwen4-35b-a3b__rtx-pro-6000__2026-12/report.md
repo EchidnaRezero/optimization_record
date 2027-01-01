@@ -7,23 +7,30 @@
 | Field | Value |
 | --- | --- |
 | Kind | `baseline` |
-| Model | `qwen4_35b_a3b` (`Qwen/Qwen4-35B-A3B-FP8`) |
+| Model | `qwen4_35b_a3b` (`Qwen/Qwen4-35B-A3B`) · family `qwen` |
 | GPU | NVIDIA RTX PRO 6000 Blackwell 96GB |
-| Benchmark | `llm_caption_json` (primary: `tok_per_s`, `higher_is_better`) |
+| Benchmark | `llm_caption_json` (`D6` · `inference`) (primary: `tok_per_s`, `higher_is_better`) |
 | Date | 2026-12 |
 | Budget | `max_vram_gib=92.0` |
-| Note | Qwen4-35B-A3B FP8+nvfp4 KV baseline and BF16 capacity envelope |
+| Note | Qwen4-35B-A3B FP8 baseline (D6 caption preset) + BF16 96GB capacity envelope |
 
 ## Results
 
-| Run | Model | Runtime | Layers (`L1~L6`) | `tok_per_s` | Δ vs Ref | Peak VRAM (GiB) | Quality | Status / Outcome | Note |
+| Run | Weights | Runtime | Diagnostic View (`D1~D6`) | `tok_per_s` | Δ vs Ref | Peak VRAM (GiB) | Quality | Status / Outcome | Note |
 | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | --- |
-| [`r01_vllm_nvfp4`](raw/r01_vllm_nvfp4/run.json) | `qwen4_35b_a3b` | `vllm` (0.36.0rc1.dev154+gd85892a64) | `L1:` rtx_pro_6000_sm120 / `L2:` fp8_weights_nvfp4_kv, ple_cpu_offload | 171.3 | +0.0% (1.00x) | 82.9 | `pass` · caption_json_rate=1, caption_mean_score=92 | `ok` / **`promoted`** | FP8 weights + nvfp4 KV + PLE CPU offload; 11 caption samples |
-| [`r02_vllm_bf16_g4`](raw/r02_vllm_bf16_g4/run.json) | `qwen4_35b_a3b` | `vllm` (0.36.0rc1.dev479+g25da15496) | `L1:` rtx_pro_6000_sm120 | — | — | 88.2 | `unverified` | `ok` / **`envelope`** | BF16 weights + nvfp4 KV capacity envelope on 96GB |
+| [`r01_vllm_nvfp4`](raw/r01_vllm_nvfp4/run.json) | `fp8 / safetensors` | `vllm` (0.36.0rc1.dev154+gd85892a64) | `D1:` kv_nvfp4 / `D2:` kv_nvfp4, ple_cpu_offload / `D3:` ple_cpu_offload / `D4:` kv_nvfp4 | 171.3 | +0.0% (1.00x) | 82.9 | `pass` · caption_json_rate=1, refusal_rate=0 | `ok` / **`baseline`** | FP8 weights + kv_nvfp4 + PLE CPU offload baseline (load stage restored) |
+| [`r02_vllm_bf16_g4`](raw/r02_vllm_bf16_g4/run.json) | `bf16 / safetensors` | `vllm` (0.36.0rc1.dev479+g25da15496) | `D1:` kv_nvfp4 / `D2:` kv_nvfp4 / `D4:` kv_nvfp4 | — | — | 88.2 | `unverified` | `ok` / **`envelope`** | BF16 weights + kv_nvfp4 capacity envelope on 96GB (3x 1M concurrency) |
 
 ### Additional Metrics
 
-| Run | `mean_request_s` | `kv_cache_gib` | `max_concurrency_1m` |
+| Run | `mean_request_s` | `median_request_s` | `model_weights_gib` | `kv_cache_gib` | `sample_count` | `kv_cache_tokens` | `max_concurrency_1m` |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `r01_vllm_nvfp4` | 28.81 | 26.13 | 36.51 | 46.39 | 11 | — | — |
+| `r02_vllm_bf16_g4` | — | — | — | 18.61 | — | 3143707 | 3 |
+
+## Stage Checkpoints (ms / Peak VRAM GiB)
+
+| Run | `load` | `prefill` | `decode` |
 | --- | ---: | ---: | ---: |
-| `r01_vllm_nvfp4` | 28.81 | 46.39 | — |
-| `r02_vllm_bf16_g4` | — | 18.61 | 3 |
+| `r01_vllm_nvfp4` | 596000ms / 36.51G | — | — |
+| `r02_vllm_bf16_g4` | — | — | — |

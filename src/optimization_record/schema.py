@@ -7,10 +7,28 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
-LAYERS = ("L1", "L2", "L3", "L4", "L5", "L6")
+# D1..D6: Bottleneck diagnostic lens (OSI-like vertical analysis framework)
+# D1 Hardware, D2 Execution, D3 Architecture (L1..L7), D4 Inference/Training,
+# D5 Pipeline (single task baseline), D6 Workflow (composite / LLM presets)
+DEPTHS = ("D1", "D2", "D3", "D4", "D5", "D6")
+# L1..L7: Architecture (D3) internal hierarchy (Operator -> Model)
+ARCH_LEVELS = ("L1", "L2", "L3", "L4", "L5", "L6", "L7")
+BENCH_LEVELS = ("D5", "D6")
+MODES = ("inference", "micro_train")
+
+# Backward-compatibility mapping for legacy experiments still using L1..L6 keys
+_LEGACY_LAYER_TO_DEPTH = {
+    "L1": "D1",
+    "L2": "D2",
+    "L3": "D3",
+    "L4": "D4",
+    "L5": "D5",
+    "L6": "D6",
+}
+
 TASK_KINDS = ("default", "selected")
 EXEC_PATTERNS = ("single", "repeat", "micro_train")
-SCOPES = ("model", "pipeline")
+SCOPES = ("model", "pipeline", "workflow")
 DIRECTIONS = ("lower_is_better", "higher_is_better")
 EXP_KINDS = ("baseline", "challenger")
 CHANGE_OPS = ("on", "off", "swap", "tune")
@@ -52,6 +70,10 @@ def _check_non_empty(value: str, field_name: str) -> str:
     return value
 
 
+def _normalize_depth_key(key: str) -> str:
+    return _LEGACY_LAYER_TO_DEPTH.get(key, key)
+
+
 def _load_json(path: str | Path) -> dict[str, Any]:
     p = Path(path)
     data = json.loads(p.read_text(encoding="utf-8"))
@@ -65,6 +87,23 @@ def _save_json(path: str | Path, payload: dict[str, Any]) -> Path:
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return p
+
+
+@dataclass
+class WeightsInfo:
+    """Static model tensor file boundary (separate from D1..D6 runtime behavior)."""
+
+    checkpoint: str | None = None
+    quant: str | None = None
+    format: str | None = None
+
+    def validate(self) -> None:
+        if self.checkpoint is not None:
+            _check_short_text(self.checkpoint, "weights.checkpoint", max_len=160)
+        if self.quant is not None:
+            _check_short_text(self.quant, "weights.quant", max_len=40)
+        if self.format is not None:
+            _check_short_text(self.format, "weights.format", max_len=40)
 
 
 @dataclass
@@ -82,7 +121,9 @@ class TechniqueImpl:
 @dataclass
 class TechniqueEntry:
     id: str
+    depths: list[str]
     category: str
+    arch_levels: list[str] = field(default_factory=list)
     requires_sm: list[int] = field(default_factory=list)
     conflicts_with: list[str] = field(default_factory=list)
     impls: list[TechniqueImpl] = field(default_factory=list)
@@ -90,6 +131,12 @@ class TechniqueEntry:
 
     def validate(self) -> None:
         _check_non_empty(self.id, "technique.id")
+        if not self.depths:
+            raise ValueError(f"technique {self.id!r} must specify at least one depth in {DEPTHS}")
+        for d in self.depths:
+            _check_enum(d, DEPTHS, "technique.depths[]")
+        for lv in self.arch_levels:
+            _check_enum(lv, ARCH_LEVELS, "technique.arch_levels[]")
         _check_non_empty(self.category, "technique.category")
         _check_short_text(self.note, "technique.note")
         for sm in self.requires_sm:
@@ -99,14 +146,20 @@ class TechniqueEntry:
             impl.validate()
 
     @classmethod
-    def from_dict(cls, data: dict[str, Any]) -> "TechniqueEntry":
+    def from_dict(cls, data: dict[str, Any], *, default_depths: list[str] | None = None) -> "TechniqueEntry":
         impls = [
             impl if isinstance(impl, TechniqueImpl) else TechniqueImpl(**impl)
             for impl in data.get("impls", [])
         ]
+        raw_depths = data.get("depths")
+        if raw_depths is None:
+            raw_depths = list(default_depths or [])
+        depths = [_normalize_depth_key(d) for d in raw_depths]
         entry = cls(
             id=data["id"],
+            depths=depths,
             category=data["category"],
+            arch_levels=list(data.get("arch_levels", [])),
             requires_sm=list(data.get("requires_sm", [])),
             conflicts_with=list(data.get("conflicts_with", [])),
             impls=impls,
@@ -117,17 +170,17 @@ class TechniqueEntry:
 
 
 @dataclass
-class TechniqueLayerFile:
-    layer: str
+class TechniqueCatalog:
+    """Unified multi-depth technique pool (`techniques/catalog.json`)."""
+
     techniques: list[TechniqueEntry] = field(default_factory=list)
 
     def validate(self) -> None:
-        _check_enum(self.layer, LAYERS, "layer")
         seen: set[str] = set()
         for tech in self.techniques:
             tech.validate()
             if tech.id in seen:
-                raise ValueError(f"Duplicate technique id {tech.id!r} in layer {self.layer}")
+                raise ValueError(f"Duplicate technique id {tech.id!r} in catalog")
             seen.add(tech.id)
 
     def save(self, path: str | Path) -> Path:
@@ -135,11 +188,16 @@ class TechniqueLayerFile:
         return _save_json(path, asdict(self))
 
     @classmethod
-    def load(cls, path: str | Path) -> "TechniqueLayerFile":
+    def load(cls, path: str | Path) -> "TechniqueCatalog":
         data = _load_json(path)
+        default_depths: list[str] | None = None
+        if "layer" in data:
+            default_depths = [_normalize_depth_key(data["layer"])]
         obj = cls(
-            layer=data["layer"],
-            techniques=[TechniqueEntry.from_dict(t) for t in data.get("techniques", [])],
+            techniques=[
+                TechniqueEntry.from_dict(t, default_depths=default_depths)
+                for t in data.get("techniques", [])
+            ]
         )
         obj.validate()
         return obj
@@ -175,6 +233,8 @@ class BenchmarkSpec:
     scope: str
     stages: list[str]
     primary_metric: PrimaryMetricSpec
+    level: str = "D5"
+    mode: str = "inference"
     quant_metrics: list[str] = field(default_factory=list)
     qual_check: QualCheckSpec = field(default_factory=QualCheckSpec)
     inputs: dict[str, Any] = field(default_factory=dict)
@@ -185,6 +245,8 @@ class BenchmarkSpec:
         _check_enum(self.task_kind, TASK_KINDS, "benchmark.task_kind")
         _check_enum(self.exec_pattern, EXEC_PATTERNS, "benchmark.exec_pattern")
         _check_enum(self.scope, SCOPES, "benchmark.scope")
+        _check_enum(self.level, BENCH_LEVELS, "benchmark.level")
+        _check_enum(self.mode, MODES, "benchmark.mode")
         if not self.stages:
             raise ValueError("benchmark.stages must be non-empty")
         for s in self.stages:
@@ -202,11 +264,15 @@ class BenchmarkSpec:
         data = _load_json(path)
         pm = data["primary_metric"]
         qc = data.get("qual_check", {})
+        default_mode = "micro_train" if data.get("exec_pattern") == "micro_train" else "inference"
+        default_level = "D6" if data.get("scope") == "workflow" else "D5"
         obj = cls(
             id=data["id"],
             task_kind=data["task_kind"],
             exec_pattern=data["exec_pattern"],
             scope=data["scope"],
+            level=data.get("level", default_level),
+            mode=data.get("mode", default_mode),
             stages=list(data["stages"]),
             primary_metric=pm if isinstance(pm, PrimaryMetricSpec) else PrimaryMetricSpec(**pm),
             quant_metrics=list(data.get("quant_metrics", [])),
@@ -221,13 +287,24 @@ class BenchmarkSpec:
 @dataclass
 class PlannedChange:
     op: str
-    layer: str
+    depth: str
     technique_id: str
 
     def validate(self) -> None:
         _check_enum(self.op, CHANGE_OPS, "planned_changes[].op")
-        _check_enum(self.layer, LAYERS, "planned_changes[].layer")
+        _check_enum(self.depth, DEPTHS, "planned_changes[].depth")
         _check_non_empty(self.technique_id, "planned_changes[].technique_id")
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> "PlannedChange":
+        raw_depth = data.get("depth") or data.get("layer", "")
+        obj = cls(
+            op=data["op"],
+            depth=_normalize_depth_key(raw_depth),
+            technique_id=data["technique_id"],
+        )
+        obj.validate()
+        return obj
 
 
 @dataclass
@@ -238,6 +315,7 @@ class ExperimentSpec:
     model_id: str
     gpu: str
     benchmark_id: str
+    family: str | None = None
     date: str = ""
     champion_ref: dict[str, Any] | None = None
     budget: dict[str, Any] = field(default_factory=dict)
@@ -250,6 +328,8 @@ class ExperimentSpec:
         _check_enum(self.kind, EXP_KINDS, "spec.kind")
         _check_non_empty(self.model_key, "spec.model_key")
         _check_non_empty(self.model_id, "spec.model_id")
+        if self.family is not None:
+            _check_short_text(self.family, "spec.family", max_len=40)
         _check_non_empty(self.gpu, "spec.gpu")
         _check_non_empty(self.benchmark_id, "spec.benchmark_id")
         _check_short_text(self.note, "spec.note")
@@ -266,7 +346,7 @@ class ExperimentSpec:
     def load(cls, path: str | Path) -> "ExperimentSpec":
         data = _load_json(path)
         changes = [
-            c if isinstance(c, PlannedChange) else PlannedChange(**c)
+            c if isinstance(c, PlannedChange) else PlannedChange.from_dict(c)
             for c in data.get("planned_changes", [])
         ]
         obj = cls(
@@ -274,6 +354,7 @@ class ExperimentSpec:
             kind=data["kind"],
             model_key=data["model_key"],
             model_id=data["model_id"],
+            family=data.get("family"),
             gpu=data["gpu"],
             benchmark_id=data["benchmark_id"],
             date=data.get("date", ""),
@@ -345,9 +426,11 @@ class RunRecord:
     gpu: str
     benchmark_id: str
     runtime: RuntimeInfo
-    applied_layers: dict[str, list[str]]
     status: str
     outcome: str
+    weights: WeightsInfo | None = None
+    techniques: list[str] = field(default_factory=list)
+    applied_depths: dict[str, list[str]] = field(default_factory=dict)
     metrics: dict[str, Any] = field(default_factory=dict)
     stages: dict[str, StageSample] = field(default_factory=dict)
     quality: QualityResult = field(default_factory=QualityResult)
@@ -363,18 +446,24 @@ class RunRecord:
         _check_non_empty(self.gpu, "run.gpu")
         _check_non_empty(self.benchmark_id, "run.benchmark_id")
         self.runtime.validate()
+        if self.weights is not None:
+            self.weights.validate()
         _check_enum(self.status, RUN_STATUSES, "run.status")
         _check_enum(self.outcome, RUN_OUTCOMES, "run.outcome")
-        if not isinstance(self.applied_layers, dict):
-            raise ValueError("run.applied_layers must be a dict")
-        unknown_layers = set(self.applied_layers.keys()) - set(LAYERS)
-        if unknown_layers:
-            raise ValueError(f"Unknown layers in applied_layers: {sorted(unknown_layers)}")
-        for layer, items in self.applied_layers.items():
+        if not isinstance(self.techniques, list):
+            raise ValueError("run.techniques must be a list")
+        for tid in self.techniques:
+            _check_short_text(tid, "run.techniques[]", max_len=60)
+        if not isinstance(self.applied_depths, dict):
+            raise ValueError("run.applied_depths must be a dict")
+        unknown_depths = set(self.applied_depths.keys()) - set(DEPTHS)
+        if unknown_depths:
+            raise ValueError(f"Unknown depths in applied_depths: {sorted(unknown_depths)}")
+        for depth, items in self.applied_depths.items():
             if not isinstance(items, list):
-                raise ValueError(f"applied_layers.{layer} must be a list")
+                raise ValueError(f"applied_depths.{depth} must be a list")
             for item in items:
-                _check_short_text(item, f"applied_layers.{layer}[]", max_len=60)
+                _check_short_text(item, f"applied_depths.{depth}[]", max_len=60)
         for s_name, sample in self.stages.items():
             _check_non_empty(s_name, "stages key")
             sample.validate(s_name)
@@ -387,10 +476,11 @@ class RunRecord:
 
     def to_dict(self) -> dict[str, Any]:
         self.validate()
-        # Normalize applied_layers to always have L1..L6 keys in canonical order
-        layers_norm = {k: list(self.applied_layers.get(k, [])) for k in LAYERS}
         d = asdict(self)
-        d["applied_layers"] = layers_norm
+        if self.applied_depths:
+            d["applied_depths"] = {k: list(self.applied_depths.get(k, [])) for k in DEPTHS}
+        else:
+            d["applied_depths"] = {}
         return d
 
     def save(self, path: str | Path) -> Path:
@@ -400,6 +490,12 @@ class RunRecord:
     def load(cls, path: str | Path) -> "RunRecord":
         data = _load_json(path)
         rt = data["runtime"]
+        w_raw = data.get("weights")
+        weights = (
+            w_raw
+            if isinstance(w_raw, WeightsInfo) or w_raw is None
+            else WeightsInfo(**w_raw)
+        )
         q = data.get("quality", {})
         stages_raw = data.get("stages", {})
         stages = {
@@ -410,13 +506,27 @@ class RunRecord:
             a if isinstance(a, ArtifactRef) else ArtifactRef(**a)
             for a in data.get("artifacts", [])
         ]
+
+        # Support canonical `applied_depths` (D1..D6) and legacy `applied_layers` (L1..L6)
+        raw_depths = data.get("applied_depths")
+        if raw_depths is None and "applied_layers" in data:
+            raw_depths = {
+                _normalize_depth_key(k): list(v)
+                for k, v in data["applied_layers"].items()
+            }
+        applied_depths: dict[str, list[str]] = {}
+        if isinstance(raw_depths, dict) and raw_depths:
+            applied_depths = {k: list(v) for k, v in raw_depths.items()}
+
         obj = cls(
             run_id=data["run_id"],
             model_key=data["model_key"],
             gpu=data["gpu"],
             benchmark_id=data["benchmark_id"],
             runtime=rt if isinstance(rt, RuntimeInfo) else RuntimeInfo(**rt),
-            applied_layers={k: list(data.get("applied_layers", {}).get(k, [])) for k in LAYERS},
+            weights=weights,
+            techniques=list(data.get("techniques", [])),
+            applied_depths=applied_depths,
             status=data["status"],
             outcome=data["outcome"],
             metrics=dict(data.get("metrics", {})),

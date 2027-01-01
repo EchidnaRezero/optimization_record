@@ -9,21 +9,21 @@
     "commit": "25da15496",
     "repo": null
   },
-  "applied_layers": {
-    "L1": [
-      "rtx_pro_6000_sm120"
-    ],
-    "L2": [],
-    "L3": [],
-    "L4": [],
-    "L5": [],
-    "L6": []
-  },
   "status": "ok",
   "outcome": "envelope",
+  "weights": {
+    "checkpoint": "Qwen/Qwen4-35B-A3B",
+    "quant": "bf16",
+    "format": "safetensors"
+  },
+  "techniques": [
+    "kv_nvfp4"
+  ],
+  "applied_depths": {},
   "metrics": {
     "peak_vram_gib": 88.2,
     "kv_cache_gib": 18.61,
+    "kv_cache_tokens": 3143707,
     "max_concurrency_1m": 3.0
   },
   "stages": {},
@@ -37,8 +37,8 @@
   "options": {
     "gpu_memory_utilization": 0.92,
     "max_num_seqs": 8,
-    "kv_cache_dtype": "nvfp4"
+    "eval_set": "02_kmo_2nd_high (no_tool, conc=8)"
   },
   "artifacts": [],
-  "note": "BF16 weights + nvfp4 KV capacity envelope on 96GB"
+  "note": "BF16 weights + kv_nvfp4 capacity envelope on 96GB (3x 1M concurrency)"
 }

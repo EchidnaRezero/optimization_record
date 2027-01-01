@@ -9,24 +9,18 @@
     "commit": null,
     "repo": null
   },
-  "applied_layers": {
-    "L1": [
-      "l4_sm89"
-    ],
-    "L2": [
-      "disable_dynamic_vram"
-    ],
-    "L3": [
-      "dit_linear_int8"
-    ],
-    "L4": [],
-    "L5": [
-      "te_dit_vae_pipeline"
-    ],
-    "L6": []
-  },
   "status": "ok",
   "outcome": "avoid",
+  "weights": {
+    "checkpoint": "moss_image_base_int8_convrot.safetensors",
+    "quant": "int8_convrot",
+    "format": "safetensors"
+  },
+  "techniques": [
+    "disable_dynamic_vram",
+    "te_dit_vae_pipeline"
+  ],
+  "applied_depths": {},
   "metrics": {
     "s_per_img": 186.0
   },
@@ -40,7 +34,8 @@
   "recipe_file": null,
   "options": {
     "argv_flag": "--disable-dynamic-vram",
-    "torch_cuda": "cu126"
+    "torch_cuda": "cu126",
+    "cuda_version": "12.6"
   },
   "artifacts": [],
   "note": "cu126 disables comfy_kitchen INT8 on SM89 -> slow eager 186s"

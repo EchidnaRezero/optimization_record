@@ -1,5 +1,6 @@
 {
   "model_key": "krea2",
+  "family": "krea",
   "model_ids": [
     "Comfy-Org/Krea-2"
   ],
@@ -8,6 +9,8 @@
     {
       "gpu": "NVIDIA L4 24GB",
       "benchmark_id": "t2i_default",
+      "level": "D5",
+      "mode": "inference",
       "primary_metric": "s_per_img",
       "primary_direction": "lower_is_better",
       "champion": {
@@ -15,30 +18,40 @@
         "date": "2026-11",
         "run_id": "r05_fix_full_safe_ec25",
         "runtime": "comfyui",
-        "applied_layers": {
-          "L1": [
-            "l4_sm89"
-          ],
-          "L2": [
+        "weights": {
+          "checkpoint": "Comfy-Org/Krea-2",
+          "quant": "fp8_scaled",
+          "format": "safetensors"
+        },
+        "techniques": [
+          "ck_int8_attention",
+          "comfyui_fast_safe",
+          "easycache:0.20,0.25",
+          "te_dit_vae_pipeline"
+        ],
+        "applied_depths": {
+          "D1": [],
+          "D2": [
             "ck_int8_attention",
             "comfyui_fast_safe"
           ],
-          "L3": [
-            "dit_linear_fp8"
+          "D3": [
+            "ck_int8_attention"
           ],
-          "L4": [
+          "D4": [
             "easycache:0.20,0.25"
           ],
-          "L5": [
+          "D5": [
             "te_dit_vae_pipeline"
           ],
-          "L6": []
+          "D6": []
         },
         "status": "ok",
         "outcome": "promoted",
         "metrics": {
           "s_per_img": 61.6,
           "s_per_fwd": 2.02,
+          "speedup": 2.87,
           "peak_vram_gib": 13.43
         },
         "quality_verdict": "pass",
@@ -46,67 +59,130 @@
         "recipe_file": null,
         "note": "2.87x speedup vs baseline; L4 practical champion"
       },
-      "history": [
-        {
-          "exp_id": "krea2-raw-fp8__l4__2026-11",
-          "date": "2026-11",
-          "run_id": "r01_baseline_sdpa",
-          "runtime": "comfyui",
-          "applied_layers": {
-            "L1": [
-              "l4_sm89"
-            ],
-            "L2": [],
-            "L3": [
-              "dit_linear_fp8"
-            ],
-            "L4": [],
-            "L5": [
-              "te_dit_vae_pipeline"
-            ],
-            "L6": []
-          },
-          "status": "ok",
-          "outcome": "baseline",
-          "metrics": {
-            "s_per_img": 176.57,
-            "s_per_fwd": 2.104,
-            "peak_vram_gib": 13.43
-          },
-          "quality_verdict": "pass",
-          "quality_tags": [],
-          "recipe_file": null,
-          "note": "SDPA FP8 baseline reference"
-        },
-        {
+      "by_quant": {
+        "fp8_scaled": {
           "exp_id": "krea2-raw-fp8__l4__2026-11",
           "date": "2026-11",
           "run_id": "r05_fix_full_safe_ec25",
           "runtime": "comfyui",
-          "applied_layers": {
-            "L1": [
-              "l4_sm89"
-            ],
-            "L2": [
+          "weights": {
+            "checkpoint": "Comfy-Org/Krea-2",
+            "quant": "fp8_scaled",
+            "format": "safetensors"
+          },
+          "techniques": [
+            "ck_int8_attention",
+            "comfyui_fast_safe",
+            "easycache:0.20,0.25",
+            "te_dit_vae_pipeline"
+          ],
+          "applied_depths": {
+            "D1": [],
+            "D2": [
               "ck_int8_attention",
               "comfyui_fast_safe"
             ],
-            "L3": [
-              "dit_linear_fp8"
+            "D3": [
+              "ck_int8_attention"
             ],
-            "L4": [
+            "D4": [
               "easycache:0.20,0.25"
             ],
-            "L5": [
+            "D5": [
               "te_dit_vae_pipeline"
             ],
-            "L6": []
+            "D6": []
           },
           "status": "ok",
           "outcome": "promoted",
           "metrics": {
             "s_per_img": 61.6,
             "s_per_fwd": 2.02,
+            "speedup": 2.87,
+            "peak_vram_gib": 13.43
+          },
+          "quality_verdict": "pass",
+          "quality_tags": [],
+          "recipe_file": null,
+          "note": "2.87x speedup vs baseline; L4 practical champion"
+        }
+      },
+      "history": [
+        {
+          "exp_id": "krea2-raw-fp8__l4__2026-11",
+          "date": "2026-11",
+          "run_id": "r01_baseline_sdpa",
+          "runtime": "comfyui",
+          "weights": {
+            "checkpoint": "Comfy-Org/Krea-2",
+            "quant": "fp8_scaled",
+            "format": "safetensors"
+          },
+          "techniques": [
+            "te_dit_vae_pipeline"
+          ],
+          "applied_depths": {
+            "D1": [],
+            "D2": [],
+            "D3": [],
+            "D4": [],
+            "D5": [
+              "te_dit_vae_pipeline"
+            ],
+            "D6": []
+          },
+          "status": "ok",
+          "outcome": "baseline",
+          "metrics": {
+            "s_per_img": 176.57,
+            "s_per_fwd": 2.104,
+            "speedup": 1.0,
+            "peak_vram_gib": 13.43
+          },
+          "quality_verdict": "pass",
+          "quality_tags": [],
+          "recipe_file": null,
+          "note": "SDPA FP8 baseline reference (legacy: stages unmeasured)"
+        },
+        {
+          "exp_id": "krea2-raw-fp8__l4__2026-11",
+          "date": "2026-11",
+          "run_id": "r05_fix_full_safe_ec25",
+          "runtime": "comfyui",
+          "weights": {
+            "checkpoint": "Comfy-Org/Krea-2",
+            "quant": "fp8_scaled",
+            "format": "safetensors"
+          },
+          "techniques": [
+            "ck_int8_attention",
+            "comfyui_fast_safe",
+            "easycache:0.20,0.25",
+            "te_dit_vae_pipeline"
+          ],
+          "applied_depths": {
+            "D1": [],
+            "D2": [
+              "ck_int8_attention",
+              "comfyui_fast_safe"
+            ],
+            "D3": [
+              "ck_int8_attention"
+            ],
+            "D4": [
+              "easycache:0.20,0.25"
+            ],
+            "D5": [
+              "te_dit_vae_pipeline"
+            ],
+            "D6": []
+          },
+          "status": "ok",
+          "outcome": "promoted",
+          "metrics": {
+            "s_per_img": 61.6,
+            "s_per_fwd": 2.02,
+            "speedup": 2.87,
             "peak_vram_gib": 13.43
           },
           "quality_verdict": "pass",
@@ -121,28 +197,37 @@
           "date": "2026-11",
           "run_id": "r04_fix_ck_fast_safe",
           "runtime": "comfyui",
-          "applied_layers": {
-            "L1": [
-              "l4_sm89"
-            ],
-            "L2": [
+          "weights": {
+            "checkpoint": "Comfy-Org/Krea-2",
+            "quant": "fp8_scaled",
+            "format": "safetensors"
+          },
+          "techniques": [
+            "ck_int8_attention",
+            "comfyui_fast_safe",
+            "te_dit_vae_pipeline"
+          ],
+          "applied_depths": {
+            "D1": [],
+            "D2": [
               "ck_int8_attention",
               "comfyui_fast_safe"
             ],
-            "L3": [
-              "dit_linear_fp8"
+            "D3": [
+              "ck_int8_attention"
             ],
-            "L4": [],
-            "L5": [
+            "D4": [],
+            "D5": [
               "te_dit_vae_pipeline"
             ],
-            "L6": []
+            "D6": []
           },
           "status": "ok",
           "outcome": "envelope",
           "metrics": {
             "s_per_img": 135.93,
             "s_per_fwd": 2.031,
+            "speedup": 1.3,
             "peak_vram_gib": 13.43
           },
           "quality_verdict": "pass",
@@ -157,27 +242,33 @@
           "date": "2026-11",
           "run_id": "r02_fast_no_fp16acc",
           "runtime": "comfyui",
-          "applied_layers": {
-            "L1": [
-              "l4_sm89"
-            ],
-            "L2": [
+          "weights": {
+            "checkpoint": "Comfy-Org/Krea-2",
+            "quant": "fp8_scaled",
+            "format": "safetensors"
+          },
+          "techniques": [
+            "comfyui_fast_safe",
+            "te_dit_vae_pipeline"
+          ],
+          "applied_depths": {
+            "D1": [],
+            "D2": [
               "comfyui_fast_safe"
             ],
-            "L3": [
-              "dit_linear_fp8"
-            ],
-            "L4": [],
-            "L5": [
+            "D3": [],
+            "D4": [],
+            "D5": [
               "te_dit_vae_pipeline"
             ],
-            "L6": []
+            "D6": []
           },
           "status": "ok",
           "outcome": "conditional",
           "metrics": {
             "s_per_img": 140.36,
             "s_per_fwd": 2.101,
+            "speedup": 1.26,
             "peak_vram_gib": 13.43
           },
           "quality_verdict": "pass",
@@ -192,28 +283,37 @@
           "date": "2026-11",
           "run_id": "r03_combo_ck_fast_all_degraded",
           "runtime": "comfyui",
-          "applied_layers": {
-            "L1": [
-              "l4_sm89"
-            ],
-            "L2": [
+          "weights": {
+            "checkpoint": "Comfy-Org/Krea-2",
+            "quant": "fp8_scaled",
+            "format": "safetensors"
+          },
+          "techniques": [
+            "ck_int8_attention",
+            "fp16_accumulation",
+            "te_dit_vae_pipeline"
+          ],
+          "applied_depths": {
+            "D1": [],
+            "D2": [
               "ck_int8_attention",
               "fp16_accumulation"
             ],
-            "L3": [
-              "dit_linear_fp8"
+            "D3": [
+              "ck_int8_attention"
             ],
-            "L4": [],
-            "L5": [
+            "D4": [],
+            "D5": [
               "te_dit_vae_pipeline"
             ],
-            "L6": []
+            "D6": []
           },
           "status": "ok",
           "outcome": "avoid",
           "metrics": {
             "s_per_img": 142.71,
             "s_per_fwd": 2.138,
+            "speedup": 1.24,
             "peak_vram_gib": 13.43
           },
           "quality_verdict": "broken",

@@ -9,27 +9,22 @@
     "commit": null,
     "repo": null
   },
-  "applied_layers": {
-    "L1": [
-      "l4_sm89"
-    ],
-    "L2": [
-      "comfyui_fast_safe"
-    ],
-    "L3": [
-      "dit_linear_fp8"
-    ],
-    "L4": [],
-    "L5": [
-      "te_dit_vae_pipeline"
-    ],
-    "L6": []
-  },
   "status": "ok",
   "outcome": "conditional",
+  "weights": {
+    "checkpoint": "Comfy-Org/Krea-2",
+    "quant": "fp8_scaled",
+    "format": "safetensors"
+  },
+  "techniques": [
+    "comfyui_fast_safe",
+    "te_dit_vae_pipeline"
+  ],
+  "applied_depths": {},
   "metrics": {
     "s_per_img": 140.36,
     "s_per_fwd": 2.101,
+    "speedup": 1.26,
     "peak_vram_gib": 13.43
   },
   "stages": {},
@@ -46,7 +41,14 @@
   "options": {
     "preset": "fast_no_fp16acc",
     "seed": 42,
-    "steps": 32
+    "steps": 32,
+    "sampler": "euler/simple",
+    "fast_flags": [
+      "cublas_ops",
+      "fp8_matrix_mult",
+      "autotune"
+    ],
+    "fp16_accumulation": false
   },
   "artifacts": [],
   "note": "Safe --fast without fp16_accumulation; near-lossless 58.88dB"

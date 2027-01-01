@@ -1,7 +1,8 @@
 {
   "model_key": "qwen4_35b_a3b",
+  "family": "qwen",
   "model_ids": [
-    "Qwen/Qwen4-35B-A3B-FP8"
+    "Qwen/Qwen4-35B-A3B"
   ],
   "recipes": [
     "models/qwen4_35b_a3b/recipes/colab_vllm_nvfp4.sh",
@@ -11,6 +12,8 @@
     {
       "gpu": "NVIDIA RTX PRO 6000 Blackwell 96GB",
       "benchmark_id": "llm_caption_json",
+      "level": "D6",
+      "mode": "inference",
       "primary_metric": "tok_per_s",
       "primary_direction": "higher_is_better",
       "champion": {
@@ -18,31 +21,136 @@
         "date": "2026-12",
         "run_id": "r01_vllm_nvfp4",
         "runtime": "vllm",
-        "applied_layers": {
-          "L1": [
-            "rtx_pro_6000_sm120"
+        "weights": {
+          "checkpoint": "Qwen/Qwen4-35B-A3B-FP8",
+          "quant": "fp8",
+          "format": "safetensors"
+        },
+        "techniques": [
+          "kv_nvfp4",
+          "ple_cpu_offload"
+        ],
+        "applied_depths": {
+          "D1": [
+            "kv_nvfp4"
           ],
-          "L2": [
-            "fp8_weights_nvfp4_kv",
+          "D2": [
+            "kv_nvfp4",
             "ple_cpu_offload"
           ],
-          "L3": [],
-          "L4": [],
-          "L5": [],
-          "L6": []
+          "D3": [
+            "ple_cpu_offload"
+          ],
+          "D4": [
+            "kv_nvfp4"
+          ],
+          "D5": [],
+          "D6": []
         },
         "status": "ok",
-        "outcome": "promoted",
+        "outcome": "baseline",
         "metrics": {
           "tok_per_s": 171.3,
           "mean_request_s": 28.81,
+          "median_request_s": 26.13,
           "peak_vram_gib": 82.9,
-          "kv_cache_gib": 46.39
+          "model_weights_gib": 36.51,
+          "kv_cache_gib": 46.39,
+          "sample_count": 11
         },
         "quality_verdict": "pass",
         "quality_tags": [],
         "recipe_file": "models/qwen4_35b_a3b/recipes/rtx_pro_6000_vllm_nvfp4.sh",
-        "note": "FP8 weights + nvfp4 KV + PLE CPU offload; 11 caption samples"
+        "note": "FP8 weights + kv_nvfp4 + PLE CPU offload baseline (load stage restored)"
+      },
+      "by_quant": {
+        "fp8": {
+          "exp_id": "qwen4-35b-a3b__rtx-pro-6000__2026-12",
+          "date": "2026-12",
+          "run_id": "r01_vllm_nvfp4",
+          "runtime": "vllm",
+          "weights": {
+            "checkpoint": "Qwen/Qwen4-35B-A3B-FP8",
+            "quant": "fp8",
+            "format": "safetensors"
+          },
+          "techniques": [
+            "kv_nvfp4",
+            "ple_cpu_offload"
+          ],
+          "applied_depths": {
+            "D1": [
+              "kv_nvfp4"
+            ],
+            "D2": [
+              "kv_nvfp4",
+              "ple_cpu_offload"
+            ],
+            "D3": [
+              "ple_cpu_offload"
+            ],
+            "D4": [
+              "kv_nvfp4"
+            ],
+            "D5": [],
+            "D6": []
+          },
+          "status": "ok",
+          "outcome": "baseline",
+          "metrics": {
+            "tok_per_s": 171.3,
+            "mean_request_s": 28.81,
+            "median_request_s": 26.13,
+            "peak_vram_gib": 82.9,
+            "model_weights_gib": 36.51,
+            "kv_cache_gib": 46.39,
+            "sample_count": 11
+          },
+          "quality_verdict": "pass",
+          "quality_tags": [],
+          "recipe_file": "models/qwen4_35b_a3b/recipes/rtx_pro_6000_vllm_nvfp4.sh",
+          "note": "FP8 weights + kv_nvfp4 + PLE CPU offload baseline (load stage restored)"
+        },
+        "bf16": {
+          "exp_id": "qwen4-35b-a3b__rtx-pro-6000__2026-12",
+          "date": "2026-12",
+          "run_id": "r02_vllm_bf16_g4",
+          "runtime": "vllm",
+          "weights": {
+            "checkpoint": "Qwen/Qwen4-35B-A3B",
+            "quant": "bf16",
+            "format": "safetensors"
+          },
+          "techniques": [
+            "kv_nvfp4"
+          ],
+          "applied_depths": {
+            "D1": [
+              "kv_nvfp4"
+            ],
+            "D2": [
+              "kv_nvfp4"
+            ],
+            "D3": [],
+            "D4": [
+              "kv_nvfp4"
+            ],
+            "D5": [],
+            "D6": []
+          },
+          "status": "ok",
+          "outcome": "envelope",
+          "metrics": {
+            "peak_vram_gib": 88.2,
+            "kv_cache_gib": 18.61,
+            "kv_cache_tokens": 3143707,
+            "max_concurrency_1m": 3.0
+          },
+          "quality_verdict": "unverified",
+          "quality_tags": [],
+          "recipe_file": null,
+          "note": "BF16 weights + kv_nvfp4 capacity envelope on 96GB (3x 1M concurrency)"
+        }
       },
       "history": [
         {
@@ -50,31 +158,47 @@
           "date": "2026-12",
           "run_id": "r01_vllm_nvfp4",
           "runtime": "vllm",
-          "applied_layers": {
-            "L1": [
-              "rtx_pro_6000_sm120"
+          "weights": {
+            "checkpoint": "Qwen/Qwen4-35B-A3B-FP8",
+            "quant": "fp8",
+            "format": "safetensors"
+          },
+          "techniques": [
+            "kv_nvfp4",
+            "ple_cpu_offload"
+          ],
+          "applied_depths": {
+            "D1": [
+              "kv_nvfp4"
             ],
-            "L2": [
-              "fp8_weights_nvfp4_kv",
+            "D2": [
+              "kv_nvfp4",
               "ple_cpu_offload"
             ],
-            "L3": [],
-            "L4": [],
-            "L5": [],
-            "L6": []
+            "D3": [
+              "ple_cpu_offload"
+            ],
+            "D4": [
+              "kv_nvfp4"
+            ],
+            "D5": [],
+            "D6": []
           },
           "status": "ok",
-          "outcome": "promoted",
+          "outcome": "baseline",
           "metrics": {
             "tok_per_s": 171.3,
             "mean_request_s": 28.81,
+            "median_request_s": 26.13,
             "peak_vram_gib": 82.9,
-            "kv_cache_gib": 46.39
+            "model_weights_gib": 36.51,
+            "kv_cache_gib": 46.39,
+            "sample_count": 11
           },
           "quality_verdict": "pass",
           "quality_tags": [],
           "recipe_file": "models/qwen4_35b_a3b/recipes/rtx_pro_6000_vllm_nvfp4.sh",
-          "note": "FP8 weights + nvfp4 KV + PLE CPU offload; 11 caption samples"
+          "note": "FP8 weights + kv_nvfp4 + PLE CPU offload baseline (load stage restored)"
         }
       ],
       "envelope": [
@@ -83,27 +207,40 @@
           "date": "2026-12",
           "run_id": "r02_vllm_bf16_g4",
           "runtime": "vllm",
-          "applied_layers": {
-            "L1": [
-              "rtx_pro_6000_sm120"
+          "weights": {
+            "checkpoint": "Qwen/Qwen4-35B-A3B",
+            "quant": "bf16",
+            "format": "safetensors"
+          },
+          "techniques": [
+            "kv_nvfp4"
+          ],
+          "applied_depths": {
+            "D1": [
+              "kv_nvfp4"
             ],
-            "L2": [],
-            "L3": [],
-            "L4": [],
-            "L5": [],
-            "L6": []
+            "D2": [
+              "kv_nvfp4"
+            ],
+            "D3": [],
+            "D4": [
+              "kv_nvfp4"
+            ],
+            "D5": [],
+            "D6": []
           },
           "status": "ok",
           "outcome": "envelope",
           "metrics": {
             "peak_vram_gib": 88.2,
             "kv_cache_gib": 18.61,
+            "kv_cache_tokens": 3143707,
             "max_concurrency_1m": 3.0
           },
           "quality_verdict": "unverified",
           "quality_tags": [],
           "recipe_file": null,
-          "note": "BF16 weights + nvfp4 KV capacity envelope on 96GB"
+          "note": "BF16 weights + kv_nvfp4 capacity envelope on 96GB (3x 1M concurrency)"
         }
       ],
       "conditional": [],
@@ -112,70 +249,147 @@
     {
       "gpu": "NVIDIA RTX PRO 6000 Blackwell 96GB",
       "benchmark_id": "llm_math26",
+      "level": "D6",
+      "mode": "inference",
       "primary_metric": "conc8_tok_per_s",
       "primary_direction": "higher_is_better",
       "champion": {
-        "exp_id": "qwen4-vs-muse__vllm-math26__2026-12",
+        "exp_id": "qwen4-35b-a3b__vllm-math26__2026-12",
         "date": "2026-12",
         "run_id": "r01_qwen4_fp8",
         "runtime": "vllm",
-        "applied_layers": {
-          "L1": [
-            "rtx_pro_6000_sm120"
+        "weights": {
+          "checkpoint": "Qwen/Qwen4-35B-A3B-FP8",
+          "quant": "fp8",
+          "format": "safetensors"
+        },
+        "techniques": [
+          "kv_nvfp4",
+          "ple_cpu_offload"
+        ],
+        "applied_depths": {
+          "D1": [
+            "kv_nvfp4"
           ],
-          "L2": [
-            "fp8_weights_nvfp4_kv",
+          "D2": [
+            "kv_nvfp4",
             "ple_cpu_offload"
           ],
-          "L3": [],
-          "L4": [],
-          "L5": [],
-          "L6": []
+          "D3": [
+            "ple_cpu_offload"
+          ],
+          "D4": [
+            "kv_nvfp4"
+          ],
+          "D5": [],
+          "D6": []
         },
         "status": "ok",
-        "outcome": "promoted",
+        "outcome": "baseline",
         "metrics": {
           "conc8_tok_per_s": 559.2,
           "tok_per_s": 155.9,
           "peak_vram_gib": 85.6,
-          "kv_cache_gib": 46.7
+          "kv_cache_gib": 46.7,
+          "completion_tokens": 1212271
         },
         "quality_verdict": "pass",
         "quality_tags": [],
         "recipe_file": "models/qwen4_35b_a3b/recipes/colab_vllm_nvfp4.sh",
-        "note": "conc=8 559.2 tok/s; math26 156/182 (85.71%)"
+        "note": "conc=8 559.2 tok/s; math26 156/182 (85.71%); legacy: stages unmeasured"
       },
-      "history": [
-        {
-          "exp_id": "qwen4-vs-muse__vllm-math26__2026-12",
+      "by_quant": {
+        "fp8": {
+          "exp_id": "qwen4-35b-a3b__vllm-math26__2026-12",
           "date": "2026-12",
           "run_id": "r01_qwen4_fp8",
           "runtime": "vllm",
-          "applied_layers": {
-            "L1": [
-              "rtx_pro_6000_sm120"
+          "weights": {
+            "checkpoint": "Qwen/Qwen4-35B-A3B-FP8",
+            "quant": "fp8",
+            "format": "safetensors"
+          },
+          "techniques": [
+            "kv_nvfp4",
+            "ple_cpu_offload"
+          ],
+          "applied_depths": {
+            "D1": [
+              "kv_nvfp4"
             ],
-            "L2": [
-              "fp8_weights_nvfp4_kv",
+            "D2": [
+              "kv_nvfp4",
               "ple_cpu_offload"
             ],
-            "L3": [],
-            "L4": [],
-            "L5": [],
-            "L6": []
+            "D3": [
+              "ple_cpu_offload"
+            ],
+            "D4": [
+              "kv_nvfp4"
+            ],
+            "D5": [],
+            "D6": []
           },
           "status": "ok",
-          "outcome": "promoted",
+          "outcome": "baseline",
           "metrics": {
             "conc8_tok_per_s": 559.2,
             "tok_per_s": 155.9,
             "peak_vram_gib": 85.6,
-            "kv_cache_gib": 46.7
+            "kv_cache_gib": 46.7,
+            "completion_tokens": 1212271
           },
           "quality_verdict": "pass",
           "quality_tags": [],
           "recipe_file": "models/qwen4_35b_a3b/recipes/colab_vllm_nvfp4.sh",
-          "note": "conc=8 559.2 tok/s; math26 156/182 (85.71%)"
+          "note": "conc=8 559.2 tok/s; math26 156/182 (85.71%); legacy: stages unmeasured"
+        }
+      },
+      "history": [
+        {
+          "exp_id": "qwen4-35b-a3b__vllm-math26__2026-12",
+          "date": "2026-12",
+          "run_id": "r01_qwen4_fp8",
+          "runtime": "vllm",
+          "weights": {
+            "checkpoint": "Qwen/Qwen4-35B-A3B-FP8",
+            "quant": "fp8",
+            "format": "safetensors"
+          },
+          "techniques": [
+            "kv_nvfp4",
+            "ple_cpu_offload"
+          ],
+          "applied_depths": {
+            "D1": [
+              "kv_nvfp4"
+            ],
+            "D2": [
+              "kv_nvfp4",
+              "ple_cpu_offload"
+            ],
+            "D3": [
+              "ple_cpu_offload"
+            ],
+            "D4": [
+              "kv_nvfp4"
+            ],
+            "D5": [],
+            "D6": []
+          },
+          "status": "ok",
+          "outcome": "baseline",
+          "metrics": {
+            "conc8_tok_per_s": 559.2,
+            "tok_per_s": 155.9,
+            "peak_vram_gib": 85.6,
+            "kv_cache_gib": 46.7,
+            "completion_tokens": 1212271
+          },
+          "quality_verdict": "pass",
+          "quality_tags": [],
+          "recipe_file": "models/qwen4_35b_a3b/recipes/colab_vllm_nvfp4.sh",
+          "note": "conc=8 559.2 tok/s; math26 156/182 (85.71%); legacy: stages unmeasured"
         }
       ],
       "envelope": [],

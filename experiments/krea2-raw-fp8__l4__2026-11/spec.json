@@ -5,6 +5,7 @@
   "model_id": "Comfy-Org/Krea-2",
   "gpu": "NVIDIA L4 24GB",
   "benchmark_id": "t2i_default",
+  "family": "krea",
   "date": "2026-11",
   "champion_ref": null,
   "budget": {
@@ -14,17 +15,17 @@
   "planned_changes": [
     {
       "op": "on",
-      "layer": "L2",
+      "depth": "D2",
       "technique_id": "comfyui_fast_safe"
     },
     {
       "op": "swap",
-      "layer": "L2",
+      "depth": "D2",
       "technique_id": "ck_int8_attention"
     },
     {
       "op": "on",
-      "layer": "L4",
+      "depth": "D4",
       "technique_id": "easycache"
     }
   ],
@@ -35,5 +36,5 @@
     "raw/*/artifacts/*",
     "report.md"
   ],
-  "note": "Krea-2 Raw FP8 L4 challenger stack (32 steps, seed 42)"
+  "note": "Krea-2 Raw FP8 L4 challenger stack (32 steps, seed 42, euler/simple)"
 }

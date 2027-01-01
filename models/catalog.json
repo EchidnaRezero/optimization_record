@@ -2,29 +2,44 @@
   "entries": [
     {
       "model_key": "krea2",
+      "family": "krea",
       "gpu": "NVIDIA L4 24GB",
       "benchmark_id": "t2i_default",
+      "level": "D5",
+      "mode": "inference",
       "champion_exp_id": "krea2-raw-fp8__l4__2026-11",
       "champion_run_id": "r05_fix_full_safe_ec25",
       "runtime": "comfyui",
-      "applied_layers": {
-        "L1": [
-          "l4_sm89"
-        ],
-        "L2": [
+      "weights": {
+        "checkpoint": "Comfy-Org/Krea-2",
+        "quant": "fp8_scaled",
+        "format": "safetensors"
+      },
+      "quants_measured": [
+        "fp8_scaled"
+      ],
+      "techniques": [
+        "ck_int8_attention",
+        "comfyui_fast_safe",
+        "easycache:0.20,0.25",
+        "te_dit_vae_pipeline"
+      ],
+      "applied_depths": {
+        "D1": [],
+        "D2": [
           "ck_int8_attention",
           "comfyui_fast_safe"
         ],
-        "L3": [
-          "dit_linear_fp8"
+        "D3": [
+          "ck_int8_attention"
         ],
-        "L4": [
+        "D4": [
           "easycache:0.20,0.25"
         ],
-        "L5": [
+        "D5": [
           "te_dit_vae_pipeline"
         ],
-        "L6": []
+        "D6": []
       },
       "primary_metric": "s_per_img",
       "primary_value": 61.6,
@@ -35,27 +50,42 @@
     },
     {
       "model_key": "moss_image",
+      "family": "moss",
       "gpu": "NVIDIA L4 24GB",
       "benchmark_id": "t2i_default",
+      "level": "D5",
+      "mode": "inference",
       "champion_exp_id": "moss-image__l4__2026-12",
       "champion_run_id": "r01_comfyui_int8_convrot",
       "runtime": "comfyui",
-      "applied_layers": {
-        "L1": [
-          "l4_sm89"
+      "weights": {
+        "checkpoint": "moss_image_base_int8_convrot.safetensors",
+        "quant": "int8_convrot",
+        "format": "safetensors"
+      },
+      "quants_measured": [
+        "int8_convrot"
+      ],
+      "techniques": [
+        "comfy_kitchen_cuda_int8",
+        "disable_dynamic_vram",
+        "te_dit_vae_pipeline"
+      ],
+      "applied_depths": {
+        "D1": [
+          "comfy_kitchen_cuda_int8"
         ],
-        "L2": [
-          "int8_convrot",
+        "D2": [
+          "comfy_kitchen_cuda_int8",
           "disable_dynamic_vram"
         ],
-        "L3": [
-          "dit_linear_int8"
-        ],
-        "L4": [],
-        "L5": [
+        "D3": [],
+        "D4": [],
+        "D5": [
+          "disable_dynamic_vram",
           "te_dit_vae_pipeline"
         ],
-        "L6": []
+        "D6": []
       },
       "primary_metric": "s_per_img",
       "primary_value": 28.5,
@@ -66,20 +96,30 @@
     },
     {
       "model_key": "muse_glimmer_15_30b",
+      "family": "muse",
       "gpu": "NVIDIA RTX PRO 6000 Blackwell 96GB",
       "benchmark_id": "llm_math26",
-      "champion_exp_id": "qwen4-vs-muse__vllm-math26__2026-12",
-      "champion_run_id": "r02_muse_bf16",
+      "level": "D6",
+      "mode": "inference",
+      "champion_exp_id": "muse-glimmer-15-30b__vllm-math26__2026-12",
+      "champion_run_id": "r01_muse_bf16",
       "runtime": "vllm",
-      "applied_layers": {
-        "L1": [
-          "rtx_pro_6000_sm120"
-        ],
-        "L2": [],
-        "L3": [],
-        "L4": [],
-        "L5": [],
-        "L6": []
+      "weights": {
+        "checkpoint": "meta-models/Muse-Glimmer-1.5-30B",
+        "quant": "bf16",
+        "format": "safetensors"
+      },
+      "quants_measured": [
+        "bf16"
+      ],
+      "techniques": [],
+      "applied_depths": {
+        "D1": [],
+        "D2": [],
+        "D3": [],
+        "D4": [],
+        "D5": [],
+        "D6": []
       },
       "primary_metric": "conc8_tok_per_s",
       "primary_value": 177.3,
@@ -90,23 +130,43 @@
     },
     {
       "model_key": "qwen4_35b_a3b",
+      "family": "qwen",
       "gpu": "NVIDIA RTX PRO 6000 Blackwell 96GB",
       "benchmark_id": "llm_caption_json",
+      "level": "D6",
+      "mode": "inference",
       "champion_exp_id": "qwen4-35b-a3b__rtx-pro-6000__2026-12",
       "champion_run_id": "r01_vllm_nvfp4",
       "runtime": "vllm",
-      "applied_layers": {
-        "L1": [
-          "rtx_pro_6000_sm120"
+      "weights": {
+        "checkpoint": "Qwen/Qwen4-35B-A3B-FP8",
+        "quant": "fp8",
+        "format": "safetensors"
+      },
+      "quants_measured": [
+        "bf16",
+        "fp8"
+      ],
+      "techniques": [
+        "kv_nvfp4",
+        "ple_cpu_offload"
+      ],
+      "applied_depths": {
+        "D1": [
+          "kv_nvfp4"
         ],
-        "L2": [
-          "fp8_weights_nvfp4_kv",
+        "D2": [
+          "kv_nvfp4",
           "ple_cpu_offload"
         ],
-        "L3": [],
-        "L4": [],
-        "L5": [],
-        "L6": []
+        "D3": [
+          "ple_cpu_offload"
+        ],
+        "D4": [
+          "kv_nvfp4"
+        ],
+        "D5": [],
+        "D6": []
       },
       "primary_metric": "tok_per_s",
       "primary_value": 171.3,
@@ -117,23 +177,42 @@
     },
     {
       "model_key": "qwen4_35b_a3b",
+      "family": "qwen",
       "gpu": "NVIDIA RTX PRO 6000 Blackwell 96GB",
       "benchmark_id": "llm_math26",
-      "champion_exp_id": "qwen4-vs-muse__vllm-math26__2026-12",
+      "level": "D6",
+      "mode": "inference",
+      "champion_exp_id": "qwen4-35b-a3b__vllm-math26__2026-12",
       "champion_run_id": "r01_qwen4_fp8",
       "runtime": "vllm",
-      "applied_layers": {
-        "L1": [
-          "rtx_pro_6000_sm120"
+      "weights": {
+        "checkpoint": "Qwen/Qwen4-35B-A3B-FP8",
+        "quant": "fp8",
+        "format": "safetensors"
+      },
+      "quants_measured": [
+        "fp8"
+      ],
+      "techniques": [
+        "kv_nvfp4",
+        "ple_cpu_offload"
+      ],
+      "applied_depths": {
+        "D1": [
+          "kv_nvfp4"
         ],
-        "L2": [
-          "fp8_weights_nvfp4_kv",
+        "D2": [
+          "kv_nvfp4",
           "ple_cpu_offload"
         ],
-        "L3": [],
-        "L4": [],
-        "L5": [],
-        "L6": []
+        "D3": [
+          "ple_cpu_offload"
+        ],
+        "D4": [
+          "kv_nvfp4"
+        ],
+        "D5": [],
+        "D6": []
       },
       "primary_metric": "conc8_tok_per_s",
       "primary_value": 559.2,
